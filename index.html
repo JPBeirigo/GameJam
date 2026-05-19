@@ -235,6 +235,17 @@ h1, h2, h3, h4 {
 }
 .adv-card.injured { border-color: rgba(216, 168, 48, 0.4); }
 .adv-card.traumatized { border-color: rgba(144, 112, 192, 0.4); }
+/* NOVOS: v4.0 */
+.adv-card.grief {
+  border-color: #6a6a8e;
+  background: linear-gradient(180deg, rgba(74, 74, 94, 0.15), rgba(42, 42, 62, 0.08));
+  opacity: 0.75;
+}
+.adv-card.berserker {
+  border: 2px solid #e85a5a;
+  background: linear-gradient(180deg, rgba(200, 74, 74, 0.15), rgba(168, 58, 58, 0.08));
+  animation: berserker-pulse 2s infinite;
+}
 .adv-card .portrait {
   font-size: 2.2rem;
   width: 52px;
@@ -284,6 +295,40 @@ h1, h2, h3, h4 {
 .status-injured     { background: rgba(216, 168, 48, 0.18); color: var(--color-warning); }
 .status-traumatized { background: rgba(144, 112, 192, 0.18); color: var(--color-purple); }
 .status-dead        { background: rgba(122, 96, 96, 0.2); color: #806060; }
+/* NOVOS: v4.0 */
+.status-grief {
+  background: linear-gradient(135deg, rgba(74, 74, 94, 0.25), rgba(42, 42, 62, 0.15));
+  color: #9a9aae;
+  border: 1px solid #6a6a8e;
+}
+.status-grief::before {
+  content: '🕯️ ';
+}
+.status-berserker {
+  background: linear-gradient(135deg, rgba(200, 74, 74, 0.25), rgba(168, 58, 58, 0.15));
+  color: #ff6a6a;
+  border: 1px solid #e85a5a;
+  animation: berserker-pulse 2s infinite;
+}
+.status-berserker::before {
+  content: '⚔️ ';
+  animation: shake 0.5s infinite;
+}
+@keyframes berserker-pulse {
+  0%, 100% { 
+    border-color: #e85a5a; 
+    box-shadow: 0 0 8px rgba(200, 74, 74, 0.4); 
+  }
+  50% { 
+    border-color: #ff6a6a; 
+    box-shadow: 0 0 16px rgba(200, 74, 74, 0.8); 
+  }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
 .xp-bar  {
   height: 3px;
   background: var(--color-bg);
@@ -606,6 +651,138 @@ h1, h2, h3, h4 {
   font-size: 1.1rem;
 }
 .preview-cost-row .cost-value.unaffordable { color: var(--color-danger); }
+
+/* NOVO: v4.0 - Aviso de Rivalidade */
+.rivalry-warning {
+  background: linear-gradient(135deg, rgba(200, 74, 74, 0.15), rgba(200, 74, 74, 0.05));
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  animation: fadeIn 0.4s ease;
+}
+.rivalry-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-danger);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.rivalry-icon {
+  font-size: 1.5rem;
+  animation: shake 1s infinite;
+}
+.rivalry-description {
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  color: var(--color-text);
+}
+.rivalry-action {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-top: 0.75rem;
+}
+.rivalry-action button {
+  width: 100%;
+}
+.cost-note, .refusal-note {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-top: 0.3rem;
+}
+.refusal-note {
+  color: var(--color-warning);
+  font-weight: 600;
+  text-align: center;
+  padding: 0.5rem;
+  background: rgba(216, 168, 48, 0.1);
+  border-radius: var(--radius);
+}
+
+/* NOVO: v4.0 - Painel de Mentoria */
+.mentorship-block {
+  background: linear-gradient(135deg, rgba(200, 146, 42, 0.08), rgba(200, 146, 42, 0.02));
+  border: 1px solid rgba(200, 146, 42, 0.3);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+.mentorship-block h3 {
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mentorship-intro {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+.mentorship-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.mentorship-pair {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-surface);
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--transition);
+}
+.mentorship-pair:hover {
+  border-color: rgba(200, 146, 42, 0.5);
+}
+.mentor-info, .student-info {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.mentor-info .name {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.student-info .name {
+  font-weight: 600;
+}
+.mentor-info .portrait, .student-info .portrait {
+  font-size: 1.3rem;
+}
+.student-info .badge {
+  background: var(--color-surface-2);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-family: var(--font-display);
+  color: var(--color-text-muted);
+}
+.mentorship-arrow {
+  font-size: 1.2rem;
+  color: var(--color-text-dim);
+}
+.mentorship-xp-gain {
+  margin-left: auto;
+  background: rgba(106, 176, 106, 0.15);
+  color: var(--color-success);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+}
 
 .nav-buttons {
   display: flex;
@@ -1780,6 +1957,14 @@ let gameState = {
   // ── INVENTÁRIO E MERCADOR ─────────────────────────────────────
   playerInventory: [],       // [{itemId, instanceId}] — itens não equipados, pertencentes à guilda
   merchantStock: [],         // [{itemId, instanceId, price}] — itens à venda na rodada atual
+  
+  // ── NOVOS: v4.0 ───────────────────────────────────────────────
+  worldFlags: {},            // flags persistentes de eventos (ex: savedMerchant, ancientRelicFound)
+  scheduledEvents: [],       // eventos futuros programados: [{ round, type, data }]
+  pendingHubEvent: null,     // evento de hub aguardando resolução no início da rodada
+  roundLog: [],              // log de eventos passivos (mentoria XP, etc)
+  deaths: 0,                 // contador total de mortes (para eventos condicionais)
+  activeEffects: [],         // buffs/debuffs temporários: [{ type, bonus, roundsLeft }]
 };
 
 /* ═════════════════════════════════════════════════════════════
@@ -1819,6 +2004,10 @@ function initGame() {
     hireCost: DATA.config.hireCostByLevel[tpl.level],
     // Equipamento e inventário pessoal
     equipment: { weapon: null, armor: null, trinket: null },
+    // NOVOS: v4.0
+    griefTarget: null,
+    griefRoundsLeft: 0,
+    berserkerRoundsLeft: 0,
   }));
 
   // Roster inicial: 4 aventureiros nível 1 (1 de cada classe)
@@ -1853,6 +2042,13 @@ function initGame() {
   gameState.rescueMissions = [];
   gameState.playerInventory = [];
   gameState.merchantStock = [];
+  // NOVOS: v4.0
+  gameState.worldFlags = {};
+  gameState.scheduledEvents = [];
+  gameState.pendingHubEvent = null;
+  gameState.roundLog = [];
+  gameState.deaths = 0;
+  gameState.activeEffects = [];
   refreshMerchant();
   gameState.availableMissions = generateMissions(1);
 }
@@ -1905,6 +2101,11 @@ function getEffectiveAttr(adv, attr) {
   if (adv.status === 'TRAUMATIZED') {
     value -= 1;
     if (attr === 'wisdom') value += 2;
+  }
+  // NOVO: v4.0 - BERSERKER
+  if (adv.status === 'BERSERKER') {
+    if (attr === 'strength') value += 4;
+    if (attr === 'wisdom') value -= 3;
   }
   // Bônus de equipamentos
   if (adv.equipment) {
@@ -2107,6 +2308,144 @@ function generateConnectionNarrative(adv1, adv2, oldType, newType, outcome) {
   
   return options[Math.floor(Math.random() * options.length)];
 }
+
+// ── NOVO: v4.0 - Sistema de Rivalidade Visível ──
+
+function validatePartyRivalry(partyIds) {
+  const rivalPairs = [];
+  
+  for (let i = 0; i < partyIds.length; i++) {
+    for (let j = i + 1; j < partyIds.length; j++) {
+      const conn = getConnection(partyIds[i], partyIds[j]);
+      if (conn && (conn.type === 'RIVALRY' || conn.type === 'DISTRUST')) {
+        const adv1 = gameState.roster.find(a => a.id === partyIds[i]);
+        const adv2 = gameState.roster.find(a => a.id === partyIds[j]);
+        rivalPairs.push({ adv1, adv2, conn });
+      }
+    }
+  }
+  
+  return rivalPairs;
+}
+
+function resolveRivalryConflict(rivalPair) {
+  const roll = Math.random() * 100;
+  const name1 = rivalPair.adv1.name.split(' ')[0];
+  const name2 = rivalPair.adv2.name.split(' ')[0];
+  const typeLabel = rivalPair.conn.type === 'RIVALRY' ? 'rivais' : 'desconfiados';
+  
+  if (roll < 50) {
+    // 50%: Custo de Persuasão
+    return {
+      type: 'EXTRA_COST',
+      goldCost: 30,
+      message: `⚔️ ${name1} e ${name2} são ${typeLabel}. Será necessário 30 ouro extra para convencê-los a cooperar.`,
+      adv1: rivalPair.adv1,
+      adv2: rivalPair.adv2
+    };
+  } else if (roll < 80) {
+    // 30%: Recusa Total
+    const refuser = Math.random() < 0.5 ? rivalPair.adv1 : rivalPair.adv2;
+    const refused = refuser === rivalPair.adv1 ? rivalPair.adv2 : rivalPair.adv1;
+    return {
+      type: 'REFUSAL',
+      refuserId: refuser.id,
+      refuserName: refuser.name.split(' ')[0],
+      refusedName: refused.name.split(' ')[0],
+      message: `⚔️ ${refuser.name.split(' ')[0]} se recusa a trabalhar com ${refused.name.split(' ')[0]}. A missão não pode prosseguir com ambos.`,
+      adv1: rivalPair.adv1,
+      adv2: rivalPair.adv2
+    };
+  } else {
+    // 20%: Aceita com Penalidade
+    return {
+      type: 'PENALTY',
+      chancePenalty: -15,
+      message: `⚠️ ${name1} e ${name2} vão juntos, mas a tensão afetará o desempenho. (Chance -15%)`,
+      adv1: rivalPair.adv1,
+      adv2: rivalPair.adv2
+    };
+  }
+}
+
+// ────────────────────────────────────────────────
+
+function synApplies(synergy, classesInParty, missionType) {
+  const needed = [...synergy.classes];
+  const available = [...classesInParty];
+  for (const cls of needed) {
+    const idx = available.indexOf(cls);
+    if (idx === -1) return false;
+    available.splice(idx, 1);
+  }
+  if (synergy.missionTypes && missionType && !synergy.missionTypes.includes(missionType))
+    return false;
+  return true;
+}
+
+// ── NOVO: v4.0 - Sistema de Mentoria Passiva ──
+
+function applyMentorshipXP() {
+  const mentorships = [];
+  
+  // Identifica todos os pares com vínculo MENTOR vivos
+  for (const [key, conn] of Object.entries(gameState.connections)) {
+    if (conn.type === 'MENTOR') {
+      const [id1, id2] = key.split('|');
+      const adv1 = gameState.roster.find(a => a.id === id1);
+      const adv2 = gameState.roster.find(a => a.id === id2);
+      
+      // Ambos precisam estar vivos e não capturados
+      if (adv1 && adv2 && 
+          adv1.status !== 'DEAD' && adv2.status !== 'DEAD' &&
+          adv1.status !== 'CAPTURED' && adv2.status !== 'CAPTURED') {
+        
+        // Identifica quem é mentor (maior nível) e aprendiz (menor nível)
+        const mentor = adv1.level > adv2.level ? adv1 : adv2;
+        const student = adv1.level > adv2.level ? adv2 : adv1;
+        
+        // Só transfere XP se o aprendiz ainda pode evoluir (level < 3)
+        if (student.level < 3) {
+          mentorships.push({ mentor, student, key });
+        }
+      }
+    }
+  }
+  
+  // Transfere XP passivo
+  const xpPerRound = 8; // ~13% do necessário para level 1→2 (60 XP), 5% para 2→3 (150 XP)
+  
+  for (const { mentor, student } of mentorships) {
+    student.xp += xpPerRound;
+    
+    // Log para exibir no round log (será usado na tela GUILD)
+    gameState.roundLog.push({
+      type: 'MENTORSHIP_XP',
+      mentorName: mentor.name.split(' ')[0],
+      studentName: student.name.split(' ')[0],
+      xpGained: xpPerRound,
+      studentLevel: student.level,
+      studentXP: student.xp
+    });
+    
+    // Checa se subiu de nível
+    if (checkLevelUp(student)) {
+      // Adiciona à lista de escolhas pendentes se ainda não estiver lá
+      if (!gameState.pendingLevelUps.includes(student.id)) {
+        gameState.pendingLevelUps.push(student.id);
+      }
+      
+      gameState.roundLog.push({
+        type: 'MENTORSHIP_LEVEL_UP',
+        studentName: student.name.split(' ')[0],
+        mentorName: mentor.name.split(' ')[0],
+        newLevel: student.level
+      });
+    }
+  }
+}
+
+// ────────────────────────────────────────────────
 
 function synApplies(synergy, classesInParty, missionType) {
   const needed = [...synergy.classes];
@@ -2930,6 +3269,61 @@ function resolveMission(mission, partyIds) {
   // Adiciona eventos de conexão à lista de eventos
   connectionEvents.forEach(evt => events.push(evt));
 
+  // ── NOVO: v4.0 - LUTO E FÚRIA ──
+  // Processa reações emocionais de sobreviventes à morte de parceiros próximos
+  const deadMembers = casualties.filter(c => c.newStatus === 'DEAD');
+  const survivors = party.filter(p => p.status !== 'DEAD' && p.status !== 'CAPTURED');
+  
+  for (const dead of deadMembers) {
+    const deadAdv = gameState.roster.find(a => a.id === dead.id);
+    if (!deadAdv) continue;
+    
+    // Incrementa contador de mortes
+    gameState.deaths++;
+    
+    // Checa cada sobrevivente
+    for (const survivor of survivors) {
+      const conn = getConnection(survivor.id, dead.id);
+      
+      // Só reage se tinha vínculo forte (ROMANCE ou FRIENDSHIP)
+      if (conn && (conn.type === 'ROMANCE' || conn.type === 'FRIENDSHIP')) {
+        const roll = Math.random();
+        
+        if (roll < 0.60) {
+          // 60%: GRIEF (Luto)
+          survivor.status = 'GRIEF';
+          survivor.griefTarget = dead.id;
+          survivor.griefRoundsLeft = 2;
+          
+          const bondLabel = conn.type === 'ROMANCE' ? 'amor' : 'amigo';
+          events.push(`🕯️ ${survivor.name} entra em luto profundo pela perda de ${deadAdv.name}, seu ${bondLabel}. Não estará disponível por 2 rodadas.`);
+          casualties.push({ 
+            id: survivor.id, 
+            name: survivor.name, 
+            portrait: survivor.portrait, 
+            newStatus: 'GRIEF',
+            griefTarget: deadAdv.name
+          });
+        } else {
+          // 40%: BERSERKER (Fúria)
+          survivor.status = 'BERSERKER';
+          survivor.berserkerRoundsLeft = 2;
+          
+          const bondLabel = conn.type === 'ROMANCE' ? 'amor' : 'amigo';
+          events.push(`⚔️ ${survivor.name} entra em fúria cega pela morte de ${deadAdv.name}, seu ${bondLabel}. (+4 Força, -3 Sabedoria por 2 rodadas)`);
+          casualties.push({ 
+            id: survivor.id, 
+            name: survivor.name, 
+            portrait: survivor.portrait, 
+            newStatus: 'BERSERKER',
+            berserkerTarget: deadAdv.name
+          });
+        }
+      }
+    }
+  }
+  // ────────────────────────────────────
+
   // Aplica mudança de reputação (somente fora da missão final)
   let repChange = null;
   if (!mission.isFinal && repDelta !== 0) {
@@ -2959,7 +3353,30 @@ function advanceRound() {
       a.injuredRoundsLeft--;
       if (a.injuredRoundsLeft === 0) a.status = 'HEALTHY';
     }
+    // NOVO: v4.0 - Decrementa contadores de GRIEF e BERSERKER
+    if (a.status === 'GRIEF' && a.griefRoundsLeft > 0) {
+      a.griefRoundsLeft--;
+      if (a.griefRoundsLeft === 0) {
+        // Após luto, 50% chance de virar TRAUMATIZED, 50% volta a HEALTHY
+        if (Math.random() < 0.50) {
+          a.status = 'TRAUMATIZED';
+        } else {
+          a.status = 'HEALTHY';
+        }
+        a.griefTarget = null;
+      }
+    }
+    if (a.status === 'BERSERKER' && a.berserkerRoundsLeft > 0) {
+      a.berserkerRoundsLeft--;
+      if (a.berserkerRoundsLeft === 0) {
+        a.status = 'HEALTHY';
+      }
+    }
   });
+
+  // ── NOVO: v4.0 - MENTORIA PASSIVA (XP por Rodada) ──
+  applyMentorshipXP();
+  // ────────────────────────────────────────────────────
 
   // Atualiza a taverna com novos aventureiros a cada rodada
   refreshTavern();
@@ -3262,11 +3679,12 @@ function statusLabel(status) {
   return {
     HEALTHY: 'Saudável', INJURED: 'Ferido',
     TRAUMATIZED: 'Traumatiz.', DEAD: 'Morto', CAPTURED: 'Capturado',
+    GRIEF: 'Em Luto', BERSERKER: 'Fúria',  // NOVO: v4.0
   }[status] || status;
 }
 
 function isAvailable(adv) {
-  return adv.status !== 'DEAD' && adv.status !== 'INJURED' && adv.status !== 'CAPTURED';
+  return adv.status !== 'DEAD' && adv.status !== 'INJURED' && adv.status !== 'CAPTURED' && adv.status !== 'GRIEF'; // v4.0: GRIEF indisponível
 }
 
 // Renderiza um custo com indicador visual de mudança por reputação.
@@ -3348,6 +3766,76 @@ function renderAdventurerCard(adv) {
     </div>
   `;
 }
+
+// ── NOVO: v4.0 - Renderiza Painel de Mentoria ──
+function renderMentorshipPanel() {
+  // Identifica todos os pares MENTOR ativos
+  const activeMentorships = [];
+  
+  for (const [key, conn] of Object.entries(gameState.connections)) {
+    if (conn.type === 'MENTOR') {
+      const [id1, id2] = key.split('|');
+      const adv1 = gameState.roster.find(a => a.id === id1);
+      const adv2 = gameState.roster.find(a => a.id === id2);
+      
+      // Ambos precisam estar vivos e não capturados
+      if (adv1 && adv2 && 
+          adv1.status !== 'DEAD' && adv2.status !== 'DEAD' &&
+          adv1.status !== 'CAPTURED' && adv2.status !== 'CAPTURED') {
+        
+        const mentor = adv1.level > adv2.level ? adv1 : adv2;
+        const student = adv1.level > adv2.level ? adv2 : adv1;
+        
+        // Só mostra se o aprendiz ainda pode evoluir
+        if (student.level < 3) {
+          activeMentorships.push({ mentor, student });
+        }
+      }
+    }
+  }
+  
+  if (activeMentorships.length === 0) {
+    return ''; // Não mostra o painel se não houver mentorias
+  }
+  
+  const mentorshipItems = activeMentorships.map(({ mentor, student }) => {
+    const xpThreshold = DATA.config.xpToLevel[student.level];
+    const xpProgress = xpThreshold ? Math.floor((student.xp / xpThreshold) * 100) : 0;
+    
+    return `
+      <div class="mentorship-pair">
+        <div class="mentor-info">
+          <span class="portrait">${mentor.portrait}</span>
+          <span class="name">${mentor.name.split(' ')[0]}</span>
+          <span class="badge">Nv${mentor.level}</span>
+        </div>
+        
+        <div class="mentorship-arrow">→</div>
+        
+        <div class="student-info">
+          <span class="portrait">${student.portrait}</span>
+          <span class="name">${student.name.split(' ')[0]}</span>
+          <span class="badge">Nv${student.level} (${xpProgress}%)</span>
+        </div>
+        
+        <div class="mentorship-xp-gain">+8 XP/rodada</div>
+      </div>
+    `;
+  }).join('');
+  
+  return `
+    <div class="mentorship-block">
+      <h3>📚 Treinamento Ativo</h3>
+      <p class="mentorship-intro">
+        Mentores estão ensinando seus aprendizes mesmo fora de missões.
+      </p>
+      <div class="mentorship-list">
+        ${mentorshipItems}
+      </div>
+    </div>
+  `;
+}
+// ────────────────────────────────────────────────
 
 function renderGuild() {
   const rosterCards = gameState.roster.map(renderAdventurerCard).join('');
@@ -3448,6 +3936,8 @@ function renderGuild() {
       <div class="connections-panel">
         <ul class="connections-list">${connList}</ul>
       </div>
+
+      ${renderMentorshipPanel()}
 
       <div class="action-buttons">
         ${canHire ? `<button class="btn" data-action="go-tavern">🍺 Taverna ${gameState.tavern.length > 0 ? `<span class="btn-badge">${gameState.tavern.length}</span>` : ''}</button>` : ''}
@@ -3940,6 +4430,28 @@ function renderPartyPreview(mission) {
   const party = partyIds.map(id => gameState.roster.find(a => a.id === id));
   const synergies = partyIds.length > 0 ? getActiveSynergies(party, mission.type) : [];
 
+  // NOVO: v4.0 - Validação de Rivalidade
+  const rivalPairs = validatePartyRivalry(partyIds);
+  let rivalryIssue = null;
+  if (rivalPairs.length > 0 && validSize) {
+    // Só resolve o conflito quando tenta aceitar
+    // Mas mostra aviso se houver rivais
+    const pair = rivalPairs[0]; // Pega o primeiro par de rivais
+    const name1 = pair.adv1.name.split(' ')[0];
+    const name2 = pair.adv2.name.split(' ')[0];
+    const typeLabel = pair.conn.type === 'RIVALRY' ? 'Rivalidade' : 'Desconfiança';
+    
+    rivalryIssue = {
+      detected: true,
+      name1,
+      name2,
+      typeLabel,
+      icon: pair.conn.type === 'RIVALRY' ? '⚔️' : '😒',
+      pair
+    };
+  }
+  // ────────────────────────────────────
+
   const connsInGroup = [];
   for (let i = 0; i < partyIds.length; i++) {
     for (let j = i + 1; j < partyIds.length; j++) {
@@ -4039,10 +4551,26 @@ function renderPartyPreview(mission) {
     </div>
   ` : ''}
 
+      ${rivalryIssue ? `
+        <div class="rivalry-warning">
+          <div class="rivalry-header">
+            <span class="rivalry-icon">${rivalryIssue.icon}</span>
+            <strong>${rivalryIssue.typeLabel} Detectada</strong>
+          </div>
+          <p class="rivalry-description">
+            ${rivalryIssue.name1} e ${rivalryIssue.name2} têm uma relação tensa. 
+            Ao aceitar a missão, haverá consequências...
+          </p>
+          <p class="refusal-note">
+            ⚠️ Possível: Custo extra (50%), Recusa (30%), ou Penalidade −15% (20%)
+          </p>
+        </div>
+      ` : ''}
+
       <button class="btn btn-primary btn-large" data-action="accept-mission"
         style="width:100%;margin-top:1rem;"
         ${!validSize ? 'disabled' : ''}>
-        ✓ Aceitar Missão
+        ✓ Aceitar Missão ${rivalryIssue ? '(com risco)' : ''}
       </button>
     </div>
   `;
@@ -4541,13 +5069,48 @@ document.getElementById('app').addEventListener('click', (e) => {
       renderScreen();
       break;
     case 'accept-mission': {
-      // Aceitar e voltar à guilda (ou ao quadro se ainda quiser pegar mais)
+      // NOVO: v4.0 - Validar e resolver rivalidade
       const m = gameState.currentMission;
       if (gameState.selectedParty.length >= m.minParty) {
-        acceptMission(m, gameState.selectedParty);
-        gameState.currentMission = null;
-        gameState.selectedParty = [];
-        goTo('GUILD');
+        const rivalPairs = validatePartyRivalry(gameState.selectedParty);
+        
+        if (rivalPairs.length > 0) {
+          // Há rivalidade - resolver conflito
+          const conflict = resolveRivalryConflict(rivalPairs[0]);
+          
+          if (conflict.type === 'EXTRA_COST') {
+            // Custo extra - verificar se tem ouro
+            if (gameState.gold >= conflict.goldCost) {
+              if (confirm(`${conflict.message}\n\nDeseja pagar ${conflict.goldCost} ouro para convencê-los?`)) {
+                gameState.gold -= conflict.goldCost;
+                acceptMission(m, gameState.selectedParty);
+                gameState.currentMission = null;
+                gameState.selectedParty = [];
+                goTo('GUILD');
+              }
+            } else {
+              alert(`${conflict.message}\n\nVocê não tem ouro suficiente! (Tem: ${gameState.gold}, Precisa: ${conflict.goldCost})`);
+            }
+          } else if (conflict.type === 'REFUSAL') {
+            // Recusa total
+            alert(`${conflict.message}\n\nRemova um deles da party para prosseguir.`);
+            renderScreen(); // Re-renderiza para mostrar o aviso
+          } else if (conflict.type === 'PENALTY') {
+            // Aceita com penalidade
+            if (confirm(`${conflict.message}\n\nDeseja aceitar a missão mesmo assim?`)) {
+              acceptMission(m, gameState.selectedParty);
+              gameState.currentMission = null;
+              gameState.selectedParty = [];
+              goTo('GUILD');
+            }
+          }
+        } else {
+          // Sem rivalidade - aceita normalmente
+          acceptMission(m, gameState.selectedParty);
+          gameState.currentMission = null;
+          gameState.selectedParty = [];
+          goTo('GUILD');
+        }
       }
       break;
     }
