@@ -1,0 +1,4655 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guild Connections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-bg:         #1a1510;
+  --color-bg-2:       #0f0c08;
+  --color-surface:    #2a2018;
+  --color-surface-2:  #352a1e;
+  --color-surface-3:  #453626;
+  --color-border:     #5a4530;
+  --color-border-2:   #7a5e3e;
+  --color-accent:     #c8922a;
+  --color-accent-2:   #e8b04a;
+  --color-text:       #e8d5b0;
+  --color-text-muted: #8a7a60;
+  --color-text-dim:   #6a5a40;
+  --color-success:    #6ab06a;
+  --color-warning:    #d8a830;
+  --color-danger:     #c84a4a;
+  --color-dead:       #4a4040;
+  --color-purple:     #9070c0;
+
+  --font-display: 'Cinzel', serif;
+  --font-body:    'Crimson Pro', serif;
+
+  --radius:  6px;
+  --radius-lg: 10px;
+  --shadow:  0 4px 20px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 24px rgba(200, 146, 42, 0.25);
+  --transition: 0.2s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, rgba(200,146,42,0.08), transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(100,40,40,0.06), transparent 60%),
+    var(--color-bg);
+  background-attachment: fixed;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 980px;
+}
+
+.screen { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* ─────────── HUD ─────────── */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.hud-item { display: flex; align-items: center; gap: 0.5rem; }
+.hud-item .icon { font-size: 1.15rem; }
+.hud .gold { color: var(--color-accent); }
+.hud .rep .rep-num {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  opacity: 0.85;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .hud { font-size: 0.82rem; padding: 0.6rem 0.8rem; }
+  .hud-item { gap: 0.3rem; }
+  .hud-item .icon { font-size: 1rem; }
+}
+
+/* ─────────── TÍTULO ─────────── */
+.screen-title {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+.game-title {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+  text-shadow: 0 0 40px rgba(200, 146, 42, 0.4);
+}
+.game-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+}
+.title-ornament {
+  font-size: 2rem;
+  color: var(--color-accent);
+  margin: 0.5rem 0 1.5rem;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+}
+.title-lore {
+  max-width: 520px;
+  margin: 2rem 0;
+  color: var(--color-text-muted);
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* ─────────── BOTÕES ─────────── */
+.btn {
+  font-family: var(--font-display);
+  font-weight: 600;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: all var(--transition);
+  text-transform: uppercase;
+}
+.btn:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-surface-2);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: linear-gradient(180deg, var(--color-accent-2), var(--color-accent));
+  color: #1a1510;
+  border-color: var(--color-accent);
+  box-shadow: 0 2px 10px rgba(200, 146, 42, 0.3);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--color-accent-2), var(--color-accent-2));
+  box-shadow: 0 4px 16px rgba(200, 146, 42, 0.5);
+  transform: translateY(-1px);
+}
+.btn-large {
+  padding: 0.9rem 2.4rem;
+  font-size: 1rem;
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+.btn-ghost:hover { color: var(--color-text); border-color: var(--color-border-2); }
+
+/* ─────────── ROSTER (GUILDA) ─────────── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 1.5rem 0 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title::before, .section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+.adv-card {
+  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.9rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  transition: all var(--transition);
+  position: relative;
+}
+.adv-card.dead {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.adv-card.injured { border-color: rgba(216, 168, 48, 0.4); }
+.adv-card.traumatized { border-color: rgba(144, 112, 192, 0.4); }
+.adv-card .portrait {
+  font-size: 2.2rem;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+.adv-info { flex: 1; min-width: 0; }
+.adv-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.adv-class {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.adv-stats-mini {
+  display: flex;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--color-text-dim);
+  margin-top: 0.2rem;
+}
+.adv-stats-mini span { display: flex; align-items: center; gap: 1px; }
+.status-badge {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline-block;
+}
+.status-healthy     { background: rgba(106, 176, 106, 0.15); color: #7acc7a; }
+.status-injured     { background: rgba(216, 168, 48, 0.18); color: var(--color-warning); }
+.status-traumatized { background: rgba(144, 112, 192, 0.18); color: var(--color-purple); }
+.status-dead        { background: rgba(122, 96, 96, 0.2); color: #806060; }
+.xp-bar  {
+  height: 3px;
+  background: var(--color-bg);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+  border-radius: 2px;
+  transition: width 0.5s;
+}
+.level-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* ─────────── CONEXÕES ─────────── */
+.connections-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+.connections-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.connections-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  padding: 0.35rem 0;
+}
+.conn-icon { font-size: 1.1rem; }
+.conn-empty {
+  color: var(--color-text-dim);
+  font-style: italic;
+  text-align: center;
+  padding: 0.5rem;
+}
+.conn-neutral { color: var(--color-text); }
+.conn-rivalry { color: var(--color-danger); }
+.conn-friendship { color: #6ab6da; }
+.conn-romance { color: #da6a9a; }
+.conn-mentor { color: var(--color-accent); }
+.conn-distrust { color: var(--color-warning); }
+
+/* ─────────── MISSÕES ─────────── */
+.missions-board {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.mission-card {
+  background: linear-gradient(135deg, var(--color-surface-2), var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.mission-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--diff-color, var(--color-border));
+}
+.mission-card:hover {
+  border-color: var(--color-accent);
+  transform: translateX(2px);
+  box-shadow: var(--shadow);
+}
+.mission-card.legendary {
+  --diff-color: var(--color-danger);
+  background:
+    radial-gradient(ellipse at right, rgba(200, 74, 74, 0.12), transparent 60%),
+    linear-gradient(135deg, var(--color-surface-2), var(--color-surface));
+  border-color: var(--color-danger);
+  animation: legendaryPulse 3s ease-in-out infinite;
+}
+@keyframes legendaryPulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(200, 74, 74, 0.2); }
+  50%      { box-shadow: 0 0 32px rgba(200, 74, 74, 0.4); }
+}
+.mission-easy   { --diff-color: var(--color-success); }
+.mission-medium { --diff-color: var(--color-warning); }
+.mission-hard   { --diff-color: var(--color-danger); }
+
+.mission-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.mission-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--color-text);
+}
+.difficulty-badge {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--diff-color);
+  color: var(--color-bg);
+  font-weight: 700;
+}
+.mission-desc {
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+.mission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--color-border);
+}
+.mission-meta strong { color: var(--color-text); font-family: var(--font-display); font-weight: 600; }
+.mission-meta .meta-gold { color: var(--color-accent); }
+
+/* ─────────── SELEÇÃO DE GRUPO ─────────── */
+.party-screen {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+}
+@media (max-width: 768px) {
+  .party-screen { grid-template-columns: 1fr; }
+}
+.party-mission-info {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.party-mission-info .req-attrs {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+.attr-chip {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.attr-chip.primary { border-color: var(--color-accent); color: var(--color-accent); }
+
+.party-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.65rem;
+}
+.party-card {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+.party-card.selected {
+  border-color: var(--color-accent);
+  background: linear-gradient(135deg, var(--color-surface-3), var(--color-surface-2));
+  box-shadow: 0 0 0 2px rgba(200, 146, 42, 0.3);
+}
+.party-card.unavailable { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+.party-card .pc-head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.party-card .pc-portrait { font-size: 1.6rem; }
+.party-card .pc-name {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+.party-card .pc-attrs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+}
+.attr-cell {
+  text-align: center;
+  padding: 2px;
+  background: var(--color-bg);
+  border-radius: 2px;
+  color: var(--color-text-dim);
+}
+.attr-cell.highlight-primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 700;
+}
+.attr-cell.highlight-secondary {
+  background: rgba(200, 146, 42, 0.3);
+  color: var(--color-accent-2);
+}
+.attr-cell .attr-label { display: block; font-size: 0.55rem; opacity: 0.8; }
+.pc-cost {
+  text-align: right;
+  font-family: var(--font-display);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Painel lateral de preview */
+.party-preview {
+  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  position: sticky;
+  top: 1rem;
+  height: fit-content;
+}
+.chance-display {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.chance-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+}
+.chance-value {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0.3rem 0;
+  transition: color 0.3s;
+}
+.preview-section {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-border);
+}
+.preview-section h4 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.preview-list {
+  list-style: none;
+  font-size: 0.88rem;
+}
+.preview-list li {
+  padding: 3px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.preview-bonus { color: var(--color-success); font-weight: 600; font-family: var(--font-display); font-size: 0.85rem; }
+.preview-penalty { color: var(--color-danger); font-weight: 600; font-family: var(--font-display); font-size: 0.85rem; }
+.preview-cost-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-display);
+}
+.preview-cost-row .cost-value {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+}
+.preview-cost-row .cost-value.unaffordable { color: var(--color-danger); }
+
+.nav-buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  justify-content: space-between;
+}
+
+/* ─────────── ANIMAÇÃO DE MISSÃO ─────────── */
+.screen-go {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+.go-mission-name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+.go-desc {
+  max-width: 520px;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+.dice-spinner {
+  font-size: 5rem;
+  display: inline-block;
+  animation: diceRoll 0.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 16px rgba(200, 146, 42, 0.5));
+}
+@keyframes diceRoll {
+  0%   { transform: rotate(0deg) scale(1); }
+  25%  { transform: rotate(90deg) scale(1.1); }
+  50%  { transform: rotate(180deg) scale(0.95); }
+  75%  { transform: rotate(270deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.go-status-text {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* ─────────── RESULTADO ─────────── */
+.result-screen {
+  text-align: center;
+  padding: 1rem 0;
+}
+.result-banner {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+.result-FULL_SUCCESS    {
+  background: linear-gradient(135deg, rgba(106,176,106,0.15), rgba(106,176,106,0.05));
+  border: 1px solid var(--color-success);
+  color: var(--color-success);
+}
+.result-PARTIAL_SUCCESS {
+  background: linear-gradient(135deg, rgba(216,168,48,0.15), rgba(216,168,48,0.05));
+  border: 1px solid var(--color-warning);
+  color: var(--color-warning);
+}
+.result-FAILURE         {
+  background: linear-gradient(135deg, rgba(200,74,74,0.15), rgba(200,74,74,0.05));
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+}
+.result-CATASTROPHIC    {
+  background: linear-gradient(135deg, rgba(74,40,40,0.4), rgba(74,40,40,0.15));
+  border: 1px solid #803030;
+  color: #ff6060;
+  animation: catastrophicShake 0.5s ease;
+}
+@keyframes catastrophicShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  40%      { transform: translateX(4px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+
+.roll-info {
+  font-family: var(--font-display);
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+.roll-info .roll-num {
+  color: var(--color-text);
+  font-size: 1.4rem;
+  margin: 0 0.5rem;
+}
+
+.events-list {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin: 1rem 0;
+  text-align: left;
+  list-style: none;
+}
+.events-list li {
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--color-border);
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+.events-list li:last-child { border-bottom: none; }
+.events-list .event-dramatic { color: var(--color-danger); font-style: normal; }
+
+.rewards-row {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+.reward-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  min-width: 140px;
+}
+.reward-label {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.reward-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+.reward-value.gold { color: var(--color-accent); }
+.reward-value.xp   { color: var(--color-success); }
+
+.casualties-section {
+  margin-top: 1.5rem;
+  text-align: left;
+}
+.casualty-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-warning);
+  border-radius: 3px;
+  margin-bottom: 0.4rem;
+}
+.casualty-row.DEAD { border-left-color: var(--color-danger); }
+.casualty-row.TRAUMATIZED { border-left-color: var(--color-purple); }
+.casualty-row.CAPTURED { border-left-color: var(--color-warning); background: rgba(216, 168, 48, 0.1); }
+.casualty-row .portrait { font-size: 1.4rem; }
+.casualty-row .cas-text { flex: 1; font-style: italic; }
+
+/* ─────────── GAME OVER ─────────── */
+.screen-end {
+  text-align: center;
+  padding: 1rem;
+}
+.end-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1rem;
+  color: var(--color-accent);
+}
+.end-narrative {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+  line-height: 1.8;
+}
+.survivors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+.survivor-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 0.75rem;
+}
+.survivor-card.dead {
+  opacity: 0.5;
+  filter: grayscale(1);
+  border-style: dashed;
+}
+.survivor-card .portrait { font-size: 2rem; display: block; margin-bottom: 0.4rem; }
+.survivor-card .name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: block;
+}
+.survivor-card .role {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+.tombstone { color: var(--color-text-dim); font-size: 0.75rem; margin-top: 0.2rem; }
+
+/* ─────────── UTIL ─────────── */
+
+/* Botão com badge numérico */
+.btn { position: relative; }
+.btn-badge {
+  display: inline-block;
+  background: var(--color-bg);
+  color: var(--color-accent);
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  margin-left: 0.4rem;
+  font-weight: 700;
+}
+.btn-primary .btn-badge {
+  background: var(--color-bg);
+  color: var(--color-accent);
+}
+.btn-sm {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+.action-buttons .btn-primary { flex: 1; min-width: 200px; max-width: 360px; }
+
+/* Allocated badge no card de aventureiro */
+.adv-card.allocated {
+  border-color: var(--color-accent);
+  background: linear-gradient(180deg, rgba(200,146,42,0.08), var(--color-surface));
+}
+.allocated-badge {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 1px 6px;
+  background: rgba(200, 146, 42, 0.2);
+  color: var(--color-accent);
+  border-radius: 99px;
+  margin-top: 3px;
+  text-transform: uppercase;
+}
+
+/* Missões aceitas no Hub */
+.accepted-missions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.accepted-card {
+  background: linear-gradient(135deg, var(--color-surface-2), var(--color-surface));
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.accepted-info { flex: 1; min-width: 0; }
+.accepted-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+.accepted-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+.accepted-meta .meta-gold { color: var(--color-accent); font-weight: 600; }
+.accepted-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.member-chip {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mission-easy-badge   { background: var(--color-success); color: var(--color-bg); }
+.mission-medium-badge { background: var(--color-warning); color: var(--color-bg); }
+.mission-hard-badge   { background: var(--color-danger); color: var(--color-bg); }
+.mission-legendary-badge { background: var(--color-danger); color: var(--color-bg); }
+
+/* Botão de re-roll dentro do card de missão */
+.mission-reroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 99px;
+  cursor: pointer;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  transition: all var(--transition);
+  letter-spacing: 0.04em;
+}
+.mission-reroll-btn:hover:not(:disabled) {
+  background: var(--color-surface-2);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.mission-reroll-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.mission-reroll-btn .reroll-cost {
+  color: var(--color-accent);
+}
+
+/* Selo "missão informada" */
+.investigated-mark {
+  display: inline-block;
+  background: rgba(112, 152, 200, 0.18);
+  color: #8eb6dc;
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  border-radius: 99px;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+/* Resumo no Quadro de Missões */
+.accepted-summary {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+.accepted-summary strong {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-right: 0.5rem;
+}
+.accepted-tag {
+  display: inline-block;
+  background: rgba(200, 146, 42, 0.15);
+  color: var(--color-accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-right: 0.3rem;
+  font-family: var(--font-display);
+}
+
+/* Taverna */
+.tavern-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.85rem;
+}
+.tavern-card {
+  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  position: relative;
+  transition: border-color var(--transition);
+}
+.tavern-card:hover { border-color: var(--color-border-2); }
+.tavern-card-header {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.tavern-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-border);
+}
+.hire-cost {
+  font-family: var(--font-display);
+  color: var(--color-accent);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.hire-cost.unaffordable { color: var(--color-danger); }
+
+/* Custos com modificador de reputação */
+.cost-discount { color: var(--color-success); }
+.cost-markup   { color: var(--color-warning); }
+.cost-original {
+  font-size: 0.7em;
+  color: var(--color-text-dim);
+  text-decoration: line-through;
+  margin-left: 0.3em;
+  font-weight: 400;
+}
+
+/* Aviso de missões recusadas */
+.refuse-warning {
+  text-align: center;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  background: rgba(216, 168, 48, 0.1);
+  border: 1px dashed rgba(216, 168, 48, 0.5);
+  border-radius: var(--radius);
+  color: var(--color-warning);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Mudança de reputação na tela de resultado */
+.rep-change-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1rem auto;
+  padding: 0.85rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  max-width: 400px;
+  font-family: var(--font-display);
+}
+.rep-change-block .rep-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+.rep-delta {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.rep-positive { color: var(--color-success); }
+.rep-negative { color: var(--color-danger); }
+.rep-tier-change {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+  margin-top: 0.3rem;
+  text-align: center;
+}
+
+/* Bloco de missões recusadas (mostrado antes do primeiro resultado) */
+.refused-block {
+  background: rgba(200, 74, 74, 0.08);
+  border: 1px dashed rgba(200, 74, 74, 0.4);
+  border-radius: var(--radius);
+  padding: 0.7rem 1rem;
+  margin: 0.5rem auto 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  font-style: italic;
+  max-width: 500px;
+}
+
+/* Modificador de ouro no display de recompensa */
+.reward-modifier {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-style: italic;
+  font-weight: 400;
+  margin-top: 0.2rem;
+}
+
+.emergency-banner {
+  background: linear-gradient(135deg, rgba(200, 146, 42, 0.15), rgba(200, 146, 42, 0.05));
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.25rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--color-accent-2);
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+}
+
+/* ─────────── SERVIÇOS DA GUILDA ─────────── */
+.service-block {
+  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.service-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--color-accent);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.04em;
+}
+.service-desc {
+  font-style: italic;
+  font-size: 0.92rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.55;
+}
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  flex-wrap: wrap;
+}
+.service-portrait {
+  font-size: 1.6rem;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+.service-info {
+  flex: 1;
+  min-width: 180px;
+}
+.service-info .adv-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+.service-action {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+.service-action .hire-cost {
+  font-size: 1rem;
+}
+
+/* ─────────── UTIL (orig) ─────────── */
+.text-muted { color: var(--color-text-muted); }
+.center { text-align: center; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+/* ─────────── LEVEL UP CHOICE ─────────── */
+.level-up-screen {
+  padding: 1rem;
+}
+.level-up-container {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.level-up-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.portrait-large {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  filter: drop-shadow(0 0 16px rgba(200, 146, 42, 0.4));
+}
+.level-up-title {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+  color: var(--color-accent);
+}
+.level-up-subtitle {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+.level-up-instruction {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.level-up-instruction h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+}
+.level-up-instruction p {
+  font-size: 1rem;
+  font-style: italic;
+}
+.attribute-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.attribute-choice-card {
+  background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  font-family: var(--font-body);
+}
+.attribute-choice-card:hover:not(.disabled) {
+  border-color: var(--color-accent);
+  background: linear-gradient(180deg, var(--color-surface-3), var(--color-surface-2));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+.attribute-choice-card.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: var(--color-border);
+}
+.attr-icon {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.attr-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.attr-values {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 0.3rem;
+}
+.current-value {
+  color: var(--color-text-muted);
+}
+.arrow {
+  color: var(--color-accent);
+  font-size: 1.2rem;
+}
+.new-value {
+  color: var(--color-accent);
+}
+.maxed-label {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-dim);
+  background: var(--color-bg);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ═════════════════════════════════════════════════════════════
+   DATA — Constantes, templates de aventureiros, missões
+   ═════════════════════════════════════════════════════════════ */
+const DATA = {
+  adventurers: [
+    // Guerreiros
+    { id: 'tpl_warrior_1', name: 'Edra Ferrocinza',    class: 'WARRIOR', level: 1, portrait: '⚔️', trait: 'BRAVE',
+      attributes: { strength:4, agility:2, wisdom:1, charisma:2, endurance:3 } },
+    { id: 'tpl_warrior_2', name: 'Thorn Quebrapedra',  class: 'WARRIOR', level: 2, portrait: '🛡️', trait: 'STUBBORN',
+      attributes: { strength:5, agility:1, wisdom:1, charisma:1, endurance:4 } },
+    { id: 'tpl_warrior_3', name: 'Kael Machado',       class: 'WARRIOR', level: 1, portrait: '⚔️', trait: 'AGGRESSIVE',
+      attributes: { strength:5, agility:2, wisdom:1, charisma:1, endurance:3 } },
+    { id: 'tpl_warrior_4', name: 'Brigid Escudoforte', class: 'WARRIOR', level: 1, portrait: '🛡️', trait: 'PROTECTIVE',
+      attributes: { strength:3, agility:2, wisdom:2, charisma:2, endurance:4 } },
+    
+    // Ladinos
+    { id: 'tpl_rogue_1',   name: 'Sable Passosuave',   class: 'ROGUE',   level: 1, portrait: '🗡️', trait: 'CUNNING',
+      attributes: { strength:1, agility:4, wisdom:2, charisma:3, endurance:2 } },
+    { id: 'tpl_rogue_2',   name: 'Nim Sombrafina',     class: 'ROGUE',   level: 2, portrait: '🌑', trait: 'CAUTIOUS',
+      attributes: { strength:2, agility:5, wisdom:2, charisma:2, endurance:2 } },
+    { id: 'tpl_rogue_3',   name: 'Ryn Fugaz',          class: 'ROGUE',   level: 1, portrait: '🗡️', trait: 'GREEDY',
+      attributes: { strength:2, agility:5, wisdom:1, charisma:2, endurance:2 } },
+    { id: 'tpl_rogue_4',   name: 'Vex Silente',        class: 'ROGUE',   level: 1, portrait: '🌑', trait: 'PARANOID',
+      attributes: { strength:1, agility:4, wisdom:3, charisma:1, endurance:3 } },
+    
+    // Magos
+    { id: 'tpl_mage_1',    name: 'Vael Cinzacéleste',  class: 'MAGE',    level: 1, portrait: '🔮', trait: 'CURIOUS',
+      attributes: { strength:1, agility:2, wisdom:5, charisma:2, endurance:1 } },
+    { id: 'tpl_mage_2',    name: 'Orel o Cinzento',    class: 'MAGE',    level: 2, portrait: '📜', trait: 'METHODICAL',
+      attributes: { strength:1, agility:1, wisdom:5, charisma:3, endurance:2 } },
+    { id: 'tpl_mage_3',    name: 'Lyra Flama',         class: 'MAGE',    level: 1, portrait: '🔥', trait: 'IMPULSIVE',
+      attributes: { strength:1, agility:2, wisdom:5, charisma:3, endurance:1 } },
+    { id: 'tpl_mage_4',    name: 'Zephir Arcano',      class: 'MAGE',    level: 1, portrait: '⚡', trait: 'ARROGANT',
+      attributes: { strength:1, agility:3, wisdom:5, charisma:1, endurance:2 } },
+    
+    // Clérigos
+    { id: 'tpl_cleric_1',  name: 'Serra Luzbranda',    class: 'CLERIC',  level: 1, portrait: '✨', trait: 'COMPASSIONATE',
+      attributes: { strength:2, agility:2, wisdom:4, charisma:2, endurance:3 } },
+    { id: 'tpl_cleric_2',  name: 'Davan Pedrafé',      class: 'CLERIC',  level: 2, portrait: '🕊️', trait: 'STOIC',
+      attributes: { strength:2, agility:1, wisdom:4, charisma:3, endurance:4 } },
+    { id: 'tpl_cleric_3',  name: 'Mira Alvorecer',     class: 'CLERIC',  level: 1, portrait: '🌅', trait: 'OPTIMISTIC',
+      attributes: { strength:1, agility:2, wisdom:5, charisma:3, endurance:2 } },
+    { id: 'tpl_cleric_4',  name: 'Theron Justo',       class: 'CLERIC',  level: 1, portrait: '⚖️', trait: 'RIGHTEOUS',
+      attributes: { strength:3, agility:1, wisdom:4, charisma:2, endurance:3 } },
+  ],
+
+  missions: [
+    // FÁCEIS
+    { id: 'msn_goblin_cave', name: 'A Caverna dos Goblin', type: 'DUNGEON',
+      difficulty: 'EASY', difficultyMod: 0,
+      description: 'Moradores reportam incursões noturnas. Limpe o ninho antes do próximo amanhecer.',
+      primaryAttr: 'strength', secondaryAttr: 'endurance',
+      minParty: 2, maxParty: 4,
+      reward: { gold: 70 }, risk: 'Um membro pode sair ferido.' },
+    { id: 'msn_stolen_scroll', name: 'O Pergaminho Roubado', type: 'INFILTRATION',
+      difficulty: 'EASY', difficultyMod: 0,
+      description: 'Um mercador perdeu um documento valioso para ladrões de rua. Recupere-o discretamente.',
+      primaryAttr: 'agility', secondaryAttr: 'charisma',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 60 }, risk: 'Falha expõe a guilda à multa da guarda.' },
+    { id: 'msn_lost_apprentice', name: 'O Aprendiz Perdido', type: 'ARTIFACT',
+      difficulty: 'EASY', difficultyMod: 0,
+      description: 'O aprendiz de um alquimista sumiu no bosque com um amuleto raro. Tragam-no de volta.',
+      primaryAttr: 'wisdom', secondaryAttr: 'agility',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 65 }, risk: 'O bosque tem perigos próprios.' },
+
+    // MÉDIAS
+    { id: 'msn_ancient_ruin', name: 'Ruína do Estudioso', type: 'ARTIFACT',
+      difficulty: 'MEDIUM', difficultyMod: 10,
+      description: 'Um nobre paga bem por relíquias de uma torre em ruínas. O lugar está infestado de mortos-vivos.',
+      primaryAttr: 'wisdom', secondaryAttr: 'endurance',
+      minParty: 2, maxParty: 4,
+      reward: { gold: 120 }, risk: 'Magia instável pode traumatizar membros.' },
+    { id: 'msn_caravan_escort', name: 'Escolta do Comboio', type: 'DUNGEON',
+      difficulty: 'MEDIUM', difficultyMod: 10,
+      description: 'Uma caravana de especiarias segue pela Estrada das Pedras. Bandidos a aguardam.',
+      primaryAttr: 'strength', secondaryAttr: 'agility',
+      minParty: 3, maxParty: 4,
+      reward: { gold: 110 }, risk: 'Baixas são prováveis em emboscada.' },
+    { id: 'msn_noble_secret', name: 'O Segredo do Nobre', type: 'INFILTRATION',
+      difficulty: 'MEDIUM', difficultyMod: 10,
+      description: 'Alguém está chantageando um senador. Descubra quem — sem que ninguém saiba que estiveram lá.',
+      primaryAttr: 'agility', secondaryAttr: 'wisdom',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 130 }, risk: 'Descobertos, a missão vira crise diplomática.' },
+
+    // DIFÍCEIS
+    { id: 'msn_cursed_mine', name: 'A Mina Amaldiçoada', type: 'DUNGEON',
+      difficulty: 'HARD', difficultyMod: 22,
+      description: 'Mineiros desapareceram. Os que voltaram não falam mais. Algo vive nas galerias.',
+      primaryAttr: 'strength', secondaryAttr: 'wisdom',
+      minParty: 3, maxParty: 4,
+      reward: { gold: 190 }, risk: 'Alta chance de ferimentos graves e trauma.' },
+    { id: 'msn_forbidden_library', name: 'A Biblioteca Proibida', type: 'ARTIFACT',
+      difficulty: 'HARD', difficultyMod: 22,
+      description: 'Um grimório proibido foi selado numa biblioteca guardada por construtos arcanos.',
+      primaryAttr: 'wisdom', secondaryAttr: 'agility',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 180 }, risk: 'Magia descontrolada pode matar.' },
+
+    // Mais missões FÁCEIS
+    { id: 'msn_herb_gathering', name: 'Colheita de Ervas Raras', type: 'ARTIFACT',
+      difficulty: 'EASY', difficultyMod: 0,
+      description: 'Um curandeiro precisa de ervas que crescem apenas no Vale das Névoas. Trajeto simples, mas tedioso.',
+      primaryAttr: 'wisdom', secondaryAttr: 'endurance',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 65 }, risk: 'O vale pode esconder surpresas.' },
+    { id: 'msn_lost_pet', name: 'O Gato da Baronesa', type: 'INFILTRATION',
+      difficulty: 'EASY', difficultyMod: 0,
+      description: 'A baronesa pagará bem para ter seu gato de estimação de volta. Ele foi visto nos telhados do mercado.',
+      primaryAttr: 'agility', secondaryAttr: 'charisma',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 70 }, risk: 'Gatos não cooperam facilmente.' },
+    { id: 'msn_tavern_brawl', name: 'Quebra-Quebra na Taverna', type: 'DUNGEON',
+      difficulty: 'EASY', difficultyMod: 0,
+      description: 'Mercenários bêbados estão destruindo a Taverna do Javali. O dono quer ordem restaurada.',
+      primaryAttr: 'strength', secondaryAttr: 'charisma',
+      minParty: 2, maxParty: 4,
+      reward: { gold: 60 }, risk: 'Brigas podem sair do controle.' },
+
+    // Mais missões MÉDIAS
+    { id: 'msn_haunted_manor', name: 'Solar Assombrado', type: 'ARTIFACT',
+      difficulty: 'MEDIUM', difficultyMod: 10,
+      description: 'Herdeiros querem explorar o solar familiar, mas espíritos inquietos vagam pelos corredores.',
+      primaryAttr: 'wisdom', secondaryAttr: 'charisma',
+      minParty: 2, maxParty: 4,
+      reward: { gold: 125 }, risk: 'Manifestações espectrais podem assustar.' },
+    { id: 'msn_river_monster', name: 'A Criatura do Rio', type: 'DUNGEON',
+      difficulty: 'MEDIUM', difficultyMod: 10,
+      description: 'Pescadores desapareceram. Algo grande e faminto habita as águas turvas do rio Serpentino.',
+      primaryAttr: 'strength', secondaryAttr: 'endurance',
+      minParty: 3, maxParty: 4,
+      reward: { gold: 115 }, risk: 'Combate em terreno aquático é perigoso.' },
+    { id: 'msn_smuggler_ring', name: 'Rede de Contrabando', type: 'INFILTRATION',
+      difficulty: 'MEDIUM', difficultyMod: 10,
+      description: 'A guarda suspeita de contrabando nas docas. Infiltrem-se e descubram os envolvidos.',
+      primaryAttr: 'agility', secondaryAttr: 'charisma',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 135 }, risk: 'Contrabandistas não perdoam traidores.' },
+
+    // Mais missões DIFÍCEIS
+    { id: 'msn_cult_ritual', name: 'O Ritual Proibido', type: 'ARTIFACT',
+      difficulty: 'HARD', difficultyMod: 22,
+      description: 'Um culto planeja invocar algo terrível nas catacumbas. Interrompam o ritual antes da lua cheia.',
+      primaryAttr: 'wisdom', secondaryAttr: 'strength',
+      minParty: 3, maxParty: 4,
+      reward: { gold: 200 }, risk: 'Magia profana corrompe corpo e mente.' },
+    { id: 'msn_warlord', name: 'O Senhor da Guerra', type: 'DUNGEON',
+      difficulty: 'HARD', difficultyMod: 22,
+      description: 'Um chefe bandido fortificou-se nas colinas. Sua quadrilha aterroriza a região.',
+      primaryAttr: 'strength', secondaryAttr: 'agility',
+      minParty: 3, maxParty: 4,
+      reward: { gold: 195 }, risk: 'Combate contra múltiplos inimigos.' },
+    { id: 'msn_palace_heist', name: 'Roubo no Palácio', type: 'INFILTRATION',
+      difficulty: 'HARD', difficultyMod: 22,
+      description: 'Um artefato roubado está sendo leiloado ilegalmente dentro do palácio. Recuperem-no sem serem vistos.',
+      primaryAttr: 'agility', secondaryAttr: 'wisdom',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 185 }, risk: 'Guardas do palácio não fazem prisioneiros.' },
+
+    // ── MISSÕES ESPECIAIS (RARAS — aparecem ocasionalmente) ──
+    // isSpecial: true marca a missão como tendo loot garantido + chance lendária.
+    { id: 'msn_dragon_hoard', name: 'O Tesouro do Drago', type: 'ARTIFACT',
+      difficulty: 'HARD', difficultyMod: 25,
+      description: 'Um caçador de tesouros encontrou os restos de um covil draconiano. O ouro é vasto — e o que dorme entre as moedas, também.',
+      primaryAttr: 'strength', secondaryAttr: 'wisdom',
+      minParty: 3, maxParty: 4,
+      reward: { gold: 220 }, risk: 'Há mais que ouro escondido nas brasas.',
+      isSpecial: true },
+    { id: 'msn_ancient_vault', name: 'O Cofre dos Antigos', type: 'ARTIFACT',
+      difficulty: 'HARD', difficultyMod: 25,
+      description: 'Selos pré-imperiais foram quebrados sob a cidade. Reliquários esperam — e armadilhas que nunca foram desarmadas.',
+      primaryAttr: 'wisdom', secondaryAttr: 'agility',
+      minParty: 2, maxParty: 3,
+      reward: { gold: 210 }, risk: 'O que protege esses cofres não dorme.',
+      isSpecial: true },
+    { id: 'msn_lost_armory', name: 'O Arsenal Perdido', type: 'INFILTRATION',
+      difficulty: 'HARD', difficultyMod: 25,
+      description: 'Um forte abandonado da Antiga Ordem foi redescoberto. Dizem que as armas lá forjadas ainda cantam quando empunhadas.',
+      primaryAttr: 'agility', secondaryAttr: 'strength',
+      minParty: 3, maxParty: 4,
+      reward: { gold: 215 }, risk: 'O forte tem guardiões antigos.',
+      isSpecial: true },
+
+    // FINAL — LENDÁRIAS
+    { id: 'msn_final_lich', name: 'A Lich Esquecida', type: 'DUNGEON',
+      difficulty: 'LEGENDARY', difficultyMod: 50,
+      description: 'Nas profundezas da Necrópole de Valdrun, uma Lich desperta após mil anos. A cidade tem dias.',
+      primaryAttr: 'wisdom', secondaryAttr: 'endurance',
+      minParty: 4, maxParty: 4,
+      reward: { gold: 400 }, risk: 'Morte certa para os despreparados.',
+      isFinal: true, finalKey: 'LICH' },
+    { id: 'msn_final_dragon', name: 'O Dragão das Cinzas', type: 'DUNGEON',
+      difficulty: 'LEGENDARY', difficultyMod: 50,
+      description: 'Fumaça avermelhada cobre o horizonte. Um dragão antigo reclama as montanhas — e logo a cidade.',
+      primaryAttr: 'strength', secondaryAttr: 'endurance',
+      minParty: 4, maxParty: 4,
+      reward: { gold: 400 }, risk: 'Morte certa para os despreparados.',
+      isFinal: true, finalKey: 'DRAGON' },
+    { id: 'msn_final_court', name: 'A Conspiração da Corte', type: 'INFILTRATION',
+      difficulty: 'LEGENDARY', difficultyMod: 50,
+      description: 'A guilda foi armada numa conspiração de assassinato real. Provem a inocência antes do amanhecer.',
+      primaryAttr: 'charisma', secondaryAttr: 'wisdom',
+      minParty: 4, maxParty: 4,
+      reward: { gold: 400 }, risk: 'Falha significa o fim da guilda.',
+      isFinal: true, finalKey: 'COURT' },
+  ],
+
+  // ── ITENS / EQUIPAMENTOS ──────────────────────────────────
+  // slot: 'weapon' | 'armor' | 'trinket'
+  // rarity: 'COMMON' | 'UNCOMMON' | 'RARE' | 'LEGENDARY'
+  // bonuses: { atributo: +N }
+  // dropOnly: true significa que NÃO aparece na loja (só em missões)
+  items: [
+    // ── ARMAS ──────────────────────────────────────────────────
+    { id: 'itm_iron_sword', name: 'Espada de Ferro', slot: 'weapon', rarity: 'COMMON',
+      icon: '⚔️', price: 80, bonuses: { strength: 1 },
+      description: 'Uma lâmina simples mas confiável.' },
+    { id: 'itm_short_bow', name: 'Arco Curto', slot: 'weapon', rarity: 'COMMON',
+      icon: '🏹', price: 80, bonuses: { agility: 1 },
+      description: 'Leve e preciso à média distância.' },
+    { id: 'itm_apprentice_staff', name: 'Cajado de Aprendiz', slot: 'weapon', rarity: 'COMMON',
+      icon: '🪄', price: 80, bonuses: { wisdom: 1 },
+      description: 'Canaliza magia menor com estabilidade.' },
+    { id: 'itm_holy_mace', name: 'Maça Sagrada', slot: 'weapon', rarity: 'UNCOMMON',
+      icon: '🔨', price: 180, bonuses: { strength: 1, wisdom: 1 },
+      description: 'Abençoada em altares antigos. Fere corpo e espírito.' },
+    { id: 'itm_silvered_dagger', name: 'Adaga Prateada', slot: 'weapon', rarity: 'UNCOMMON',
+      icon: '🗡️', price: 180, bonuses: { agility: 2 },
+      description: 'Prata fina, perfeita para golpes precisos.' },
+    { id: 'itm_dragonfang_blade', name: 'Lâmina Presa-Dragão', slot: 'weapon', rarity: 'RARE',
+      icon: '🗡️', price: 380, bonuses: { strength: 2, endurance: 1 },
+      description: 'Forjada das presas de um dragão antigo. Vibra com fogo latente.', dropOnly: true },
+    { id: 'itm_arcane_orb', name: 'Orbe Arcano', slot: 'weapon', rarity: 'RARE',
+      icon: '🔮', price: 380, bonuses: { wisdom: 3 },
+      description: 'Pulsa com poder elemental adormecido.', dropOnly: true },
+    { id: 'itm_godslayer', name: 'Algoz dos Deuses', slot: 'weapon', rarity: 'LEGENDARY',
+      icon: '⚜️', price: 0, bonuses: { strength: 3, wisdom: 2 },
+      description: 'Diz a lenda que cortou o véu entre mundos. Não tem preço.', dropOnly: true },
+
+    // ── ARMADURAS ──────────────────────────────────────────────
+    { id: 'itm_leather_armor', name: 'Armadura de Couro', slot: 'armor', rarity: 'COMMON',
+      icon: '🦺', price: 90, bonuses: { endurance: 1 },
+      description: 'Proteção básica que não atrapalha o movimento.' },
+    { id: 'itm_chain_mail', name: 'Cota de Malha', slot: 'armor', rarity: 'COMMON',
+      icon: '🛡️', price: 90, bonuses: { endurance: 1, agility: -0 },
+      description: 'Anéis de aço entrelaçados. Pesada mas resistente.' },
+    { id: 'itm_mage_robes', name: 'Vestes de Mago', slot: 'armor', rarity: 'COMMON',
+      icon: '🥼', price: 90, bonuses: { wisdom: 1 },
+      description: 'Tecido encantado que fortalece concentração arcana.' },
+    { id: 'itm_plate_armor', name: 'Armadura de Placas', slot: 'armor', rarity: 'UNCOMMON',
+      icon: '⛓️', price: 200, bonuses: { endurance: 2 },
+      description: 'Aço de alta qualidade. O alvo de muitas espadas é também sua tumba.' },
+    { id: 'itm_shadow_cloak', name: 'Manto das Sombras', slot: 'armor', rarity: 'UNCOMMON',
+      icon: '🧥', price: 200, bonuses: { agility: 1, charisma: 1 },
+      description: 'Tecida com fibras que se confundem com a escuridão.' },
+    { id: 'itm_aegis_shield', name: 'Égide do Guardião', slot: 'armor', rarity: 'RARE',
+      icon: '🛡️', price: 400, bonuses: { endurance: 3 },
+      description: 'Escudo lendário que repeliu mil flechas em batalhas esquecidas.', dropOnly: true },
+
+    // ── TALISMÃS / ACESSÓRIOS ──────────────────────────────────
+    { id: 'itm_silver_ring', name: 'Anel de Prata', slot: 'trinket', rarity: 'COMMON',
+      icon: '💍', price: 70, bonuses: { charisma: 1 },
+      description: 'Discreto e elegante. Abre portas em cortes.' },
+    { id: 'itm_focus_crystal', name: 'Cristal de Foco', slot: 'trinket', rarity: 'COMMON',
+      icon: '💎', price: 70, bonuses: { wisdom: 1 },
+      description: 'Cristal lapidado que afasta distrações.' },
+    { id: 'itm_lucky_charm', name: 'Amuleto da Sorte', slot: 'trinket', rarity: 'UNCOMMON',
+      icon: '🍀', price: 170, bonuses: { agility: 1, charisma: 1 },
+      description: 'Diz-se que muda o destino dos dados — pouco que seja.' },
+    { id: 'itm_phoenix_feather', name: 'Pena de Fênix', slot: 'trinket', rarity: 'RARE',
+      icon: '🪶', price: 350, bonuses: { endurance: 2, wisdom: 1 },
+      description: 'Sussurra resistência ao portador. Sobreviventes juram que arde quando ferimentos mortais chegam.', dropOnly: true },
+    { id: 'itm_crown_fragment', name: 'Fragmento da Coroa', slot: 'trinket', rarity: 'LEGENDARY',
+      icon: '👑', price: 0, bonuses: { charisma: 3, wisdom: 1 },
+      description: 'Pedaço de uma coroa de rei caído. Quem o porta comanda atenção.', dropOnly: true },
+  ],
+
+  config: {
+    hireCostByLevel: { 1: 60, 2: 140, 3: 250 },
+    xpToLevel:       { 1: 60, 2: 150 },
+    xpRewardByResult: {
+      FULL_SUCCESS: 45, PARTIAL_SUCCESS: 45, FAILURE: 10, CATASTROPHIC: 0,
+    },
+    maxSuccessChance: 85,
+    partialThreshold: 15,
+    failThreshold: 40,
+    // ── Economia Expandida ──────────────────────────────────────
+    rosterStartingSlots: 8,        // capacidade inicial do roster
+    rosterMaxSlots: 10,            // teto absoluto
+    rosterSlotCosts: [200, 350],   // custo do 1º e do 2º slot extra (vai de 8→9→10)
+    clinicHealCost: 60,            // ouro para curar 1 ferido instantaneamente
+    clinicTraumaCost: 100,         // ouro para curar 1 traumatizado
+    missionRerollCost: 50,         // ouro para trocar uma missão por outra de mesma dificuldade
+    informantInfoCost: 70,         // ouro para investigar uma missão e reduzir sua dificuldade
+    informantDifficultyReduction: 10, // quanto a investigação reduz no difficultyMod (≈ +10% na chance)
+    // ── Reputação da Guilda ─────────────────────────────────────
+    // Tiers ordenados do pior para o melhor; cada um tem o limite MÍNIMO de reputação para entrar nele.
+    // goldMod: multiplicador da recompensa (1.0 = neutro). costMod: multiplicador dos custos de serviços.
+    reputationTiers: [
+      { key: 'DISGRACED', minRep: -999, label: 'Em desgraça',  goldMod: 0.85, costMod: 1.30, color: '#803030' },
+      { key: 'INFAMOUS',  minRep: -8,   label: 'Infame',       goldMod: 0.90, costMod: 1.20, color: '#b04040' },
+      { key: 'DISLIKED',  minRep: -4,   label: 'Mal-vista',    goldMod: 0.95, costMod: 1.10, color: '#c88040' },
+      { key: 'NEUTRAL',   minRep:  0,   label: 'Neutra',       goldMod: 1.00, costMod: 1.00, color: '#8a7a60' },
+      { key: 'LIKED',     minRep:  4,   label: 'Bem-vista',    goldMod: 1.05, costMod: 1.00, color: '#7acc7a' },
+      { key: 'FAMOUS',    minRep:  8,   label: 'Famosa',       goldMod: 1.15, costMod: 0.90, color: '#6ab06a' },
+      { key: 'LEGENDARY', minRep: 12,   label: 'Lendária',     goldMod: 1.25, costMod: 0.85, color: '#e8b04a' },
+    ],
+    // ── Conexões ────────────────────────────────────────────────
+    connectionBonusByType: {
+      CAMARADAGEM: 5,
+      RIVALRY: -5,
+      FRIENDSHIP: 10,
+      ROMANCE: 15,
+      MENTOR: 8,
+      DISTRUST: -8,
+    },
+    classSynergies: [
+      { classes: ['WARRIOR', 'CLERIC'], bonus: 5,
+        description: 'Proteção Sagrada (reduz risco de morte)', deathProtection: true },
+      { classes: ['MAGE', 'ROGUE'], bonus: 5,
+        description: 'Infiltração Arcana', missionTypes: ['INFILTRATION', 'ARTIFACT'] },
+      { classes: ['WARRIOR', 'WARRIOR'], bonus: 5,
+        description: 'Formação de Combate', missionTypes: ['DUNGEON'] },
+      { classes: ['MAGE', 'CLERIC'], bonus: 4,
+        description: 'Comunhão Mística', missionTypes: ['ARTIFACT'] },
+    ],
+    missionPoolByRound: {
+      1: ['EASY','EASY','MEDIUM'],
+      2: ['EASY','EASY','MEDIUM'],
+      3: ['EASY','MEDIUM','MEDIUM'],
+      4: ['EASY','MEDIUM','MEDIUM'],
+      5: ['MEDIUM','MEDIUM','HARD'],
+      6: ['MEDIUM','MEDIUM','HARD'],
+      7: ['MEDIUM','HARD','HARD'],
+      8: ['MEDIUM','HARD','HARD'],
+      9: ['HARD','HARD','HARD'],
+      10: ['LEGENDARY'],
+    },
+    attrLabels: {
+      strength: 'For', agility: 'Agi', wisdom: 'Sab',
+      charisma: 'Car', endurance: 'Res',
+    },
+    classLabels: {
+      WARRIOR: 'Guerreiro', ROGUE: 'Ladino',
+      MAGE: 'Mago', CLERIC: 'Clérigo',
+    },
+    traits: {
+      BRAVE: { name: 'Corajoso', desc: '+5% em Masmorras', missionType: 'DUNGEON', bonus: 5 },
+      STUBBORN: { name: 'Teimoso', desc: '+5% em missões Difíceis/Lendárias', minDifficulty: 'HARD', bonus: 5 },
+      AGGRESSIVE: { name: 'Agressivo', desc: '+5% em Masmorras', missionType: 'DUNGEON', bonus: 5 },
+      PROTECTIVE: { name: 'Protetor', desc: '+10% em missões de Resgate', isRescue: true, bonus: 10 },
+      CUNNING: { name: 'Astuto', desc: '+5% em Infiltração', missionType: 'INFILTRATION', bonus: 5 },
+      CAUTIOUS: { name: 'Cauteloso', desc: '+5% em Infiltração', missionType: 'INFILTRATION', bonus: 5 },
+      GREEDY: { name: 'Ganancioso', desc: '+5% em Artefatos', missionType: 'ARTIFACT', bonus: 5 },
+      PARANOID: { name: 'Paranoico', desc: 'Sempre em alerta (+5% Infiltração)', missionType: 'INFILTRATION', bonus: 5 },
+      CURIOUS: { name: 'Curioso', desc: '+5% em Artefatos', missionType: 'ARTIFACT', bonus: 5 },
+      METHODICAL: { name: 'Metódico', desc: '+5% em Artefatos', missionType: 'ARTIFACT', bonus: 5 },
+      IMPULSIVE: { name: 'Impulsivo', desc: '+5% em Masmorras', missionType: 'DUNGEON', bonus: 5 },
+      ARROGANT: { name: 'Arrogante', desc: '+5% se for Nível 3', minLevel: 3, bonus: 5 },
+      COMPASSIONATE: { name: 'Compassivo', desc: '+10% em Resgates', isRescue: true, bonus: 10 },
+      STOIC: { name: 'Estoico', desc: '+5% em missões Difíceis/Lendárias', minDifficulty: 'HARD', bonus: 5 },
+      OPTIMISTIC: { name: 'Otimista', desc: 'Traz esperança (+5% passivo sempre)', passive: true, bonus: 5 },
+      RIGHTEOUS: { name: 'Justo', desc: '+5% em Masmorras', missionType: 'DUNGEON', bonus: 5 },
+    },
+    difficultyLabels: {
+      EASY: 'Fácil', MEDIUM: 'Média',
+      HARD: 'Difícil', LEGENDARY: 'Lendária',
+    },
+    missionTypeLabels: {
+      DUNGEON: 'Masmorra', INFILTRATION: 'Infiltração',
+      ARTIFACT: 'Artefato',
+    },
+    // ── Itens / Inventário ────────────────────────────────────
+    slotLabels: {
+      weapon: 'Arma', armor: 'Armadura', trinket: 'Talismã',
+    },
+    rarityLabels: {
+      COMMON: 'Comum', UNCOMMON: 'Incomum',
+      RARE: 'Raro', LEGENDARY: 'Lendário',
+    },
+    rarityColors: {
+      COMMON: '#8a7a60', UNCOMMON: '#6ab06a',
+      RARE: '#7a9fcc', LEGENDARY: '#e8b04a',
+    },
+    // Tamanho da loja: quantos itens aparecem por rodada
+    merchantStockSize: 5,
+    // Chance de drop de item em sucesso total (15%)
+    itemDropChanceFullSuccess: 0.15,
+    // Chance de drop em sucesso parcial (8%)
+    itemDropChancePartialSuccess: 0.08,
+    // Probabilidades de raridade para drops normais
+    // Pesos: 60% common, 30% uncommon, 10% rare em sucesso total
+    dropRarityWeights: {
+      FULL_SUCCESS: { COMMON: 50, UNCOMMON: 35, RARE: 15 },
+      PARTIAL_SUCCESS: { COMMON: 75, UNCOMMON: 25, RARE: 0 },
+      SPECIAL_MISSION: { COMMON: 0, UNCOMMON: 20, RARE: 60, LEGENDARY: 20 },
+    },
+  },
+};
+
+/* ═════════════════════════════════════════════════════════════
+   STATE — Estado global do jogo
+   ═════════════════════════════════════════════════════════════ */
+let gameState = {
+  screen: 'TITLE',
+  round: 1,
+  gold: 180,
+  reputation: 0,         // reputação da guilda (pode ser positiva ou negativa)
+  finalBossType: null,
+  roster: [],            // aventureiros contratados
+  rosterSlots: 8,        // capacidade atual do roster (pode crescer até rosterMaxSlots)
+  adventurerPool: [],    // pool completo de aventureiros disponíveis (não contratados)
+  tavern: [],            // aventureiros visíveis na taverna (rotaciona a cada rodada)
+  availableMissions: [], // missões disponíveis nesta rodada
+  acceptedMissions: [],  // missões aceitas na rodada atual: [{ mission, partyIds }]
+  currentMission: null,  // missão sendo configurada (na tela PARTY)
+  selectedParty: [],     // grupo sendo montado para currentMission
+  resultsQueue: [],      // resultados a mostrar (um por missão aceita) após executar
+  currentResultIndex: 0,
+  emergencyVolunteers: 0,
+  connections: {},
+  lastRefusedSummary: null, // resumo da última rodada: missões recusadas e reputação perdida
+  pendingLevelUps: [],       // IDs de aventureiros que subiram de nível e precisam escolher atributo
+  pendingMissionEvent: null, // evento interativo durante missão: { type, data, choices }
+  rescueMissions: [],        // missões de resgate de aventureiros capturados
+  // ── INVENTÁRIO E MERCADOR ─────────────────────────────────────
+  playerInventory: [],       // [{itemId, instanceId}] — itens não equipados, pertencentes à guilda
+  merchantStock: [],         // [{itemId, instanceId, price}] — itens à venda na rodada atual
+};
+
+/* ═════════════════════════════════════════════════════════════
+   GAME LOGIC — Funções puras
+   ═════════════════════════════════════════════════════════════ */
+
+function refreshTavern() {
+  // Atualiza a taverna com 4-6 aventureiros aleatórios do pool
+  // (aventureiros que não estão no roster)
+  const available = gameState.adventurerPool.filter(a => 
+    !gameState.roster.find(r => r.id === a.id)
+  );
+  
+  if (available.length === 0) {
+    gameState.tavern = [];
+    return;
+  }
+  
+  // Sorteia 4-6 aventureiros (ou todos se houver menos que 4)
+  const tavernSize = Math.min(Math.floor(Math.random() * 3) + 4, available.length);
+  const shuffled = [...available].sort(() => Math.random() - 0.5);
+  gameState.tavern = shuffled.slice(0, tavernSize);
+}
+
+function initGame() {
+  const finalTypes = ['LICH', 'DRAGON', 'COURT'];
+  gameState.finalBossType = finalTypes[Math.floor(Math.random() * 3)];
+
+  // Cria instâncias de todos os templates com IDs únicos
+  const allAdventurers = DATA.adventurers.map((tpl, i) => ({
+    ...tpl,
+    attributes: { ...tpl.attributes },
+    id: `adv_${i}`,
+    xp: 0,
+    status: 'HEALTHY',
+    injuredRoundsLeft: 0,
+    hireCost: DATA.config.hireCostByLevel[tpl.level],
+    // Equipamento e inventário pessoal
+    equipment: { weapon: null, armor: null, trinket: null },
+  }));
+
+  // Roster inicial: 4 aventureiros nível 1 (1 de cada classe)
+  const startingClasses = ['WARRIOR', 'ROGUE', 'MAGE', 'CLERIC'];
+  const starters = [];
+  for (const cls of startingClasses) {
+    const candidate = allAdventurers.find(a => a.class === cls && a.level === 1 && !starters.includes(a));
+    if (candidate) starters.push(candidate);
+  }
+  gameState.roster = starters;
+  
+  // Armazena o pool completo de aventureiros disponíveis (exceto os do roster)
+  gameState.adventurerPool = allAdventurers.filter(a => !starters.includes(a));
+  
+  // Inicializa a taverna com 4 aventureiros aleatórios do pool
+  refreshTavern();
+
+  gameState.round = 1;
+  gameState.gold = 180;
+  gameState.reputation = 0;
+  gameState.rosterSlots = DATA.config.rosterStartingSlots;
+  gameState.connections = {};
+  gameState.acceptedMissions = [];
+  gameState.currentMission = null;
+  gameState.selectedParty = [];
+  gameState.resultsQueue = [];
+  gameState.currentResultIndex = 0;
+  gameState.emergencyVolunteers = 0;
+  gameState.lastRefusedSummary = null;
+  gameState.pendingLevelUps = [];
+  gameState.pendingMissionEvent = null;
+  gameState.rescueMissions = [];
+  gameState.playerInventory = [];
+  gameState.merchantStock = [];
+  refreshMerchant();
+  gameState.availableMissions = generateMissions(1);
+}
+
+function generateMissions(round) {
+  const pool = DATA.config.missionPoolByRound[round];
+  const result = [];
+
+  if (round === 10) {
+    // Missão final: seleciona pela finalKey sorteada
+    const final = DATA.missions.find(m =>
+      m.isFinal && m.finalKey === gameState.finalBossType);
+    if (final) result.push({ ...final });
+    return result;
+  }
+
+  for (const difficulty of pool) {
+    const eligible = DATA.missions.filter(m =>
+      m.difficulty === difficulty &&
+      !m.isFinal &&
+      !m.isSpecial &&  // Especiais entram por sorteio separado
+      !result.find(r => r.id === m.id)
+    );
+    if (eligible.length === 0) continue;
+    const picked = eligible[Math.floor(Math.random() * eligible.length)];
+    result.push({ ...picked });
+  }
+
+  // ── Missões especiais: pequena chance de substituir uma missão HARD ──
+  // Aparecem em rondas 4-9 (mid-late game). 25% de chance por rodada.
+  if (round >= 4 && round <= 9 && Math.random() < 0.25) {
+    const specialPool = DATA.missions.filter(m => m.isSpecial && !m.isFinal);
+    if (specialPool.length > 0) {
+      const special = specialPool[Math.floor(Math.random() * specialPool.length)];
+      // Substitui a missão HARD da rodada (se houver) ou adiciona ao final
+      const hardIdx = result.findIndex(m => m.difficulty === 'HARD');
+      if (hardIdx >= 0) {
+        result[hardIdx] = { ...special };
+      } else {
+        result.push({ ...special });
+      }
+    }
+  }
+  return result;
+}
+
+function getEffectiveAttr(adv, attr) {
+  let value = adv.attributes[attr];
+  if (adv.status === 'INJURED') value -= 1;
+  if (adv.status === 'TRAUMATIZED') {
+    value -= 1;
+    if (attr === 'wisdom') value += 2;
+  }
+  // Bônus de equipamentos
+  if (adv.equipment) {
+    for (const slot of ['weapon', 'armor', 'trinket']) {
+      const itemId = adv.equipment[slot];
+      if (itemId) {
+        const item = getItemById(itemId);
+        if (item && item.bonuses && item.bonuses[attr]) {
+          value += item.bonuses[attr];
+        }
+      }
+    }
+  }
+  return Math.max(0, value);
+}
+
+// ─────────── Sistema de Itens / Inventário ───────────
+
+function getItemById(itemId) {
+  return DATA.items.find(it => it.id === itemId) || null;
+}
+
+// Retorna apenas o bônus de equipamento em um atributo (para exibição)
+function getEquipmentBonus(adv, attr) {
+  if (!adv.equipment) return 0;
+  let bonus = 0;
+  for (const slot of ['weapon', 'armor', 'trinket']) {
+    const itemId = adv.equipment[slot];
+    if (itemId) {
+      const item = getItemById(itemId);
+      if (item && item.bonuses && item.bonuses[attr]) {
+        bonus += item.bonuses[attr];
+      }
+    }
+  }
+  return bonus;
+}
+
+// Atualiza o estoque do mercador com novos itens aleatórios
+function refreshMerchant() {
+  const stockSize = DATA.config.merchantStockSize;
+  // Itens disponíveis na loja: excluir dropOnly e lendários
+  const available = DATA.items.filter(it => !it.dropOnly && it.rarity !== 'LEGENDARY');
+  // Mistura raridades: 60% comuns, 30% incomuns, 10% raros (se houver não-dropOnly raros)
+  const commons = available.filter(it => it.rarity === 'COMMON');
+  const uncommons = available.filter(it => it.rarity === 'UNCOMMON');
+  const rares = available.filter(it => it.rarity === 'RARE');
+
+  const stock = [];
+  // Tenta sortear: 3 comuns, 2 incomuns, 0-1 raro
+  const shuffledCommons = [...commons].sort(() => Math.random() - 0.5);
+  const shuffledUncommons = [...uncommons].sort(() => Math.random() - 0.5);
+  const shuffledRares = [...rares].sort(() => Math.random() - 0.5);
+
+  for (let i = 0; i < 3 && i < shuffledCommons.length; i++) stock.push(shuffledCommons[i]);
+  for (let i = 0; i < 2 && i < shuffledUncommons.length; i++) stock.push(shuffledUncommons[i]);
+  // 30% de chance de aparecer um raro na loja
+  if (shuffledRares.length > 0 && Math.random() < 0.30) stock.push(shuffledRares[0]);
+
+  // Cada slot na loja tem instanceId único e preço (modificado por reputação ao comprar)
+  gameState.merchantStock = stock.slice(0, stockSize + 1).map((it, i) => ({
+    itemId: it.id,
+    instanceId: `mrc_${gameState.round}_${i}`,
+  }));
+}
+
+// Sorteia um item por raridade segundo pesos
+function rollItemByRarityWeights(weights, allowDropOnly = false) {
+  const total = Object.values(weights).reduce((a, b) => a + b, 0);
+  let roll = Math.random() * total;
+  let pickedRarity = 'COMMON';
+  for (const [rarity, w] of Object.entries(weights)) {
+    roll -= w;
+    if (roll <= 0) { pickedRarity = rarity; break; }
+  }
+  let pool = DATA.items.filter(it => it.rarity === pickedRarity);
+  if (!allowDropOnly) pool = pool.filter(it => !it.dropOnly);
+  if (pool.length === 0) {
+    // Fallback: qualquer item da raridade (incluindo dropOnly)
+    pool = DATA.items.filter(it => it.rarity === pickedRarity);
+  }
+  if (pool.length === 0) return null;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// Adiciona um item ao inventário da guilda
+function addItemToInventory(itemId) {
+  const instanceId = `inv_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+  gameState.playerInventory.push({ itemId, instanceId });
+  return instanceId;
+}
+
+// Compra um item do mercador (instanceId do estoque)
+function buyMerchantItem(instanceId) {
+  const idx = gameState.merchantStock.findIndex(s => s.instanceId === instanceId);
+  if (idx < 0) return false;
+  const stockItem = gameState.merchantStock[idx];
+  const item = getItemById(stockItem.itemId);
+  if (!item) return false;
+  const cost = applyCostMod(item.price);
+  if (gameState.gold < cost) return false;
+  gameState.gold -= cost;
+  gameState.merchantStock.splice(idx, 1);
+  addItemToInventory(item.id);
+  return true;
+}
+
+// Equipa um item do inventário em um aventureiro
+function equipItem(advId, instanceId) {
+  const adv = gameState.roster.find(a => a.id === advId);
+  if (!adv) return false;
+  const invIdx = gameState.playerInventory.findIndex(i => i.instanceId === instanceId);
+  if (invIdx < 0) return false;
+  const invEntry = gameState.playerInventory[invIdx];
+  const item = getItemById(invEntry.itemId);
+  if (!item) return false;
+  if (!adv.equipment) adv.equipment = { weapon: null, armor: null, trinket: null };
+  // Se já tem algo equipado nesse slot, devolve ao inventário
+  const previousItemId = adv.equipment[item.slot];
+  // Remove o novo item do inventário
+  gameState.playerInventory.splice(invIdx, 1);
+  // Equipa o novo
+  adv.equipment[item.slot] = item.id;
+  // Devolve o antigo ao inventário (se houver)
+  if (previousItemId) addItemToInventory(previousItemId);
+  return true;
+}
+
+// Desequipa um item, voltando para o inventário
+function unequipItem(advId, slot) {
+  const adv = gameState.roster.find(a => a.id === advId);
+  if (!adv || !adv.equipment) return false;
+  const itemId = adv.equipment[slot];
+  if (!itemId) return false;
+  adv.equipment[slot] = null;
+  addItemToInventory(itemId);
+  return true;
+}
+
+function connectionKey(id1, id2) {
+  return [id1, id2].sort().join('|');
+}
+
+function getConnection(id1, id2) {
+  return gameState.connections[connectionKey(id1, id2)] || null;
+}
+
+function generateConnectionNarrative(adv1, adv2, oldType, newType, outcome) {
+  const name1 = adv1.name.split(' ')[0];
+  const name2 = adv2.name.split(' ')[0];
+  
+  const narratives = {
+    'CAMARADAGEM->FRIENDSHIP': [
+      `💙 ${name1} e ${name2} compartilharam um momento após a batalha — a confiança mútua se aprofundou.`,
+      `💙 Durante a missão, ${name1} salvou ${name2} de um golpe fatal. Sua amizade foi selada naquele instante.`,
+      `💙 ${name1} e ${name2} conversaram longamente no caminho de volta. Agora são mais que companheiros.`,
+      `💙 Após enfrentarem o perigo juntos, ${name1} e ${name2} juraram proteger um ao outro sempre.`,
+    ],
+    'CAMARADAGEM->DISTRUST': [
+      `😒 ${name1} culpa ${name2} por um erro durante a missão. A tensão entre eles é palpável.`,
+      `😒 ${name2} hesitou em um momento crítico, e ${name1} notou. Dúvidas foram plantadas.`,
+      `😒 Uma discussão acalorada entre ${name1} e ${name2} deixou cicatrizes invisíveis.`,
+      `😒 ${name1} e ${name2} mal se falam agora. Algo quebrou entre eles durante a missão.`,
+    ],
+    'FRIENDSHIP->ROMANCE': [
+      `💕 No silêncio após a batalha, ${name1} e ${name2} compartilharam um olhar diferente.`,
+      `💕 ${name1} segurou a mão de ${name2} por mais tempo que o necessário. Ambos sabiam o que significava.`,
+      `💕 Durante o acampamento, ${name1} e ${name2} conversaram até o amanhecer. Algo havia mudado.`,
+      `💕 ${name2} confessou a ${name1} o que guardava no coração. O sentimento era mútuo.`,
+    ],
+    'FRIENDSHIP->RIVALRY': [
+      `⚔️ ${name1} e ${name2} discutiram violentamente sobre quem teve a culpa. A amizade rachou.`,
+      `⚔️ ${name2} acusou ${name1} de imprudência. Palavras amargas foram ditas e não podem ser retiradas.`,
+      `⚔️ A confiança entre ${name1} e ${name2} evaporou. Agora há apenas ressentimento.`,
+      `⚔️ ${name1} e ${name2} retornaram em silêncio hostil. O que era amizade virou rivalidade.`,
+    ],
+    'DISTRUST->RIVALRY': [
+      `⚔️ ${name1} e ${name2} quase chegaram às vias de fato. A animosidade é clara para todos.`,
+      `⚔️ ${name2} zombou abertamente de ${name1} durante a missão. A rivalidade foi declarada.`,
+      `⚔️ ${name1} e ${name2} competem agora por provar quem é superior. A tensão é constante.`,
+      `⚔️ O que era desconfiança se tornou rivalidade aberta entre ${name1} e ${name2}.`,
+    ],
+    'DISTRUST->CAMARADAGEM': [
+      `🤝 ${name1} e ${name2} cobriram um ao outro durante a missão. As dúvidas se dissiparam.`,
+      `🤝 ${name2} pediu desculpas a ${name1}. Um aperto de mãos selou a reconciliação.`,
+      `🤝 Após superarem o perigo juntos, ${name1} e ${name2} reconstruíram a confiança.`,
+      `🤝 ${name1} e ${name2} provaram um ao outro que ainda podem trabalhar juntos.`,
+    ],
+    'CAMARADAGEM->MENTOR': [
+      `📚 ${adv1.level > adv2.level ? name1 : name2} começou a ensinar ${adv1.level > adv2.level ? name2 : name1} técnicas avançadas.`,
+      `📚 ${adv1.level > adv2.level ? name2 : name1} observa cada movimento de ${adv1.level > adv2.level ? name1 : name2}, aprendendo com a experiência.`,
+      `📚 Uma relação de mestre e aprendiz floresceu entre ${adv1.level > adv2.level ? name1 : name2} e ${adv1.level > adv2.level ? name2 : name1}.`,
+    ],
+  };
+  
+  const key = `${oldType}->${newType}`;
+  const options = narratives[key];
+  
+  if (!options) return null;
+  
+  return options[Math.floor(Math.random() * options.length)];
+}
+
+function synApplies(synergy, classesInParty, missionType) {
+  const needed = [...synergy.classes];
+  const available = [...classesInParty];
+  for (const cls of needed) {
+    const idx = available.indexOf(cls);
+    if (idx === -1) return false;
+    available.splice(idx, 1);
+  }
+  if (synergy.missionTypes && missionType && !synergy.missionTypes.includes(missionType))
+    return false;
+  return true;
+}
+
+function getActiveSynergies(party, missionType) {
+  const classes = party.map(a => a.class);
+  return DATA.config.classSynergies.filter(syn =>
+    synApplies(syn, classes, missionType)
+  );
+}
+
+function calculateSuccessChance(mission, partyIds) {
+  if (!partyIds || partyIds.length === 0) return 0;
+  const party = partyIds.map(id => gameState.roster.find(a => a.id === id));
+
+  const primarySum   = party.reduce((s, a) => s + getEffectiveAttr(a, mission.primaryAttr), 0);
+  const secondarySum = party.reduce((s, a) => s + getEffectiveAttr(a, mission.secondaryAttr), 0);
+  // Multiplicadores aumentados (6/3 em vez de 4/2) para facilitar o início
+  let chance = (primarySum * 6) + (secondarySum * 3) - mission.difficultyMod;
+
+  const injuredCount     = party.filter(a => a.status === 'INJURED').length;
+  const traumatizedCount = party.filter(a => a.status === 'TRAUMATIZED').length;
+  chance -= injuredCount * 8;
+  chance -= traumatizedCount * 5;
+
+  // Conexões
+  for (let i = 0; i < partyIds.length; i++) {
+    for (let j = i + 1; j < partyIds.length; j++) {
+      const conn = getConnection(partyIds[i], partyIds[j]);
+      if (conn) chance += DATA.config.connectionBonusByType[conn.type] || 0;
+    }
+  }
+
+  // Sinergias
+  const synergies = getActiveSynergies(party, mission.type);
+  for (const syn of synergies) chance += syn.bonus;
+
+  party.forEach(adv => {
+    const trait = DATA.config.traits[adv.trait];
+    if (trait) {
+      if (trait.missionType === mission.type) chance += trait.bonus;
+      if (trait.isRescue && mission.isRescue) chance += trait.bonus;
+      if (trait.passive) chance += trait.bonus;
+      if (trait.minDifficulty && (mission.difficulty === 'HARD' || mission.difficulty === 'LEGENDARY')) chance += trait.bonus;
+      if (trait.minLevel && adv.level >= trait.minLevel) chance += trait.bonus;
+    }
+  });
+
+  return Math.max(5, Math.min(DATA.config.maxSuccessChance, Math.round(chance)));
+}
+
+function rollMission(mission, partyIds) {
+  const chance = calculateSuccessChance(mission, partyIds);
+  const roll = Math.floor(Math.random() * 100) + 1;
+  let outcome;
+  if      (roll <= chance)                    outcome = 'FULL_SUCCESS';
+  else if (roll <= chance + DATA.config.partialThreshold) outcome = 'PARTIAL_SUCCESS';
+  else if (roll <= chance + DATA.config.failThreshold)    outcome = 'FAILURE';
+  else                                                    outcome = 'CATASTROPHIC';
+  return { chance, roll, outcome };
+}
+
+function applyStatus(adv, status) {
+  if (adv.status === 'DEAD') return;
+  adv.status = status;
+  // 2 rodadas: a atual (em que retorna ferido) + a próxima inteira de recuperação.
+  // advanceRound() decrementa 1 ao virar a rodada; quando chegar a 0, vira HEALTHY.
+  if (status === 'INJURED') adv.injuredRoundsLeft = 2;
+  if (status === 'TRAUMATIZED') adv.injuredRoundsLeft = 0;
+  if (status === 'CAPTURED') {
+    adv.injuredRoundsLeft = 0;
+    adv.capturedRound = gameState.round; // Marca quando foi capturado
+  }
+}
+
+function checkLevelUp(adv) {
+  const threshold = DATA.config.xpToLevel[adv.level];
+  if (threshold && adv.xp >= threshold && adv.level < 3) {
+    adv.level++;
+    adv.hireCost = DATA.config.hireCostByLevel[adv.level];
+    // Marca que este aventureiro precisa escolher um atributo
+    adv.pendingAttributeChoice = true;
+    return true;
+  }
+  return false;
+}
+
+function chooseAttribute(advId, attribute) {
+  const adv = gameState.roster.find(a => a.id === advId);
+  if (!adv || !adv.pendingAttributeChoice) return false;
+  
+  // Aumenta o atributo escolhido (máximo 5)
+  adv.attributes[attribute] = Math.min(5, adv.attributes[attribute] + 1);
+  
+  // Remove a flag de escolha pendente
+  delete adv.pendingAttributeChoice;
+  
+  // Remove da lista de pendentes
+  gameState.pendingLevelUps = gameState.pendingLevelUps.filter(id => id !== advId);
+  
+  return true;
+}
+
+function updateConnection(id1, id2, outcome) {
+  const key = connectionKey(id1, id2);
+  const adv1 = gameState.roster.find(a => a.id === id1);
+  const adv2 = gameState.roster.find(a => a.id === id2);
+  
+  if (!adv1 || !adv2) return;
+  
+  if (!gameState.connections[key]) {
+    gameState.connections[key] = { type: 'CAMARADAGEM', missionsTogether: 0, successStreak: 0, failStreak: 0 };
+  }
+  const conn = gameState.connections[key];
+  conn.missionsTogether++;
+  
+  // Atualiza streaks
+  if (outcome === 'FULL_SUCCESS' || outcome === 'PARTIAL_SUCCESS') {
+    conn.successStreak++;
+    conn.failStreak = 0;
+  } else if (outcome === 'FAILURE' || outcome === 'CATASTROPHIC') {
+    conn.failStreak++;
+    conn.successStreak = 0;
+  }
+  
+  // Evolução das relações baseada em experiências compartilhadas
+  const totalMissions = conn.missionsTogether;
+  const currentType = conn.type;
+  
+  // CAMARADAGEM → FRIENDSHIP (3+ sucessos seguidos ou 5+ missões bem-sucedidas)
+  if (currentType === 'CAMARADAGEM') {
+    if (conn.successStreak >= 3 || (totalMissions >= 5 && conn.failStreak === 0)) {
+      conn.type = 'FRIENDSHIP';
+      conn.successStreak = 0;
+    } else if (conn.failStreak >= 2) {
+      // Falhas consecutivas geram desconfiança
+      conn.type = 'DISTRUST';
+    }
+  }
+  
+  // FRIENDSHIP → ROMANCE (raro, 5% de chance após 6+ missões juntos)
+  if (currentType === 'FRIENDSHIP' && totalMissions >= 6 && Math.random() < 0.05) {
+    conn.type = 'ROMANCE';
+  }
+  
+  // FRIENDSHIP → RIVALRY (falhas seguidas podem quebrar amizade)
+  if (currentType === 'FRIENDSHIP' && conn.failStreak >= 3) {
+    conn.type = 'RIVALRY';
+  }
+  
+  // DISTRUST → RIVALRY (mais falhas consolidam a rivalidade)
+  if (currentType === 'DISTRUST' && conn.failStreak >= 2) {
+    conn.type = 'RIVALRY';
+  }
+  
+  // DISTRUST → CAMARADAGEM (sucessos podem reconstruir confiança)
+  if (currentType === 'DISTRUST' && conn.successStreak >= 2) {
+    conn.type = 'CAMARADAGEM';
+    conn.failStreak = 0;
+  }
+  
+  // MENTOR (aventureiro nível 3 + aventureiro nível 1, após 3+ missões)
+  const levelDiff = Math.abs(adv1.level - adv2.level);
+  if (levelDiff >= 2 && totalMissions >= 3 && currentType === 'CAMARADAGEM') {
+    const hasLevelThree = adv1.level === 3 || adv2.level === 3;
+    const hasLevelOne = adv1.level === 1 || adv2.level === 1;
+    if (hasLevelThree && hasLevelOne) {
+      conn.type = 'MENTOR';
+    }
+  }
+}
+
+function pickRandom(arr)     { return arr[Math.floor(Math.random() * arr.length)]; }
+function pickRandomN(arr, n) { return [...arr].sort(() => 0.5 - Math.random()).slice(0, n); }
+
+function generateInteractiveEvent(mission, party, outcome) {
+  // Catastróficas: sem evento (o desastre é o evento)
+  if (outcome === 'CATASTROPHIC') return null;
+  // Missões de resgate: sem evento interativo (têm fluxo próprio)
+  if (mission.isRescue) return null;
+  // Precisa ter pelo menos 2 membros vivos
+  if (party.length < 2) return null;
+
+  // Probabilidades por outcome:
+  //   FULL_SUCCESS: 35% (eventos positivos — descoberta, mentor, dilema moral)
+  //   PARTIAL_SUCCESS: 30%, FAILURE: 30% (eventos negativos/dilemas)
+  let chance;
+  if (outcome === 'FULL_SUCCESS') chance = 0.35;
+  else chance = 0.30;
+  if (Math.random() > chance) return null;
+
+  // Pool de eventos por outcome
+  const eventTypes = outcome === 'FULL_SUCCESS'
+    ? POSITIVE_EVENT_TYPES
+    : NEGATIVE_EVENT_TYPES;
+
+  // Filtra eventos compatíveis com o tamanho do grupo
+  const compatible = eventTypes.filter(et => party.length >= (et.minParty || 2));
+  if (compatible.length === 0) return null;
+
+  const eventType = pickRandom(compatible);
+
+  // Seleciona dois (ou mais) membros aleatórios do grupo
+  const shuffled = [...party].sort(() => Math.random() - 0.5);
+  const member1 = shuffled[0];
+  const member2 = shuffled[1];
+
+  return { ...eventType.template(member1, member2, mission), eventType: eventType.type };
+}
+
+// ─────────── Eventos POSITIVOS (em sucesso total) ───────────
+const POSITIVE_EVENT_TYPES = [
+  {
+    type: 'HIDDEN_TREASURE',
+    template: (a, b, mission) => ({
+      description: `💎 No retorno, ${a.name} avistou uma passagem escondida que os outros não viram. Pode haver um tesouro esquecido — ou perigo a mais para um grupo já cansado.`,
+      choices: [
+        { label: `${a.name} investiga (chance de item)`, effect: 'INVESTIGATE_TREASURE', explorerId: a.id, partnerId: b.id },
+        { label: 'Seguir o caminho seguro de volta', effect: 'SKIP_TREASURE', explorerId: a.id, partnerId: b.id },
+      ]
+    })
+  },
+  {
+    type: 'MENTOR_OFFER',
+    template: (a, b, mission) => ({
+      description: `📜 Um ancião agradecido oferece treinamento a um único membro da expedição. Quem aceita ganha experiência extra — mas o ancião disse que escolham com sabedoria.`,
+      choices: [
+        { label: `${a.name} aceita o treinamento`, effect: 'TRAIN_MEMBER', traineeId: a.id, partnerId: b.id },
+        { label: `${b.name} aceita o treinamento`, effect: 'TRAIN_MEMBER', traineeId: b.id, partnerId: a.id },
+      ]
+    })
+  },
+  {
+    type: 'GIFT_FROM_GRATEFUL',
+    template: (a, b, mission) => ({
+      description: `🎁 Um morador agradecido oferece à guilda um presente raro encontrado na missão — ou pede que tomem ouro extra para os mantimentos.`,
+      choices: [
+        { label: 'Aceitar o objeto (item raro)', effect: 'TAKE_GIFT_ITEM', recipientId: a.id, partnerId: b.id },
+        { label: 'Aceitar ouro adicional', effect: 'TAKE_GIFT_GOLD', recipientId: a.id, partnerId: b.id },
+      ]
+    })
+  },
+  {
+    type: 'STRANDED_TRAVELER',
+    template: (a, b, mission) => ({
+      description: `🧭 No caminho de volta, encontram um viajante perdido. Levar consigo atrasa a viagem (e o pagamento sente isso), mas é o certo a fazer.`,
+      choices: [
+        { label: 'Ajudar o viajante (perde ouro, ganha reputação)', effect: 'HELP_STRANGER', helperId: a.id, partnerId: b.id },
+        { label: 'Deixá-lo seguir sozinho', effect: 'IGNORE_STRANGER', helperId: a.id, partnerId: b.id },
+      ]
+    })
+  },
+  {
+    type: 'SHARED_VICTORY',
+    template: (a, b, mission) => ({
+      description: `🍻 Após a vitória, ${a.name} e ${b.name} compartilham um momento raro — uma história, uma bebida, ou apenas silêncio. Esses momentos forjam laços que sobrevivem às batalhas.`,
+      choices: [
+        { label: `${a.name} se abre primeiro`, effect: 'BOND_DEEPEN', a: a.id, b: b.id, leadId: a.id },
+        { label: `${b.name} se abre primeiro`, effect: 'BOND_DEEPEN', a: a.id, b: b.id, leadId: b.id },
+      ]
+    })
+  },
+];
+
+// ─────────── Eventos NEGATIVOS (em sucesso parcial/falha) ───────────
+const NEGATIVE_EVENT_TYPES = [
+  {
+    type: 'TRAP_RESCUE',
+    template: (victim, rescuer, mission) => ({
+      description: `💥 ${victim.name} caiu em uma armadilha! ${rescuer.name} pode salvá-lo, mas será ferido no processo.`,
+      choices: [
+        { label: `${rescuer.name} salva ${victim.name}`, effect: 'RESCUE', victimId: victim.id, rescuerId: rescuer.id },
+        { label: `Deixar ${victim.name} se virar sozinho`, effect: 'ABANDON', victimId: victim.id, rescuerId: rescuer.id },
+      ]
+    })
+  },
+  {
+    type: 'SPLIT_DECISION',
+    template: (leader, member, mission) => ({
+      description: `🤔 ${leader.name} e ${member.name} discordam sobre o caminho a seguir. Quem deve liderar?`,
+      choices: [
+        { label: `Seguir ${leader.name}`, effect: 'TRUST_LEADER', leaderId: leader.id, memberId: member.id },
+        { label: `Seguir ${member.name}`, effect: 'TRUST_MEMBER', leaderId: leader.id, memberId: member.id },
+      ]
+    })
+  },
+  {
+    type: 'TREASURE_OR_SAFETY',
+    template: (greedy, cautious, mission) => ({
+      description: `💎 ${greedy.name} avistou um tesouro, mas ${cautious.name} alerta sobre o perigo. O que fazer?`,
+      choices: [
+        { label: 'Pegar o tesouro (arriscado)', effect: 'TAKE_TREASURE', greedyId: greedy.id, cautiousId: cautious.id },
+        { label: 'Ignorar e seguir em segurança', effect: 'PLAY_SAFE', greedyId: greedy.id, cautiousId: cautious.id },
+      ]
+    })
+  },
+  {
+    type: 'ENEMY_AMBUSH',
+    template: (fighter, runner, mission) => ({
+      description: `⚔️ Uma emboscada! ${fighter.name} quer lutar, ${runner.name} sugere fugir.`,
+      choices: [
+        { label: `Lutar (${fighter.name} lidera)`, effect: 'FIGHT_AMBUSH', fighterId: fighter.id, runnerId: runner.id },
+        { label: `Fugir (${runner.name} lidera)`, effect: 'FLEE_AMBUSH', fighterId: fighter.id, runnerId: runner.id },
+      ]
+    })
+  },
+];
+
+function resolveInteractiveChoice(choice, mission, party) {
+  const events = [];
+  const casualties = [];
+  let bonusGold = 0;
+  let connectionBoost = 0;
+  const itemsFound = [];  // [{itemId, recipientId?}]
+  let bonusXp = 0;
+  let repBonus = 0;
+
+  switch (choice.effect) {
+    // ── EFEITOS NEGATIVOS (existentes) ──
+    case 'RESCUE': {
+      const victim = party.find(p => p.id === choice.victimId);
+      const rescuer = party.find(p => p.id === choice.rescuerId);
+      applyStatus(rescuer, 'INJURED');
+      casualties.push({ id: rescuer.id, name: rescuer.name, portrait: rescuer.portrait, newStatus: 'INJURED' });
+      events.push(`${rescuer.name} se feriu salvando ${victim.name}. Um ato de heroísmo verdadeiro.`);
+      connectionBoost = 2;
+      break;
+    }
+    case 'ABANDON': {
+      const abandonedVictim = party.find(p => p.id === choice.victimId);
+      if (Math.random() < 0.15) {
+        applyStatus(abandonedVictim, 'CAPTURED');
+        casualties.push({ id: abandonedVictim.id, name: abandonedVictim.name, portrait: abandonedVictim.portrait, newStatus: 'CAPTURED' });
+        events.push(`${abandonedVictim.name} foi capturado pelos inimigos! Uma missão de resgate está disponível.`);
+      } else {
+        applyStatus(abandonedVictim, 'INJURED');
+        casualties.push({ id: abandonedVictim.id, name: abandonedVictim.name, portrait: abandonedVictim.portrait, newStatus: 'INJURED' });
+        events.push(`${abandonedVictim.name} conseguiu escapar, mas está ferido e ressentido.`);
+      }
+      connectionBoost = -1;
+      break;
+    }
+    case 'TRUST_LEADER': {
+      const leader = party.find(p => p.id === choice.leaderId);
+      events.push(`O grupo seguiu ${leader.name}. A decisão se mostrou acertada.`);
+      connectionBoost = 1;
+      break;
+    }
+    case 'TRUST_MEMBER': {
+      const member = party.find(p => p.id === choice.memberId);
+      events.push(`O grupo seguiu ${member.name}. A intuição estava correta.`);
+      connectionBoost = 1;
+      break;
+    }
+    case 'TAKE_TREASURE': {
+      if (Math.random() < 0.50) {
+        bonusGold = Math.floor((mission.reward.gold || 50) * 0.3);
+        events.push(`O risco valeu a pena! +${bonusGold} ouro extra encontrado.`);
+        // 30% de chance de também encontrar um item comum
+        if (Math.random() < 0.30) {
+          const item = rollItemByRarityWeights({ COMMON: 70, UNCOMMON: 30 });
+          if (item) {
+            itemsFound.push({ itemId: item.id });
+            events.push(`🎁 Encontraram também: ${item.icon} ${item.name}.`);
+          }
+        }
+      } else {
+        const injured = pickRandom(party);
+        applyStatus(injured, 'INJURED');
+        casualties.push({ id: injured.id, name: injured.name, portrait: injured.portrait, newStatus: 'INJURED' });
+        events.push(`Era uma armadilha! ${injured.name} foi ferido pela ganância do grupo.`);
+        connectionBoost = -1;
+      }
+      break;
+    }
+    case 'PLAY_SAFE': {
+      events.push(`A prudência salvou o grupo de perigos desnecessários.`);
+      connectionBoost = 1;
+      break;
+    }
+    case 'FIGHT_AMBUSH': {
+      if (Math.random() < 0.60) {
+        bonusGold = Math.floor((mission.reward.gold || 50) * 0.2);
+        events.push(`A luta foi vitoriosa! +${bonusGold} ouro dos derrotados.`);
+        connectionBoost = 1;
+      } else {
+        const injured = pickRandomN(party, Math.min(2, party.length));
+        injured.forEach(inj => {
+          applyStatus(inj, 'INJURED');
+          casualties.push({ id: inj.id, name: inj.name, portrait: inj.portrait, newStatus: 'INJURED' });
+        });
+        events.push(`A luta foi brutal. ${injured.map(i => i.name).join(' e ')} ${injured.length > 1 ? 'ficaram' : 'ficou'} feridos.`);
+        connectionBoost = 0;
+      }
+      break;
+    }
+    case 'FLEE_AMBUSH': {
+      events.push(`O grupo fugiu com sucesso, evitando danos maiores.`);
+      connectionBoost = 1;
+      break;
+    }
+
+    // ── EFEITOS POSITIVOS (novos) ──
+    case 'INVESTIGATE_TREASURE': {
+      // 70% encontra item incomum/raro, 30% sai ferido
+      if (Math.random() < 0.70) {
+        const item = rollItemByRarityWeights({ COMMON: 30, UNCOMMON: 50, RARE: 20 });
+        if (item) {
+          itemsFound.push({ itemId: item.id });
+          events.push(`✨ ${item.icon} ${item.name} estava escondido na passagem secreta!`);
+        }
+        connectionBoost = 1;
+      } else {
+        const explorer = party.find(p => p.id === choice.explorerId);
+        if (explorer) {
+          applyStatus(explorer, 'INJURED');
+          casualties.push({ id: explorer.id, name: explorer.name, portrait: explorer.portrait, newStatus: 'INJURED' });
+          events.push(`${explorer.name} foi ferido pela armadilha escondida — mas escapou com vida.`);
+        }
+      }
+      break;
+    }
+    case 'SKIP_TREASURE': {
+      events.push(`O grupo voltou em segurança. O mistério da passagem permanece intocado.`);
+      connectionBoost = 1;
+      break;
+    }
+    case 'TRAIN_MEMBER': {
+      const trainee = party.find(p => p.id === choice.traineeId);
+      if (trainee) {
+        bonusXp = 30; // XP bônus aplicado SOMENTE ao escolhido (marcado abaixo)
+        events.push(`📜 ${trainee.name} recebeu treinamento extra do ancião (+30 XP individual).`);
+        // Marca para que resolveMission aplique XP bônus específico
+        choice._bonusXpTargetId = trainee.id;
+      }
+      connectionBoost = 1;
+      break;
+    }
+    case 'TAKE_GIFT_ITEM': {
+      // Item raro garantido
+      const item = rollItemByRarityWeights({ UNCOMMON: 40, RARE: 60 });
+      if (item) {
+        itemsFound.push({ itemId: item.id });
+        events.push(`🎁 Receberam de presente: ${item.icon} ${item.name}.`);
+      }
+      connectionBoost = 1;
+      break;
+    }
+    case 'TAKE_GIFT_GOLD': {
+      bonusGold = Math.floor((mission.reward.gold || 80) * 0.4) + 30;
+      events.push(`💰 Receberam +${bonusGold} ouro adicional pelo serviço.`);
+      connectionBoost = 0;
+      break;
+    }
+    case 'HELP_STRANGER': {
+      // Perde 20% do ouro mas ganha reputação e vínculos
+      const goldLost = Math.floor((mission.reward.gold || 80) * 0.2);
+      bonusGold = -goldLost;
+      repBonus = 1;
+      events.push(`🌟 O grupo escoltou o viajante em segurança. −${goldLost} ouro, mas a guilda ganhou reputação.`);
+      connectionBoost = 2;
+      break;
+    }
+    case 'IGNORE_STRANGER': {
+      events.push(`O grupo seguiu sem se desviar. O viajante ficou para trás.`);
+      connectionBoost = 0;
+      break;
+    }
+    case 'BOND_DEEPEN': {
+      // Apenas fortalece o vínculo entre dois específicos
+      const leadId = choice.leadId;
+      const otherId = leadId === choice.a ? choice.b : choice.a;
+      choice._specificBondPair = [leadId, otherId];
+      const lead = party.find(p => p.id === leadId);
+      const other = party.find(p => p.id === otherId);
+      events.push(`💫 ${lead.name} e ${other.name} construíram um vínculo mais profundo nesta missão.`);
+      connectionBoost = 3; // boost especial entre os dois
+      break;
+    }
+  }
+
+  return { events, casualties, bonusGold, connectionBoost, itemsFound, bonusXp, repBonus, choice };
+}
+
+// Aplica os efeitos do resultado de uma escolha interativa ao gameState e modifica o result da missão.
+// Chamada quando o jogador faz a escolha na tela MISSION_EVENT.
+function applyInteractiveResult(missionResult, intResult) {
+  // Crédito de ouro (ou débito) — modificado pela reputação se positivo
+  if (intResult.bonusGold !== 0) {
+    if (intResult.bonusGold > 0) {
+      const credited = applyGoldMod(intResult.bonusGold);
+      gameState.gold += credited;
+      missionResult.goldEarned += credited;
+    } else {
+      // bonusGold negativo: perde ouro fixo (sem mod de rep)
+      const debit = Math.min(gameState.gold, -intResult.bonusGold);
+      gameState.gold -= debit;
+      missionResult.goldEarned -= debit;
+    }
+  }
+
+  // XP bônus (para treinamento individual)
+  if (intResult.bonusXp > 0 && intResult.choice && intResult.choice._bonusXpTargetId) {
+    const trainee = gameState.roster.find(a => a.id === intResult.choice._bonusXpTargetId);
+    if (trainee && trainee.status !== 'DEAD') {
+      trainee.xp += intResult.bonusXp;
+      if (checkLevelUp(trainee)) {
+        missionResult.levelUps.push(trainee.name);
+        missionResult.events.push(`${trainee.name} subiu para o nível ${trainee.level}.`);
+        if (!gameState.pendingLevelUps.includes(trainee.id)) {
+          gameState.pendingLevelUps.push(trainee.id);
+        }
+      }
+    }
+  }
+
+  // Reputação bônus (ações nobres)
+  if (intResult.repBonus !== 0 && !missionResult.mission.isFinal) {
+    const prevRep = missionResult.repChange;
+    const newRepChange = changeReputation(intResult.repBonus);
+    // Soma com a mudança existente
+    if (prevRep && newRepChange) {
+      missionResult.repChange = {
+        delta: prevRep.delta + newRepChange.delta,
+        oldTier: prevRep.oldTier,
+        newTier: newRepChange.newTier,
+        tierChanged: prevRep.oldTier.key !== newRepChange.newTier.key,
+      };
+    } else if (newRepChange) {
+      missionResult.repChange = newRepChange;
+    }
+  }
+
+  // Itens encontrados pela escolha — vão para o inventário da guilda
+  if (intResult.itemsFound && intResult.itemsFound.length > 0) {
+    intResult.itemsFound.forEach(it => {
+      addItemToInventory(it.itemId);
+      missionResult.itemDrops = missionResult.itemDrops || [];
+      missionResult.itemDrops.push(it.itemId);
+    });
+  }
+
+  // Casualties adicionadas pelo evento
+  if (intResult.casualties && intResult.casualties.length > 0) {
+    missionResult.casualties = missionResult.casualties.concat(intResult.casualties);
+  }
+
+  // Eventos textuais adicionados
+  if (intResult.events && intResult.events.length > 0) {
+    missionResult.events = missionResult.events.concat(intResult.events);
+  }
+
+  // Connection boost — aplicado a todas as conexões do grupo (ou par específico em BOND_DEEPEN)
+  if (intResult.connectionBoost !== 0) {
+    const surv = missionResult.partyIds
+      .map(id => gameState.roster.find(a => a.id === id))
+      .filter(a => a && a.status !== 'DEAD');
+    if (intResult.choice && intResult.choice._specificBondPair) {
+      // Só aplica entre os dois selecionados
+      const [id1, id2] = intResult.choice._specificBondPair;
+      bumpConnection(id1, id2, intResult.connectionBoost);
+    } else {
+      // Aplica a todos os pares
+      for (let i = 0; i < surv.length; i++) {
+        for (let j = i + 1; j < surv.length; j++) {
+          bumpConnection(surv[i].id, surv[j].id, intResult.connectionBoost);
+        }
+      }
+    }
+  }
+
+  // Marca que o evento foi resolvido
+  missionResult.interactiveResolved = true;
+}
+
+// Aumenta a "intensidade" de uma conexão por N missões fictícias (boost manual)
+// Usa missionsTogether como proxy para acelerar evolução de tipo
+function bumpConnection(id1, id2, amount) {
+  const key = connectionKey(id1, id2);
+  if (!gameState.connections[key]) {
+    // Cria uma camaradagem básica se não existir
+    gameState.connections[key] = {
+      type: 'CAMARADAGEM',
+      missionsTogether: 1,
+      successStreak: 0,
+      failStreak: 0,
+    };
+  }
+  const conn = gameState.connections[key];
+  if (amount > 0) {
+    conn.missionsTogether += amount;
+    conn.successStreak += amount;
+    conn.failStreak = Math.max(0, conn.failStreak - amount);
+  } else {
+    conn.failStreak += -amount;
+    conn.successStreak = Math.max(0, conn.successStreak + amount);
+  }
+}
+
+function resolveMission(mission, partyIds) {
+  const { chance, roll, outcome } = rollMission(mission, partyIds);
+  const party = partyIds.map(id => gameState.roster.find(a => a.id === id));
+
+  let goldEarned = 0;
+  const events = [];
+  const casualties = [];
+  const levelUps = [];
+  let repDelta = 0; // mudança de reputação por esta missão
+
+  // Missão de resgate tem lógica especial
+  if (mission.isRescue) {
+    const capturedAdv = gameState.roster.find(a => a.id === mission.capturedId);
+    
+    if (outcome === 'FULL_SUCCESS' || outcome === 'PARTIAL_SUCCESS') {
+      // Resgate bem-sucedido!
+      if (capturedAdv) {
+        capturedAdv.status = 'HEALTHY';
+        delete capturedAdv.capturedRound;
+        events.push(`🎉 ${capturedAdv.name} foi resgatado com sucesso! O grupo se uniu para trazer um companheiro de volta.`);
+        // Bônus de conexão para TODOS os envolvidos no resgate
+        repDelta = 0; // Missão de resgate não afeta reputação
+      }
+    } else {
+      // Resgate falhou
+      events.push(`💔 O resgate falhou. ${capturedAdv ? capturedAdv.name : 'O prisioneiro'} não pôde ser encontrado.`);
+      if (capturedAdv && outcome === 'CATASTROPHIC') {
+        // Em catástrofe, o capturado pode morrer
+        if (Math.random() < 0.30) {
+          applyStatus(capturedAdv, 'DEAD');
+          casualties.push({ id: capturedAdv.id, name: capturedAdv.name, portrait: capturedAdv.portrait, newStatus: 'DEAD' });
+          events.push(`${capturedAdv.name} não sobreviveu ao cativeiro.`);
+        }
+      }
+      repDelta = -1;
+    }
+    
+    // Baixas no grupo de resgate
+    if (outcome === 'PARTIAL_SUCCESS') {
+      const victim = pickRandom(party);
+      applyStatus(victim, 'INJURED');
+      casualties.push({ id: victim.id, name: victim.name, portrait: victim.portrait, newStatus: 'INJURED' });
+      events.push(`${victim.name} foi ferido durante o resgate.`);
+    } else if (outcome === 'FAILURE') {
+      const victims = pickRandomN(party, Math.min(2, party.length));
+      victims.forEach(v => {
+        applyStatus(v, 'INJURED');
+        casualties.push({ id: v.id, name: v.name, portrait: v.portrait, newStatus: 'INJURED' });
+      });
+    } else if (outcome === 'CATASTROPHIC') {
+      const synergies = getActiveSynergies(party, mission.type);
+      const hasProtection = synergies.some(s => s.deathProtection);
+      const deathChance = hasProtection ? 0.15 : 0.30;
+      party.forEach(member => {
+        if (member.status === 'DEAD') return;
+        if (Math.random() < deathChance) {
+          applyStatus(member, 'DEAD');
+          casualties.push({ id: member.id, name: member.name, portrait: member.portrait, newStatus: 'DEAD' });
+          events.push(`${member.name} não voltou do resgate.`);
+        } else {
+          applyStatus(member, 'INJURED');
+          casualties.push({ id: member.id, name: member.name, portrait: member.portrait, newStatus: 'INJURED' });
+        }
+      });
+    }
+  }
+  // Missões normais
+  else if (outcome === 'FULL_SUCCESS') {
+    goldEarned = mission.reward.gold;
+    events.push('A missão foi um sucesso absoluto. A guilda colhe os louros.');
+    // Mesmo em sucesso total, pequena chance de ferimento (10%)
+    if (Math.random() < 0.10) {
+      const victim = pickRandom(party);
+      applyStatus(victim, 'INJURED');
+      casualties.push({ id: victim.id, name: victim.name, portrait: victim.portrait, newStatus: 'INJURED' });
+      events.push(`${victim.name} sofreu um ferimento leve durante a missão.`);
+    }
+    repDelta = +1;
+  } else if (outcome === 'PARTIAL_SUCCESS') {
+    goldEarned = mission.reward.gold; // Recompensa completa
+    events.push('Missão concluída com sucesso, mas houve complicações.');
+    // Chance de morte (20%) ou ferimento (80%)
+    const victim = pickRandom(party);
+    if (Math.random() < 0.20) {
+      // Chance de morte
+      applyStatus(victim, 'DEAD');
+      casualties.push({ id: victim.id, name: victim.name, portrait: victim.portrait, newStatus: 'DEAD' });
+      events.push(`${victim.name} não resistiu aos ferimentos.`);
+    } else {
+      applyStatus(victim, 'INJURED');
+      casualties.push({ id: victim.id, name: victim.name, portrait: victim.portrait, newStatus: 'INJURED' });
+      events.push(`${victim.name} retorna ferido.`);
+    }
+    repDelta = 0; // sucesso parcial é neutro
+  } else if (outcome === 'FAILURE') {
+    goldEarned = 0;
+    events.push('A missão fracassou. Voltam de mãos vazias.');
+    const count = Math.random() < 0.5 ? 1 : 2;
+    const victims = pickRandomN(party, Math.min(count, party.length));
+    victims.forEach(v => {
+      applyStatus(v, 'INJURED');
+      casualties.push({ id: v.id, name: v.name, portrait: v.portrait, newStatus: 'INJURED' });
+    });
+    repDelta = -1;
+  } else { // CATASTROPHIC
+    goldEarned = 0;
+    events.push('Um desastre. Poucos voltaram em pé.');
+    const synergies = getActiveSynergies(party, mission.type);
+    const hasProtection = synergies.some(s => s.deathProtection);
+    const deathChance = hasProtection ? 0.20 : 0.40;
+    if (hasProtection) events.push('A proteção sagrada salvou vidas que estariam perdidas.');
+    party.forEach(member => {
+      if (member.status === 'DEAD') return;
+      const deathRoll = Math.random();
+      if (deathRoll < deathChance) {
+        applyStatus(member, 'DEAD');
+        casualties.push({ id: member.id, name: member.name, portrait: member.portrait, newStatus: 'DEAD' });
+        events.push(`${member.name} não voltou.`);
+      } else {
+        const status = Math.random() < 0.4 ? 'TRAUMATIZED' : 'INJURED';
+        applyStatus(member, status);
+        casualties.push({ id: member.id, name: member.name, portrait: member.portrait, newStatus: status });
+      }
+    });
+    repDelta = -1;
+  }
+
+  // Aplica modificador de ouro da reputação (antes de creditar)
+  const goldRaw = goldEarned;
+  if (goldEarned > 0) goldEarned = applyGoldMod(goldEarned);
+  const goldBonusFromRep = goldEarned - goldRaw;
+
+  // XP
+  const xpGained = DATA.config.xpRewardByResult[outcome];
+  party.forEach(member => {
+    if (member.status !== 'DEAD') {
+      member.xp += xpGained;
+      if (checkLevelUp(member)) {
+        levelUps.push(member.name);
+        events.push(`${member.name} subiu para o nível ${member.level}.`);
+        // Adiciona à lista de escolhas pendentes se ainda não estiver lá
+        if (!gameState.pendingLevelUps.includes(member.id)) {
+          gameState.pendingLevelUps.push(member.id);
+        }
+      }
+    }
+  });
+
+  gameState.gold += goldEarned;
+
+  // ── DROPS DE ITEM (independente de evento interativo) ──
+  // Missões especiais com sucesso garantem item de alta raridade
+  const itemDrops = []; // [itemId]
+  if (!mission.isRescue) {
+    if (mission.isSpecial && (outcome === 'FULL_SUCCESS' || outcome === 'PARTIAL_SUCCESS')) {
+      // Drop garantido com alta chance de raros e chance de lendário
+      const item = rollItemByRarityWeights(DATA.config.dropRarityWeights.SPECIAL_MISSION, true);
+      if (item) {
+        itemDrops.push(item.id);
+        events.push(`✨ Loot raro descoberto: ${item.icon} ${item.name}!`);
+      }
+      // Sucesso total em especial: 50% chance de DOIS itens
+      if (outcome === 'FULL_SUCCESS' && Math.random() < 0.50) {
+        const item2 = rollItemByRarityWeights(DATA.config.dropRarityWeights.SPECIAL_MISSION, true);
+        if (item2) {
+          itemDrops.push(item2.id);
+          events.push(`✨ Outro tesouro encontrado: ${item2.icon} ${item2.name}!`);
+        }
+      }
+    } else if (outcome === 'FULL_SUCCESS' && Math.random() < DATA.config.itemDropChanceFullSuccess) {
+      const item = rollItemByRarityWeights(DATA.config.dropRarityWeights.FULL_SUCCESS);
+      if (item) {
+        itemDrops.push(item.id);
+        events.push(`🎁 Encontraram durante a missão: ${item.icon} ${item.name}.`);
+      }
+    } else if (outcome === 'PARTIAL_SUCCESS' && Math.random() < DATA.config.itemDropChancePartialSuccess) {
+      const item = rollItemByRarityWeights(DATA.config.dropRarityWeights.PARTIAL_SUCCESS);
+      if (item) {
+        itemDrops.push(item.id);
+        events.push(`🎁 Apesar das complicações, acharam: ${item.icon} ${item.name}.`);
+      }
+    }
+  }
+  // Adiciona os itens ao inventário da guilda
+  itemDrops.forEach(id => addItemToInventory(id));
+
+  // Atualiza conexões (apenas entre sobreviventes do grupo) e gera eventos narrativos
+  const survivorIds = party.filter(p => p.status !== 'DEAD').map(p => p.id);
+  const connectionEvents = [];
+  
+  for (let i = 0; i < survivorIds.length; i++) {
+    for (let j = i + 1; j < survivorIds.length; j++) {
+      const key = connectionKey(survivorIds[i], survivorIds[j]);
+      const oldConn = gameState.connections[key] ? { ...gameState.connections[key] } : null;
+      
+      updateConnection(survivorIds[i], survivorIds[j], outcome);
+      
+      const newConn = gameState.connections[key];
+      const a1 = gameState.roster.find(a => a.id === survivorIds[i]);
+      const a2 = gameState.roster.find(a => a.id === survivorIds[j]);
+      
+      // Detecta mudanças de relação e gera eventos narrativos
+      if (oldConn && newConn && oldConn.type !== newConn.type && a1 && a2) {
+        const narratives = generateConnectionNarrative(a1, a2, oldConn.type, newConn.type, outcome);
+        if (narratives) {
+          connectionEvents.push(narratives);
+        }
+      }
+    }
+  }
+  
+  // Adiciona eventos de conexão à lista de eventos
+  connectionEvents.forEach(evt => events.push(evt));
+
+  // Aplica mudança de reputação (somente fora da missão final)
+  let repChange = null;
+  if (!mission.isFinal && repDelta !== 0) {
+    repChange = changeReputation(repDelta);
+  }
+
+  // ── EVENTO INTERATIVO (gerado mas NÃO aplicado aqui) ──
+  // O evento é resolvido na tela MISSION_EVENT pelo jogador.
+  // partyIds passa apenas IDs vivos para que a escolha tenha alvos válidos.
+  const interactiveEvent = generateInteractiveEvent(mission, party.filter(p => p.status !== 'DEAD'), outcome);
+
+  const result = {
+    outcome, chance, roll, goldEarned, goldRaw, goldBonusFromRep, xpGained,
+    events, casualties, levelUps, mission, repChange,
+    itemDrops,            // itens encontrados automaticamente (já no inventário)
+    interactiveEvent,     // evento pendente para tela MISSION_EVENT (ou null)
+    partyIds: party.map(p => p.id), // para o evento conhecer o grupo
+    interactiveResolved: false, // marca quando o jogador já escolheu
+  };
+  return result;
+}
+
+function advanceRound() {
+  gameState.round++;
+  gameState.roster.forEach(a => {
+    if (a.status === 'INJURED' && a.injuredRoundsLeft > 0) {
+      a.injuredRoundsLeft--;
+      if (a.injuredRoundsLeft === 0) a.status = 'HEALTHY';
+    }
+  });
+
+  // Atualiza a taverna com novos aventureiros a cada rodada
+  refreshTavern();
+  // Atualiza o estoque do mercador
+  refreshMerchant();
+
+  // Evento especial: ao chegar na rodada final, se < 4 vivos, voluntário gratuito aparece
+  if (gameState.round === 10) {
+    const aliveCount = gameState.roster.filter(a => a.status !== 'DEAD').length;
+    const needed = 4 - aliveCount;
+    let added = 0;
+    for (let i = 0; i < needed && gameState.tavern.length > 0; i++) {
+      // Se não há slot disponível, abre um automaticamente (cidade em emergência)
+      if (gameState.roster.length >= gameState.rosterSlots
+          && gameState.rosterSlots < DATA.config.rosterMaxSlots) {
+        gameState.rosterSlots++;
+      }
+      if (gameState.roster.length >= gameState.rosterSlots) break;
+      // Pega o nível 1 mais barato da taverna como voluntário
+      const sorted = [...gameState.tavern].sort((a, b) => a.hireCost - b.hireCost);
+      const volunteer = sorted[0];
+      gameState.tavern = gameState.tavern.filter(a => a.id !== volunteer.id);
+      gameState.roster.push(volunteer);
+      added++;
+    }
+    gameState.emergencyVolunteers = added;
+  }
+
+  gameState.availableMissions = generateMissions(gameState.round);
+  
+  // Gera missões de resgate para aventureiros capturados
+  const captured = gameState.roster.filter(a => a.status === 'CAPTURED');
+  captured.forEach(adv => {
+    const rescueMission = {
+      id: `msn_rescue_${adv.id}`,
+      name: `Resgate: ${adv.name}`,
+      type: 'DUNGEON',
+      difficulty: 'MEDIUM',
+      difficultyMod: 15,
+      description: `${adv.name} foi capturado! O grupo deve infiltrar o acampamento inimigo e trazê-lo de volta.`,
+      primaryAttr: 'strength',
+      secondaryAttr: 'agility',
+      minParty: 2,
+      maxParty: 4,
+      reward: { gold: 0 }, // Sem recompensa de ouro, apenas o resgate
+      risk: 'Missão perigosa - pode haver mais baixas.',
+      isRescue: true,
+      capturedId: adv.id,
+    };
+    gameState.availableMissions.push(rescueMission);
+  });
+  
+  gameState.acceptedMissions = [];
+  gameState.currentMission = null;
+  gameState.selectedParty = [];
+  gameState.resultsQueue = [];
+  gameState.currentResultIndex = 0;
+  gameState.lastRefusedSummary = null;
+}
+
+/* ─────────── Helpers para o novo fluxo ─────────── */
+
+// IDs de aventureiros já alocados a alguma missão aceita nesta rodada
+function getAllocatedIds() {
+  const allocated = new Set();
+  for (const accepted of gameState.acceptedMissions) {
+    for (const id of accepted.partyIds) allocated.add(id);
+  }
+  return allocated;
+}
+
+// Aventureiros disponíveis para selecionar (não mortos, não feridos, não alocados)
+function isSelectable(adv) {
+  if (adv.status === 'DEAD' || adv.status === 'INJURED') return false;
+  if (getAllocatedIds().has(adv.id)) return false;
+  return true;
+}
+
+function hireAdventurer(id) {
+  const adv = gameState.tavern.find(a => a.id === id);
+  if (!adv) return false;
+  const cost = applyCostMod(adv.hireCost);
+  if (gameState.gold < cost) return false;
+  if (gameState.roster.length >= gameState.rosterSlots) return false;
+  gameState.gold -= cost;
+  gameState.tavern = gameState.tavern.filter(a => a.id !== id);
+  gameState.roster.push(adv);
+  return true;
+}
+
+/* ─────────── Reputação da Guilda ─────────── */
+
+// Retorna o objeto do tier atual com base em gameState.reputation
+function getReputationTier() {
+  const tiers = DATA.config.reputationTiers;
+  // Percorre do maior minRep ao menor; pega o primeiro em que rep >= minRep
+  for (let i = tiers.length - 1; i >= 0; i--) {
+    if (gameState.reputation >= tiers[i].minRep) return tiers[i];
+  }
+  return tiers[0]; // fallback
+}
+
+// Aplica o modificador de custo a um valor base (Taverna, Clínica, Informante, Expansão)
+function applyCostMod(baseCost) {
+  return Math.round(baseCost * getReputationTier().costMod);
+}
+
+// Aplica o modificador de ouro recebido em recompensas
+function applyGoldMod(baseGold) {
+  return Math.round(baseGold * getReputationTier().goldMod);
+}
+
+// Altera a reputação e registra um evento textual (para mostrar no resultado)
+function changeReputation(delta) {
+  if (delta === 0) return null;
+  const oldTier = getReputationTier();
+  gameState.reputation += delta;
+  const newTier = getReputationTier();
+  const tierChanged = oldTier.key !== newTier.key;
+  return { delta, oldTier, newTier, tierChanged };
+}
+
+/* ─────────── Serviços da Guilda (economia expandida) ─────────── */
+
+// Custo do próximo slot extra do roster (ou null se já no máximo)
+function getNextSlotCost() {
+  const currentExtras = gameState.rosterSlots - DATA.config.rosterStartingSlots;
+  const costs = DATA.config.rosterSlotCosts;
+  if (currentExtras >= costs.length) return null;
+  return costs[currentExtras];
+}
+
+function expandRoster() {
+  const baseCost = getNextSlotCost();
+  if (baseCost === null) return false;
+  const cost = applyCostMod(baseCost);
+  if (gameState.gold < cost) return false;
+  if (gameState.rosterSlots >= DATA.config.rosterMaxSlots) return false;
+  gameState.gold -= cost;
+  gameState.rosterSlots++;
+  return true;
+}
+
+// Cura instantânea: paga ouro para que ferido/traumatizado volte a Saudável agora
+function healAdventurer(id) {
+  const adv = gameState.roster.find(a => a.id === id);
+  if (!adv) return false;
+  if (adv.status === 'INJURED') {
+    const cost = applyCostMod(DATA.config.clinicHealCost);
+    if (gameState.gold < cost) return false;
+    gameState.gold -= cost;
+    adv.status = 'HEALTHY';
+    adv.injuredRoundsLeft = 0;
+    return true;
+  }
+  if (adv.status === 'TRAUMATIZED') {
+    const cost = applyCostMod(DATA.config.clinicTraumaCost);
+    if (gameState.gold < cost) return false;
+    gameState.gold -= cost;
+    adv.status = 'HEALTHY';
+    adv.injuredRoundsLeft = 0;
+    return true;
+  }
+  return false;
+}
+
+// Re-rolar uma missão disponível: sorteia outra da mesma dificuldade (se houver alternativa).
+// Agora é uma ação do Quadro de Missões, não do Informante.
+function rerollMission(missionId) {
+  const idx = gameState.availableMissions.findIndex(m => m.id === missionId);
+  if (idx === -1) return false;
+  const cost = applyCostMod(DATA.config.missionRerollCost);
+  if (gameState.gold < cost) return false;
+
+  const oldMission = gameState.availableMissions[idx];
+  if (oldMission.isFinal) return false; // não pode re-rolar a final
+
+  // Candidatos: mesma dificuldade, não final, não já no quadro, não já aceita
+  const acceptedIds = gameState.acceptedMissions.map(am => am.mission.id);
+  const usedIds = new Set([
+    ...gameState.availableMissions.map(m => m.id),
+    ...acceptedIds,
+  ]);
+  const candidates = DATA.missions.filter(m =>
+    m.difficulty === oldMission.difficulty &&
+    !m.isFinal &&
+    !usedIds.has(m.id)
+  );
+  if (candidates.length === 0) return false;
+
+  gameState.gold -= cost;
+  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  gameState.availableMissions[idx] = { ...picked };
+  return true;
+}
+
+// Informante: investiga uma missão e reduz sua dificuldade.
+// Cada missão só pode ser investigada uma vez por rodada (flag `investigated`).
+function investigateMission(missionId) {
+  const mission = gameState.availableMissions.find(m => m.id === missionId);
+  if (!mission) return false;
+  if (mission.investigated) return false; // já investigada nesta rodada
+  const cost = applyCostMod(DATA.config.informantInfoCost);
+  if (gameState.gold < cost) return false;
+
+  gameState.gold -= cost;
+  mission.difficultyMod = Math.max(0, mission.difficultyMod - DATA.config.informantDifficultyReduction);
+  mission.investigated = true;
+  return true;
+}
+
+function acceptMission(mission, partyIds) {
+  gameState.acceptedMissions.push({
+    mission: { ...mission },
+    partyIds: [...partyIds],
+  });
+  // Remove missão das disponíveis
+  gameState.availableMissions = gameState.availableMissions.filter(m => m.id !== mission.id);
+}
+
+function cancelAcceptedMission(index) {
+  const removed = gameState.acceptedMissions.splice(index, 1)[0];
+  if (removed) {
+    // Devolve a missão à lista de disponíveis
+    gameState.availableMissions.push(removed.mission);
+  }
+}
+
+function executeAllMissions() {
+  gameState.resultsQueue = [];
+
+  // Penalidade de reputação por missões recusadas (deixadas no quadro).
+  // Não se aplica na rodada final (que tem apenas a missão lendária).
+  const refusedCount = gameState.availableMissions.filter(m => !m.isFinal).length;
+  let refusedRepChange = null;
+  if (refusedCount > 0 && gameState.round !== 10) {
+    refusedRepChange = changeReputation(-refusedCount);
+  }
+  gameState.lastRefusedSummary = { count: refusedCount, repChange: refusedRepChange };
+
+  for (const accepted of gameState.acceptedMissions) {
+    // Filtra aventureiros que ainda estão vivos (cascata de mortes anteriores)
+    const validIds = accepted.partyIds.filter(id => {
+      const adv = gameState.roster.find(a => a.id === id);
+      return adv && adv.status !== 'DEAD';
+    });
+    if (validIds.length < accepted.mission.minParty) {
+      // Missão automaticamente falha por falta de membros — também é uma falha para a reputação
+      let abortedRepChange = null;
+      if (!accepted.mission.isFinal) {
+        abortedRepChange = changeReputation(-1);
+      }
+      gameState.resultsQueue.push({
+        outcome: 'FAILURE',
+        chance: 0,
+        roll: 100,
+        goldEarned: 0,
+        goldRaw: 0,
+        goldBonusFromRep: 0,
+        xpGained: 0,
+        events: ['O grupo não pôde partir — membros indispensáveis foram perdidos antes.'],
+        casualties: [],
+        levelUps: [],
+        mission: accepted.mission,
+        aborted: true,
+        repChange: abortedRepChange,
+      });
+      continue;
+    }
+    const result = resolveMission(accepted.mission, validIds);
+    gameState.resultsQueue.push(result);
+  }
+  gameState.currentResultIndex = 0;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   HELPERS DE UI
+   ═════════════════════════════════════════════════════════════ */
+
+function xpPercent(adv) {
+  const threshold = DATA.config.xpToLevel[adv.level];
+  if (!threshold) return 100; // nível máximo
+  return Math.min(100, Math.round((adv.xp / threshold) * 100));
+}
+
+function chanceColorVar(chance) {
+  if (chance >= 70) return 'var(--color-success)';
+  if (chance >= 40) return 'var(--color-warning)';
+  return 'var(--color-danger)';
+}
+
+function getPartyCost() {
+  return gameState.selectedParty.reduce((s, id) => {
+    const adv = gameState.roster.find(a => a.id === id);
+    return s + (adv ? adv.hireCost : 0);
+  }, 0);
+}
+
+function statusLabel(status) {
+  return {
+    HEALTHY: 'Saudável', INJURED: 'Ferido',
+    TRAUMATIZED: 'Traumatiz.', DEAD: 'Morto', CAPTURED: 'Capturado',
+  }[status] || status;
+}
+
+function isAvailable(adv) {
+  return adv.status !== 'DEAD' && adv.status !== 'INJURED' && adv.status !== 'CAPTURED';
+}
+
+// Renderiza um custo com indicador visual de mudança por reputação.
+// Se o custo modificado for igual ao base, mostra simples; senão, mostra ambos.
+function renderModifiedCost(baseCost, actualCost, canAfford = true) {
+  const cls = canAfford ? '' : 'unaffordable';
+  if (baseCost === actualCost) {
+    return `<span class="hire-cost ${cls}">◈ ${actualCost}</span>`;
+  }
+  const diffCls = actualCost < baseCost ? 'cost-discount' : 'cost-markup';
+  return `<span class="hire-cost ${cls}">
+    <span class="${diffCls}">◈ ${actualCost}</span>
+    <span class="cost-original">${baseCost}</span>
+  </span>`;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   RENDER — Telas
+   ═════════════════════════════════════════════════════════════ */
+
+function renderHUD() {
+  const subtitle = gameState.round === 10
+    ? '<span style="color: var(--color-danger);">⚠ MISSÃO FINAL</span>'
+    : `Rodada ${gameState.round} / 6`;
+  const rosterFull = gameState.roster.length >= gameState.rosterSlots;
+  const rosterColor = rosterFull ? 'var(--color-warning)' : 'var(--color-text)';
+
+  const tier = getReputationTier();
+  const rep = gameState.reputation;
+  const repSign = rep > 0 ? '+' : '';
+  const tierTitle = `Reputação ${repSign}${rep} — afeta ouro recebido e custos de serviços`;
+
+  return `
+    <div class="hud">
+      <div class="hud-item">${subtitle}</div>
+      <div class="hud-item" style="color:${rosterColor};">
+        <span class="icon">⚜</span> ${gameState.roster.length}/${gameState.rosterSlots} aventureiros
+      </div>
+      <div class="hud-item rep" title="${tierTitle}" style="color:${tier.color};">
+        <span class="icon">★</span> ${tier.label} <span class="rep-num">(${repSign}${rep})</span>
+      </div>
+      <div class="hud-item gold"><span class="icon">◈</span> ${gameState.gold} ouro</div>
+    </div>
+  `;
+}
+
+function renderTitle() {
+  return `
+    <div class="screen screen-title">
+      <h1 class="game-title">Guild Connections</h1>
+      <div class="title-ornament">⚔ ⚜ ⚔</div>
+      <p class="game-subtitle">Os vínculos entre seus aventureiros<br>definem o destino da guilda.</p>
+      <p class="title-lore">
+        Cinco rodadas até o Grande Perigo. Monte grupos, forje vínculos,
+        envie aventureiros em missões — e cuide bem deles. A morte é permanente.
+      </p>
+      <button class="btn btn-primary btn-large" data-action="start-game">
+        Abrir as Portas da Guilda
+      </button>
+    </div>
+  `;
+}
+
+function renderAdventurerCard(adv) {
+  const cfg = DATA.config;
+  const allocated = gameState.acceptedMissions ? getAllocatedIds().has(adv.id) : false;
+  const allocatedBadge = allocated ? '<span class="allocated-badge">EM MISSÃO</span>' : '';
+  return `
+    <div class="adv-card ${adv.status.toLowerCase()} ${allocated ? 'allocated' : ''}">
+      <div class="level-badge">Nv ${adv.level}</div>
+      <div class="portrait">${adv.portrait}</div>
+      <div class="adv-info">
+        <span class="adv-name">${adv.name}</span>
+        <span class="adv-class">${cfg.classLabels[adv.class]} • <em style="font-size:0.85em;">${cfg.traits[adv.trait]?.name || adv.trait}</em></span>
+        <span class="status-badge status-${adv.status.toLowerCase()}">${statusLabel(adv.status)}</span>
+        ${allocatedBadge}
+        <div class="xp-bar"><div class="xp-fill" style="width:${xpPercent(adv)}%"></div></div>
+      </div>
+    </div>
+  `;
+}
+
+function renderGuild() {
+  const rosterCards = gameState.roster.map(renderAdventurerCard).join('');
+
+  const connEntries = Object.entries(gameState.connections);
+  const connList = connEntries.length === 0
+    ? '<li class="conn-empty">Nenhum vínculo forjado ainda.</li>'
+    : connEntries.map(([key, conn]) => {
+        const [id1, id2] = key.split('|');
+        const a1 = gameState.roster.find(a => a.id === id1);
+        const a2 = gameState.roster.find(a => a.id === id2);
+        if (!a1 || !a2) return '';
+        
+        const connectionData = {
+          CAMARADAGEM: { icon: '🤝', label: 'Camaradagem', cls: 'conn-neutral' },
+          RIVALRY: { icon: '⚔️', label: 'Rivalidade', cls: 'conn-rivalry' },
+          FRIENDSHIP: { icon: '💙', label: 'Amizade', cls: 'conn-friendship' },
+          ROMANCE: { icon: '💕', label: 'Romance', cls: 'conn-romance' },
+          MENTOR: { icon: '📚', label: 'Mentoria', cls: 'conn-mentor' },
+          DISTRUST: { icon: '😒', label: 'Desconfiança', cls: 'conn-distrust' },
+        };
+        
+        const data = connectionData[conn.type] || connectionData.CAMARADAGEM;
+        return `<li><span class="conn-icon">${data.icon}</span> <span>${a1.name} & ${a2.name}</span> <span class="${data.cls}" style="margin-left:auto;font-family:var(--font-display);font-size:0.8rem;">${data.label}</span></li>`;
+      }).join('');
+
+  // Resumo das missões aceitas
+  const acceptedCount = gameState.acceptedMissions.length;
+  const acceptedHtml = acceptedCount === 0 ? '' : `
+    <h3 class="section-title">📋 Missões Aceitas (${acceptedCount})</h3>
+    <div class="accepted-missions">
+      ${gameState.acceptedMissions.map((am, i) => {
+        const baseGold = am.mission.reward.gold;
+        const actualGold = applyGoldMod(baseGold);
+        let goldMarkup = `◈ ${actualGold}`;
+        if (actualGold !== baseGold) {
+          const goldCls = actualGold > baseGold ? 'cost-discount' : 'cost-markup';
+          goldMarkup = `<span class="${goldCls}">◈ ${actualGold}</span> <span class="cost-original">${baseGold}</span>`;
+        }
+        return `
+        <div class="accepted-card">
+          <div class="accepted-info">
+            <div class="accepted-name">${am.mission.name}</div>
+            <div class="accepted-meta">
+              <span class="difficulty-badge mission-${am.mission.difficulty.toLowerCase()}-badge">${DATA.config.difficultyLabels[am.mission.difficulty]}</span>
+              <span class="text-muted">${am.partyIds.length} membro${am.partyIds.length>1?'s':''}</span>
+              <span class="meta-gold">${goldMarkup}</span>
+            </div>
+            <div class="accepted-members">
+              ${am.partyIds.map(id => {
+                const a = gameState.roster.find(x => x.id === id);
+                return a ? `<span class="member-chip" title="${a.name}">${a.portrait} ${a.name.split(' ')[0]}</span>` : '';
+              }).join('')}
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-action="cancel-accepted" data-index="${i}">✕</button>
+        </div>
+      `}).join('')}
+    </div>
+  `;
+
+  const headerMsg = gameState.round === 10
+    ? `<p class="text-muted center mb-3" style="font-style:italic;">Os sinos da cidade tocam. A hora chegou.</p>
+       ${gameState.emergencyVolunteers > 0 ? `<div class="emergency-banner">⚜ ${gameState.emergencyVolunteers} voluntário${gameState.emergencyVolunteers > 1 ? 's corajosos se juntaram' : ' corajoso se juntou'} à guilda sem cobrar — a cidade precisa de todos.</div>` : ''}`
+    : '';
+
+  const hasMissions = gameState.availableMissions.length > 0;
+  const canExecute = acceptedCount > 0;
+  const canHire = gameState.tavern.length > 0 && gameState.round !== 10;
+  const canUseServices = gameState.round !== 10; // serviços fechados no round final
+  const treatableCount = gameState.roster.filter(a => a.status === 'INJURED' || a.status === 'TRAUMATIZED').length;
+
+  // Aviso sobre missões que serão recusadas ao executar a rodada
+  const refusedOnExecute = gameState.round !== 10
+    ? gameState.availableMissions.filter(m => !m.isFinal).length
+    : 0;
+  const refusedWarning = (refusedOnExecute > 0 && canExecute) ? `
+    <p class="refuse-warning">
+      ⚠ ${refusedOnExecute} miss${refusedOnExecute === 1 ? 'ão' : 'ões'} no quadro será${refusedOnExecute === 1 ? '' : 'ão'} recusada${refusedOnExecute === 1 ? '' : 's'}
+      (−${refusedOnExecute} de reputação ao executar).
+    </p>
+  ` : '';
+
+  // Aventureiros alocados
+  const allocatedIds = getAllocatedIds();
+
+  return `
+    <div class="screen">
+      ${renderHUD()}
+      ${headerMsg}
+
+      <h3 class="section-title">⚔ Roster da Guilda</h3>
+      <div class="roster-grid">${rosterCards}</div>
+
+      ${acceptedHtml}
+
+      <h3 class="section-title">⚭ Vínculos</h3>
+      <div class="connections-panel">
+        <ul class="connections-list">${connList}</ul>
+      </div>
+
+      <div class="action-buttons">
+        ${canHire ? `<button class="btn" data-action="go-tavern">🍺 Taverna ${gameState.tavern.length > 0 ? `<span class="btn-badge">${gameState.tavern.length}</span>` : ''}</button>` : ''}
+        ${canUseServices ? `<button class="btn" data-action="go-services">⚜ Serviços ${treatableCount > 0 ? `<span class="btn-badge">${treatableCount}</span>` : ''}</button>` : ''}
+        ${canUseServices ? `<button class="btn" data-action="go-inventory">🎒 Inventário ${gameState.playerInventory.length > 0 ? `<span class="btn-badge">${gameState.playerInventory.length}</span>` : ''}</button>` : ''}
+        ${hasMissions ? `<button class="btn" data-action="go-missions">📜 Quadro de Missões <span class="btn-badge">${gameState.availableMissions.length}</span></button>` : ''}
+        <button class="btn btn-primary btn-large" data-action="execute-round" ${canExecute ? '' : 'disabled'}>
+          ${gameState.round === 10 ? '⚔ Partir para o Confronto Final' : '⚔ Executar Rodada'}
+        </button>
+      </div>
+      ${refusedWarning}
+      ${!canExecute ? '<p class="text-muted center" style="font-size:0.85rem;margin-top:0.5rem;font-style:italic;">Aceite ao menos uma missão para prosseguir.</p>' : ''}
+    </div>
+  `;
+}
+
+function renderTavern() {
+  const cfg = DATA.config;
+  const rosterFull = gameState.roster.length >= gameState.rosterSlots;
+  const slotsAvailable = gameState.rosterSlots - gameState.roster.length;
+
+  const tier = getReputationTier();
+  const costMod = tier.costMod;
+
+  const tavernCards = gameState.tavern.length === 0
+    ? '<p class="text-muted center" style="padding:2rem;font-style:italic;">A taverna está vazia. Todos os aventureiros disponíveis já foram recrutados.</p>'
+    : gameState.tavern.map(adv => {
+        const attrs = ['strength','agility','wisdom','charisma','endurance'];
+        const attrCells = attrs.map(attr => `
+          <div class="attr-cell">
+            <span class="attr-label">${cfg.attrLabels[attr]}</span>
+            ${adv.attributes[attr]}
+          </div>
+        `).join('');
+        const actualCost = applyCostMod(adv.hireCost);
+        const canAfford = gameState.gold >= actualCost;
+        const canHire = canAfford && !rosterFull;
+        let btnLabel = 'Contratar';
+        if (rosterFull)        btnLabel = 'Guilda Cheia';
+        else if (!canAfford)   btnLabel = 'Sem ouro';
+        const costMarkup = renderModifiedCost(adv.hireCost, actualCost, canAfford);
+        return `
+          <div class="tavern-card">
+            <div class="tavern-card-header">
+              <span class="pc-portrait" style="font-size:2.4rem;">${adv.portrait}</span>
+              <div style="flex:1;min-width:0;">
+                <div class="adv-name">${adv.name}</div>
+                <div class="adv-class">${cfg.classLabels[adv.class]} Nv.${adv.level} • <em style="font-size:0.85em;">${cfg.traits[adv.trait]?.name || adv.trait}</em></div>
+              </div>
+              <div class="level-badge" style="position:static;">Nv ${adv.level}</div>
+            </div>
+            <div class="pc-attrs" style="margin-top:0.5rem;">${attrCells}</div>
+            <div class="tavern-card-footer">
+              ${costMarkup}
+              <button class="btn btn-primary btn-sm" data-action="hire" data-id="${adv.id}" ${canHire ? '' : 'disabled'}>
+                ${btnLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  const repBanner = costMod !== 1.0 ? `
+    <p class="text-muted center" style="font-size:0.85rem;margin-bottom:0.5rem;">
+      <span style="color:${tier.color};">★ ${tier.label}</span>:
+      ${costMod > 1.0 ? 'aventureiros cobram mais por causa da fama da guilda.' : 'aventureiros aceitam descontos para se associar à guilda.'}
+    </p>
+  ` : '';
+
+  const capacityBanner = rosterFull
+    ? `<div class="emergency-banner" style="border-color: var(--color-warning); color: var(--color-warning);">
+         A guilda está com a lotação máxima (${gameState.rosterSlots} aventureiros).
+         Expanda as instalações nos <strong>Serviços da Guilda</strong> para contratar mais.
+       </div>`
+    : `<p class="text-muted center" style="font-size:0.85rem;margin-bottom:1rem;">
+         Vagas disponíveis na guilda: <strong>${slotsAvailable}</strong> / ${gameState.rosterSlots}.
+       </p>`;
+
+  return `
+    <div class="screen">
+      ${renderHUD()}
+      <h3 class="section-title">🍺 A Taverna do Bardo Bêbado</h3>
+      <p class="text-muted center" style="font-style:italic;margin-bottom:1rem;">
+        Aventureiros à procura de uma guilda. Contratação é vínculo de vida — o ouro pago não retorna.
+      </p>
+      ${capacityBanner}
+      ${repBanner}
+      <div class="tavern-grid">${tavernCards}</div>
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" data-action="back-guild">← Voltar à Guilda</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderServices() {
+  const cfg = DATA.config;
+  const gold = gameState.gold;
+  const tier = getReputationTier();
+
+  // ── CLÍNICA ─────────────────────────────────────────────
+  const injured = gameState.roster.filter(a => a.status === 'INJURED');
+  const traumatized = gameState.roster.filter(a => a.status === 'TRAUMATIZED');
+  const treatable = [...injured, ...traumatized];
+
+  const clinicCards = treatable.length === 0
+    ? '<p class="text-muted center" style="padding:1rem;font-style:italic;">Nenhum aventureiro precisa de tratamento.</p>'
+    : treatable.map(adv => {
+        const isInjured = adv.status === 'INJURED';
+        const baseCost = isInjured ? cfg.clinicHealCost : cfg.clinicTraumaCost;
+        const cost = applyCostMod(baseCost);
+        const canAfford = gold >= cost;
+        return `
+          <div class="service-row">
+            <span class="portrait service-portrait">${adv.portrait}</span>
+            <div class="service-info">
+              <div class="adv-name">${adv.name}</div>
+              <span class="status-badge status-${adv.status.toLowerCase()}">${statusLabel(adv.status)}</span>
+            </div>
+            <div class="service-action">
+              ${renderModifiedCost(baseCost, cost, canAfford)}
+              <button class="btn btn-primary btn-sm" data-action="heal" data-id="${adv.id}" ${canAfford ? '' : 'disabled'}>
+                ${isInjured ? 'Curar' : 'Tratar'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  // ── INFORMANTE ──────────────────────────────────────────
+  const canInvestigate = gameState.round !== 10;
+  const baseInfoCost = cfg.informantInfoCost;
+  const infoCost = applyCostMod(baseInfoCost);
+  const infoReduction = cfg.informantDifficultyReduction;
+  const investigateCards = !canInvestigate
+    ? '<p class="text-muted center" style="padding:1rem;font-style:italic;">O informante sumiu — a hora final chegou.</p>'
+    : gameState.availableMissions.length === 0
+    ? '<p class="text-muted center" style="padding:1rem;font-style:italic;">Não há missões no quadro para investigar.</p>'
+    : gameState.availableMissions.filter(m => !m.isFinal).map(m => {
+        const canAfford = gold >= infoCost;
+        const alreadyDone = !!m.investigated;
+        const canDo = canAfford && !alreadyDone;
+        let btnLabel = `−${infoReduction} dificuldade`;
+        if (alreadyDone) btnLabel = 'Já investigada';
+        return `
+          <div class="service-row">
+            <div class="service-info">
+              <div class="adv-name">${m.name} ${alreadyDone ? '<span class="investigated-mark">🗞 informada</span>' : ''}</div>
+              <span class="difficulty-badge mission-${m.difficulty.toLowerCase()}-badge">${cfg.difficultyLabels[m.difficulty]}</span>
+              <span class="text-muted" style="font-size:0.8rem;margin-left:0.5rem;">dificuldade atual: <strong>${m.difficultyMod}</strong></span>
+            </div>
+            <div class="service-action">
+              ${renderModifiedCost(baseInfoCost, infoCost, canAfford)}
+              <button class="btn btn-primary btn-sm" data-action="investigate" data-id="${m.id}" ${canDo ? '' : 'disabled'}>
+                ${btnLabel}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  // ── EXPANSÃO DA GUILDA ──────────────────────────────────
+  const baseSlotCost = getNextSlotCost();
+  const atMaxSlots = baseSlotCost === null || gameState.rosterSlots >= cfg.rosterMaxSlots;
+  const slotCost = baseSlotCost !== null ? applyCostMod(baseSlotCost) : null;
+  const canAffordSlot = slotCost !== null && gold >= slotCost;
+
+  const expansionContent = atMaxSlots
+    ? `<p class="text-muted center" style="padding:1rem;font-style:italic;">
+         A guilda atingiu a capacidade máxima (${cfg.rosterMaxSlots} aventureiros).
+       </p>`
+    : `<div class="service-row">
+         <div class="service-info">
+           <div class="adv-name">Construir Nova Acomodação</div>
+           <span class="text-muted" style="font-size:0.85rem;">
+             Aumenta o limite do roster de <strong>${gameState.rosterSlots}</strong> para <strong>${gameState.rosterSlots + 1}</strong>.
+           </span>
+         </div>
+         <div class="service-action">
+           ${renderModifiedCost(baseSlotCost, slotCost, canAffordSlot)}
+           <button class="btn btn-primary btn-sm" data-action="expand-roster" ${canAffordSlot ? '' : 'disabled'}>
+             Expandir
+           </button>
+         </div>
+       </div>`;
+
+  // Banner de reputação nos serviços
+  const repBanner = tier.costMod !== 1.0 ? `
+    <p class="text-muted center" style="font-size:0.85rem;margin-bottom:1rem;">
+      <span style="color:${tier.color};">★ ${tier.label}</span>:
+      ${tier.costMod > 1.0
+        ? `os serviços da cidade cobram +${Math.round((tier.costMod - 1) * 100)}% por desconfiança da guilda.`
+        : `os serviços da cidade oferecem ${Math.round((1 - tier.costMod) * 100)}% de desconto para a guilda.`}
+    </p>
+
+  ` : '';
+  // Mercador
+    const merchantCards = gameState.merchantStock.length === 0
+    ? '<p class="text-muted center" style="padding:1rem;font-style:italic;">O mercador itinerante não tem nada a oferecer no momento.</p>'
+    : gameState.merchantStock.map(stock => {
+        const item = getItemById(stock.itemId);
+        if (!item) return '';
+        const cost = applyCostMod(item.price);
+        const canAfford = gold >= cost;
+        return `
+          <div class="service-row">
+            <div class="service-portrait" style="font-size: 1.4rem;">${item.icon}</div>
+            <div class="service-info">
+              <div class="adv-name">${item.name}</div>
+              <span class="difficulty-badge" style="background:var(--color-bg); color:var(--color-text-muted); border: 1px solid var(--color-border);">${DATA.config.rarityLabels[item.rarity]}</span>
+              <span class="text-muted" style="font-size:0.8rem;margin-left:0.5rem;">${item.description}</span>
+            </div>
+            <div class="service-action">
+              ${renderModifiedCost(item.price, cost, canAfford)}
+              <button class="btn btn-primary btn-sm" data-action="buy-item" data-instance="${stock.instanceId}" ${canAfford ? '' : 'disabled'}>Comprar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    
+  return `
+    <div class="screen">
+      ${renderHUD()}
+      <h3 class="section-title">⚜ Serviços da Guilda</h3>
+      <p class="text-muted center" style="font-style:italic;margin-bottom:1rem;">
+        Ouro bem gasto pode mudar o rumo de uma rodada. Cuide do que importa.
+      </p>
+      ${repBanner}
+
+      <div class="service-block">
+        <h4 class="service-title">🩹 Clínica da Guilda</h4>
+        <p class="service-desc text-muted">
+          Cure aventureiros feridos ou traumatizados sem esperar pelas rodadas de descanso.
+        </p>
+        <div class="service-list">${clinicCards}</div>
+      </div>
+
+      <div class="service-block">
+        <h4 class="service-title">🗞 O Informante</h4>
+        <p class="service-desc text-muted">
+          Por algumas moedas, o informante traz mapas, rumores e pistas que tornam uma missão menos perigosa.
+          Reduz em <strong>${cfg.informantDifficultyReduction}</strong> a dificuldade da missão escolhida (uma vez por missão por rodada).
+        </p>
+        <div class="service-list">${investigateCards}</div>
+      </div>
+
+      <div class="service-block">
+        <h4 class="service-title">🏛 Expansão da Guilda</h4>
+        <p class="service-desc text-muted">
+          A guilda começa acolhendo até <strong>${cfg.rosterStartingSlots}</strong> aventureiros. Construa novas acomodações para chegar a até <strong>${cfg.rosterMaxSlots}</strong>.
+        </p>
+        <div class="service-list">${expansionContent}</div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" data-action="back-guild">← Voltar à Guilda</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderInventory() {
+  const cfg = DATA.config;
+  
+  // Lista do Baú da Guilda
+  const invCards = gameState.playerInventory.length === 0
+    ? '<p class="text-muted center" style="padding:2rem;font-style:italic;">O baú da guilda está vazio.</p>'
+    : gameState.playerInventory.map(invItem => {
+        const item = getItemById(invItem.itemId);
+        if(!item) return '';
+
+        // Dropdown com aventureiros vivos para equipar
+        const options = gameState.roster
+           .filter(a => a.status !== 'DEAD')
+           .map(a => `<option value="${a.id}">${a.name} (${cfg.classLabels[a.class]})</option>`)
+           .join('');
+
+        return `
+          <div class="adv-card">
+            <div class="portrait" style="font-size:1.5rem;">${item.icon}</div>
+            <div class="adv-info">
+              <span class="adv-name">${item.name} <span style="font-size:0.7rem; font-weight:normal;" class="text-muted">(${cfg.slotLabels[item.slot]})</span></span>
+              <span class="adv-class text-muted">${item.description}</span>
+              <div style="margin-top: 0.5rem; display:flex; gap:0.5rem; align-items:center;">
+                <select id="sel_${invItem.instanceId}" style="background:var(--color-bg); color:var(--color-text); padding:0.3rem; border:1px solid var(--color-border); border-radius:3px; max-width: 120px;">
+                   ${options}
+                </select>
+                <button class="btn btn-sm" data-action="equip-item" data-instance="${invItem.instanceId}">Equipar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  // Aventureiros e o que eles estão vestindo
+  const rosterEqCards = gameState.roster.filter(a => a.status !== 'DEAD').map(adv => {
+     const eq = adv.equipment || { weapon: null, armor: null, trinket: null };
+     const slots = ['weapon', 'armor', 'trinket'];
+     const eqHtml = slots.map(slot => {
+       const itemId = eq[slot];
+       if(!itemId) return `<div style="font-size:0.8rem; color:var(--color-text-dim); padding:0.2rem 0;">${cfg.slotLabels[slot]}: Vazio</div>`;
+       const item = getItemById(itemId);
+       return `
+         <div style="font-size:0.85rem; padding:0.2rem 0; display:flex; justify-content:space-between; border-bottom: 1px solid var(--color-bg);">
+           <span>${item.icon} ${item.name}</span>
+           <button class="btn btn-ghost btn-sm" data-action="unequip-item" data-adv="${adv.id}" data-slot="${slot}" style="padding:0 5px; font-size:0.7rem;">Remover</button>
+         </div>
+       `;
+     }).join('');
+
+     return `
+       <div class="adv-card" style="flex-direction:column; align-items:flex-start; margin-bottom: 0.5rem;">
+         <div style="display:flex; gap:0.5rem; align-items:center; margin-bottom:0.5rem; width:100%; border-bottom:1px dashed var(--color-border); padding-bottom:0.5rem;">
+           <div class="portrait" style="font-size:1.2rem; width:30px; height:30px;">${adv.portrait}</div>
+           <span class="adv-name">${adv.name}</span>
+         </div>
+         <div style="width:100%;">${eqHtml}</div>
+       </div>
+     `;
+  }).join('');
+
+  return `
+    <div class="screen">
+      ${renderHUD()}
+      <h3 class="section-title">🎒 Inventário e Equipamentos</h3>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+        <div>
+          <h4 style="margin-bottom: 0.5rem; color: var(--color-accent); font-family: var(--font-display);">Baú da Guilda</h4>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">${invCards}</div>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 0.5rem; color: var(--color-accent); font-family: var(--font-display);">Aventureiros</h4>
+          <div style="display:flex; flex-direction:column; gap:0.5rem;">${rosterEqCards}</div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" data-action="back-guild">← Voltar à Guilda</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderMissions() {
+  const cfg = DATA.config;
+  const baseRerollCost = cfg.missionRerollCost;
+  const rerollCost = applyCostMod(baseRerollCost);
+  const canUseReroll = gameState.round !== 10;
+  const tier = getReputationTier();
+
+  const cards = gameState.availableMissions.length === 0
+    ? '<p class="text-muted center" style="padding:2rem;font-style:italic;">Todas as missões desta rodada já foram aceitas. Volte à Guilda para executá-las.</p>'
+    : gameState.availableMissions.map(m => {
+        const diffClass = `mission-${m.difficulty.toLowerCase()}`;
+        const finalClass = m.isFinal ? 'legendary' : '';
+
+        // Botão de troca: disponível para missões não-finais, fora da rodada 6,
+        // se houver alternativa de mesma dificuldade ainda não usada
+        let rerollBtn = '';
+        if (canUseReroll && !m.isFinal) {
+          const acceptedIds = gameState.acceptedMissions.map(am => am.mission.id);
+          const usedIds = new Set([
+            ...gameState.availableMissions.map(mm => mm.id),
+            ...acceptedIds,
+          ]);
+          const alternativesCount = DATA.missions.filter(mm =>
+            mm.difficulty === m.difficulty && !mm.isFinal && !usedIds.has(mm.id)
+          ).length;
+          const canAfford = gameState.gold >= rerollCost;
+          const canDo = canAfford && alternativesCount > 0;
+          let title = `Trocar por outra missão de mesma dificuldade (◈ ${rerollCost})`;
+          if (alternativesCount === 0) title = 'Sem missões alternativas';
+          else if (!canAfford)          title = `Ouro insuficiente (◈ ${rerollCost})`;
+          // Indicador visual quando custo foi modificado pela reputação
+          let costClass = 'reroll-cost';
+          if (rerollCost < baseRerollCost) costClass += ' cost-discount';
+          else if (rerollCost > baseRerollCost) costClass += ' cost-markup';
+          rerollBtn = `
+            <button class="mission-reroll-btn" data-action="reroll-mission" data-id="${m.id}"
+                    title="${title}" ${canDo ? '' : 'disabled'}>
+              🔄 <span class="${costClass}">◈ ${rerollCost}</span>
+            </button>`;
+        }
+
+        const investigatedBadge = m.investigated
+          ? '<span class="investigated-mark" style="margin-left:0.4rem;">🗞 informada</span>'
+          : '';
+
+        // Recompensa modificada pela reputação
+        const baseReward = m.reward.gold;
+        const actualReward = applyGoldMod(baseReward);
+        let rewardMarkup = `${baseReward} ouro`;
+        if (actualReward !== baseReward) {
+          const rewardCls = actualReward > baseReward ? 'cost-discount' : 'cost-markup';
+          rewardMarkup = `<span class="${rewardCls}">${actualReward} ouro</span> <span class="cost-original">${baseReward}</span>`;
+        }
+
+        return `
+          <div class="mission-card ${diffClass} ${finalClass}" data-action="select-mission" data-id="${m.id}">
+            <div class="mission-header">
+              <h3 class="mission-name">
+                ${m.name}
+                ${rerollBtn}
+                ${investigatedBadge}
+              </h3>
+              <span class="difficulty-badge">${cfg.difficultyLabels[m.difficulty]}</span>
+            </div>
+            <p class="mission-desc">${m.description}</p>
+            <div class="mission-meta">
+              <span><strong>Tipo:</strong> ${cfg.missionTypeLabels[m.type]}</span>
+              <span><strong>Atributos:</strong> ${cfg.attrLabels[m.primaryAttr]} / ${cfg.attrLabels[m.secondaryAttr]}</span>
+              <span><strong>Grupo:</strong> ${m.minParty}${m.minParty !== m.maxParty ? '–' + m.maxParty : ''}</span>
+              <span class="meta-gold"><strong>Recompensa:</strong> ${rewardMarkup}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  const acceptedSection = gameState.acceptedMissions.length === 0 ? '' : `
+    <div class="accepted-summary">
+      <strong>Aceitas nesta rodada (${gameState.acceptedMissions.length}):</strong>
+      ${gameState.acceptedMissions.map(am => `<span class="accepted-tag">${am.mission.name}</span>`).join(' ')}
+    </div>
+  `;
+
+  return `
+    <div class="screen">
+      ${renderHUD()}
+      <h3 class="section-title">📜 Quadro de Missões</h3>
+      ${acceptedSection}
+      <div class="missions-board">${cards}</div>
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" data-action="back-guild">← Voltar à Guilda</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderPartyCard(adv, mission) {
+  const cfg = DATA.config;
+  const selected = gameState.selectedParty.includes(adv.id);
+  const allocatedElsewhere = getAllocatedIds().has(adv.id);
+  const unavailable = adv.status === 'DEAD' || adv.status === 'INJURED' || allocatedElsewhere;
+  const attrs = ['strength','agility','wisdom','charisma','endurance'];
+
+  const attrCells = attrs.map(attr => {
+    let cls = 'attr-cell';
+    if (attr === mission.primaryAttr) cls += ' highlight-primary';
+    else if (attr === mission.secondaryAttr) cls += ' highlight-secondary';
+    return `<div class="${cls}">
+      <span class="attr-label">${cfg.attrLabels[attr]}</span>
+      ${getEffectiveAttr(adv, attr)}
+    </div>`;
+  }).join('');
+
+  let statusInfo = '';
+  if (adv.status === 'DEAD' || adv.status === 'INJURED' || adv.status === 'TRAUMATIZED') {
+    statusInfo = `<span class="status-badge status-${adv.status.toLowerCase()}">${statusLabel(adv.status)}</span>`;
+  } else if (allocatedElsewhere) {
+    statusInfo = `<span class="status-badge" style="background:rgba(200,146,42,0.18);color:var(--color-accent);">EM MISSÃO</span>`;
+  }
+
+  return `
+    <div class="party-card ${selected ? 'selected' : ''} ${unavailable ? 'unavailable' : ''}"
+         data-action="toggle-member" data-id="${adv.id}">
+      <div class="pc-head">
+        <span class="pc-portrait">${adv.portrait}</span>
+        <div style="flex:1;min-width:0;">
+          <div class="pc-name">${adv.name}</div>
+          <div style="font-size:0.7rem;color:var(--color-text-muted);">${cfg.classLabels[adv.class]} Nv.${adv.level} • <em style="font-size:0.9em;">${cfg.traits[adv.trait]?.name || adv.trait}</em></div>
+        </div>
+      </div>
+      ${statusInfo}
+      <div class="pc-attrs">${attrCells}</div>
+      <div class="pc-cost">◈ ${adv.hireCost}</div>
+    </div>
+  `;
+}
+
+function renderPartyPreview(mission) {
+  const cfg = DATA.config;
+  const partyIds = gameState.selectedParty;
+  const chance = partyIds.length >= mission.minParty
+    ? calculateSuccessChance(mission, partyIds)
+    : null;
+
+  const validSize = partyIds.length >= mission.minParty && partyIds.length <= mission.maxParty;
+
+  const party = partyIds.map(id => gameState.roster.find(a => a.id === id));
+  const synergies = partyIds.length > 0 ? getActiveSynergies(party, mission.type) : [];
+
+  const connsInGroup = [];
+  for (let i = 0; i < partyIds.length; i++) {
+    for (let j = i + 1; j < partyIds.length; j++) {
+      const conn = getConnection(partyIds[i], partyIds[j]);
+      if (conn) {
+        const a1 = gameState.roster.find(a => a.id === partyIds[i]);
+        const a2 = gameState.roster.find(a => a.id === partyIds[j]);
+        connsInGroup.push({ conn, a1, a2 });
+      }
+    }
+  }
+
+  let synList = '<li class="text-muted" style="font-style:italic;">Nenhuma</li>';
+  if (synergies.length > 0) {
+    synList = synergies.map(s =>
+      `<li><span>${s.description}</span><span class="preview-bonus">+${s.bonus}%</span></li>`
+    ).join('');
+  }
+
+  let connList = '<li class="text-muted" style="font-style:italic;">Nenhum</li>';
+  if (connsInGroup.length > 0) {
+    connList = connsInGroup.map(({ conn, a1, a2 }) => {
+      const icons = {
+        CAMARADAGEM: '🤝',
+        RIVALRY: '⚔️',
+        FRIENDSHIP: '💙',
+        ROMANCE: '💕',
+        MENTOR: '📚',
+        DISTRUST: '😒',
+      };
+      const icon = icons[conn.type] || '🤝';
+      const bonusVal = DATA.config.connectionBonusByType[conn.type];
+      const bonusCls = bonusVal >= 0 ? 'preview-bonus' : 'preview-penalty';
+      const bonusStr = bonusVal >= 0 ? `+${bonusVal}%` : `${bonusVal}%`;
+      return `<li><span>${icon} ${a1.name.split(' ')[0]} & ${a2.name.split(' ')[0]}</span><span class="${bonusCls}">${bonusStr}</span></li>`;
+    }).join('');
+  }
+
+  const injuredCount = party.filter(a => a.status === 'INJURED').length;
+  const traumatizedCount = party.filter(a => a.status === 'TRAUMATIZED').length;
+  const penalties = [];
+  if (injuredCount > 0) penalties.push(`<li><span>${injuredCount} ferido${injuredCount>1?'s':''}</span><span class="preview-penalty">−${injuredCount*8}%</span></li>`);
+  if (traumatizedCount > 0) penalties.push(`<li><span>${traumatizedCount} traumatizado${traumatizedCount>1?'s':''}</span><span class="preview-penalty">−${traumatizedCount*5}%</span></li>`);
+
+  const chanceDisplay = chance !== null ? `${chance}%` : '—';
+  const chanceColor = chance !== null ? chanceColorVar(chance) : 'var(--color-text-muted)';
+
+  const traitBonuses = [];
+  party.forEach(adv => {
+    const trait = DATA.config.traits[adv.trait];
+    if (trait) {
+      let applies = false;
+      if (trait.missionType === mission.type) applies = true;
+      if (trait.isRescue && mission.isRescue) applies = true;
+      if (trait.passive) applies = true;
+      if (trait.minDifficulty && (mission.difficulty === 'HARD' || mission.difficulty === 'LEGENDARY')) applies = true;
+      if (trait.minLevel && adv.level >= trait.minLevel) applies = true;
+      
+      if (applies) {
+        traitBonuses.push(`<li><span>${adv.name} (${trait.name})</span><span class="preview-bonus">+${trait.bonus}%</span></li>`);
+      }
+    }
+  });
+
+  return `
+    <div class="party-preview" id="party-preview">
+      <div class="chance-display">
+        <div class="chance-label">Chance de Sucesso</div>
+        <div class="chance-value" style="color:${chanceColor}">${chanceDisplay}</div>
+        <div class="text-muted" style="font-size:0.8rem;">
+          ${partyIds.length}/${mission.maxParty} membros
+          ${partyIds.length < mission.minParty ? `(mín. ${mission.minParty})` : ''}
+        </div>
+      </div>
+
+      <div class="preview-section">
+        <h4>Sinergias</h4>
+        <ul class="preview-list">${synList}</ul>
+      </div>
+
+      <div class="preview-section">
+        <h4>Vínculos no Grupo</h4>
+        <ul class="preview-list">${connList}</ul>
+      </div>
+
+      ${penalties.length > 0 ? `
+        <div class="preview-section">
+          <h4>Penalidades</h4>
+          <ul class="preview-list">${penalties.join('')}</ul>
+        </div>
+      ` : ''}
+
+      ${traitBonuses.length > 0 ? `
+    <div class="preview-section">
+      <h4>Traços Ativos</h4>
+      <ul class="preview-list">${traitBonuses.join('')}</ul>
+    </div>
+  ` : ''}
+
+      <button class="btn btn-primary btn-large" data-action="accept-mission"
+        style="width:100%;margin-top:1rem;"
+        ${!validSize ? 'disabled' : ''}>
+        ✓ Aceitar Missão
+      </button>
+    </div>
+  `;
+}
+
+function renderParty() {
+  const cfg = DATA.config;
+  const m = gameState.currentMission;
+  if (!m) return '<div class="screen">Erro: sem missão selecionada</div>';
+  const partyCards = gameState.roster.map(adv => renderPartyCard(adv, m)).join('');
+
+  return `
+    <div class="screen">
+      ${renderHUD()}
+      <div class="party-mission-info">
+        <h3 style="font-family:var(--font-display);">${m.name}</h3>
+        <p class="text-muted" style="font-style:italic;margin-top:0.3rem;">${m.description}</p>
+        <div class="req-attrs">
+          <span class="attr-chip primary">${cfg.attrLabels[m.primaryAttr]}</span>
+          <span class="attr-chip">${cfg.attrLabels[m.secondaryAttr]}</span>
+          <span class="attr-chip">Grupo ${m.minParty}${m.minParty !== m.maxParty ? '–' + m.maxParty : ''}</span>
+        </div>
+      </div>
+
+      <div class="party-screen">
+        <div>
+          <h4 class="section-title">Aventureiros</h4>
+          <div class="party-roster">${partyCards}</div>
+        </div>
+        ${renderPartyPreview(m)}
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-ghost" data-action="back-missions">← Voltar ao Quadro</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderMissionGo() {
+  const idx = gameState.currentResultIndex;
+  const totalMissions = gameState.resultsQueue.length;
+  const result = gameState.resultsQueue[idx];
+  if (!result) return '<div class="screen">Erro: sem missão</div>';
+
+  // Salva o evento pendente para a próxima tela consumir
+  if (result.interactiveEvent && !result.interactiveResolved) {
+    gameState.pendingMissionEvent = {
+      mission: result.mission,
+      partyIds: result.partyIds,
+      event: result.interactiveEvent
+    };
+  }
+  // Se há evento interativo pendente para esta missão, vai para tela de escolha
+  // após a animação dos dados.
+  const nextScreen = (result.interactiveEvent && !result.interactiveResolved)
+    ? 'MISSION_EVENT'
+    : 'RESULT';
+
+  setTimeout(() => goTo(nextScreen), 1600);
+  return `
+    <div class="screen screen-go">
+      <p class="text-muted" style="margin-bottom:1rem;">Missão ${idx + 1} de ${totalMissions}</p>
+      <h2 class="go-mission-name">${result.mission.name}</h2>
+      <p class="go-desc">${result.mission.description}</p>
+      <div class="dice-spinner">🎲</div>
+      <p class="go-status-text">Os destinos se rolam...</p>
+    </div>
+  `;
+}
+
+function renderMissionEvent() {
+  if (!gameState.pendingMissionEvent) {
+    // Não deveria estar aqui, vai para resultado
+    goTo('RESULT');
+    return '';
+  }
+  
+  const evt = gameState.pendingMissionEvent;
+  const mission = evt.mission;
+  
+  const choiceButtons = evt.event.choices.map((choice, idx) => `
+    <button class="btn btn-large" 
+            data-action="make-mission-choice" 
+            data-choice-index="${idx}"
+            style="margin: 0.5rem;">
+      ${choice.label}
+    </button>
+  `).join('');
+  
+  return `
+    <div class="screen mission-event-screen">
+      ${renderHUD()}
+      <div style="max-width: 700px; margin: 0 auto; padding: 2rem;">
+        <h2 style="text-align: center; margin-bottom: 1rem; color: var(--color-accent);">
+          ${mission.name}
+        </h2>
+        
+        <div style="background: var(--color-surface); 
+                    border: 2px solid var(--color-accent); 
+                    border-radius: var(--radius-lg); 
+                    padding: 2rem; 
+                    margin-bottom: 2rem;
+                    font-size: 1.1rem;
+                    line-height: 1.8;">
+          ${evt.event.description}
+        </div>
+        
+        <div style="text-align: center;">
+          <p class="text-muted" style="margin-bottom: 1.5rem; font-style: italic;">
+            Escolha sabiamente. As decisões moldam o destino.
+          </p>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+            ${choiceButtons}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderResult() {
+  const idx = gameState.currentResultIndex;
+  const totalMissions = gameState.resultsQueue.length;
+  const r = gameState.resultsQueue[idx];
+  if (!r) return '<div class="screen">Erro: sem resultado</div>';
+
+  const outcomeLabels = {
+    FULL_SUCCESS:    'Sucesso Total',
+    PARTIAL_SUCCESS: 'Sucesso Parcial',
+    FAILURE:         'Falha',
+    CATASTROPHIC:    'Catástrofe',
+  };
+
+  const eventsList = r.events.map(e => {
+    const isDramatic = e.includes('não voltou') || e.includes('desastre');
+    return `<li class="${isDramatic ? 'event-dramatic' : ''}">${e}</li>`;
+  }).join('');
+
+  const casualtiesHtml = r.casualties.length === 0 ? '' : `
+    <div class="casualties-section">
+      <h3 class="section-title">Consequências</h3>
+      ${r.casualties.map(c => `
+        <div class="casualty-row ${c.newStatus}">
+          <span class="portrait">${c.portrait}</span>
+          <span class="cas-text"><strong>${c.name}</strong> — ${statusLabel(c.newStatus)}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  const isLast = idx === totalMissions - 1;
+  const isFinalMission = r.mission.isFinal;
+  let nextLabel = 'Próxima Missão →';
+  if (isLast) {
+    nextLabel = isFinalMission ? 'Ver Desfecho' : 'Concluir Rodada';
+  }
+
+  const rollDisplay = r.aborted
+    ? `<div class="roll-info"><em>Missão abortada por baixas anteriores</em></div>`
+    : `<div class="roll-info">
+        Chance: <span class="roll-num">${r.chance}%</span>
+        Dado:   <span class="roll-num">${r.roll}</span>
+      </div>`;
+
+  // Bônus de ouro por reputação no display
+  let goldDisplay = `◈ ${r.goldEarned}`;
+  if (r.goldBonusFromRep && r.goldBonusFromRep !== 0 && r.goldRaw > 0) {
+    const sign = r.goldBonusFromRep > 0 ? '+' : '';
+    const cls  = r.goldBonusFromRep > 0 ? 'cost-discount' : 'cost-markup';
+    goldDisplay = `◈ ${r.goldEarned} <span class="reward-modifier ${cls}">(${sign}${r.goldBonusFromRep} reputação)</span>`;
+  }
+
+  // Bloco de mudança de reputação por esta missão
+  let repBlock = '';
+  if (r.repChange) {
+    const { delta, oldTier, newTier, tierChanged } = r.repChange;
+    const sign = delta > 0 ? '+' : '';
+    const deltaCls = delta > 0 ? 'rep-positive' : 'rep-negative';
+    const tierMsg = tierChanged
+      ? `<div class="rep-tier-change">A guilda passou de <strong style="color:${oldTier.color};">${oldTier.label}</strong> para <strong style="color:${newTier.color};">${newTier.label}</strong>.</div>`
+      : '';
+    repBlock = `
+      <div class="rep-change-block">
+        <span class="rep-label">Reputação</span>
+        <span class="rep-delta ${deltaCls}">${sign}${delta}</span>
+        ${tierMsg}
+      </div>
+    `;
+  }
+
+  // Bloco de missões recusadas — só exibido no PRIMEIRO resultado da rodada
+  let refusedBlock = '';
+  if (idx === 0 && gameState.lastRefusedSummary && gameState.lastRefusedSummary.count > 0) {
+    const rs = gameState.lastRefusedSummary;
+    const tcMsg = rs.repChange && rs.repChange.tierChanged
+      ? `<div class="rep-tier-change">A guilda passou de <strong style="color:${rs.repChange.oldTier.color};">${rs.repChange.oldTier.label}</strong> para <strong style="color:${rs.repChange.newTier.color};">${rs.repChange.newTier.label}</strong>.</div>`
+      : '';
+    refusedBlock = `
+      <div class="refused-block">
+        ⚠ ${rs.count} miss${rs.count === 1 ? 'ão recusada' : 'ões recusadas'} no quadro
+        — <span class="rep-delta rep-negative">−${rs.count}</span> de reputação.
+        ${tcMsg}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="screen result-screen">
+      ${renderHUD()}
+      <p class="text-muted center" style="margin-bottom:0.5rem;">
+        ${r.mission.name} — Missão ${idx + 1} de ${totalMissions}
+      </p>
+      ${refusedBlock}
+      <div class="result-banner result-${r.outcome}">
+        ${outcomeLabels[r.outcome]}
+      </div>
+      ${rollDisplay}
+
+      <ul class="events-list">${eventsList}</ul>
+
+      <div class="rewards-row">
+        <div class="reward-box">
+          <span class="reward-label">Ouro Ganho</span>
+          <div class="reward-value gold">${goldDisplay}</div>
+        </div>
+        <div class="reward-box">
+          <span class="reward-label">XP por Membro</span>
+          <div class="reward-value xp">+${r.xpGained}</div>
+        </div>
+      </div>
+
+      ${repBlock}
+      ${casualtiesHtml}
+
+      <div class="center mt-3">
+        <button class="btn btn-primary btn-large" data-action="next-result">${nextLabel}</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderLevelUpChoice() {
+  if (gameState.pendingLevelUps.length === 0) {
+    // Não deveria estar aqui, redireciona
+    if (gameState.round >= 10) {
+      goTo('GAME_OVER');
+    } else {
+      advanceRound();
+      goTo('GUILD');
+    }
+    return '';
+  }
+
+  const advId = gameState.pendingLevelUps[0];
+  const adv = gameState.roster.find(a => a.id === advId);
+  if (!adv) {
+    // Aventureiro não encontrado (morreu?), pula
+    gameState.pendingLevelUps.shift();
+    return renderLevelUpChoice();
+  }
+
+  const remaining = gameState.pendingLevelUps.length;
+  const attrs = ['strength', 'agility', 'wisdom', 'charisma', 'endurance'];
+  const attrNames = {
+    strength: 'Força',
+    agility: 'Agilidade', 
+    wisdom: 'Sabedoria',
+    charisma: 'Carisma',
+    endurance: 'Resistência'
+  };
+
+  const attrCards = attrs.map(attr => {
+    const currentValue = adv.attributes[attr];
+    const newValue = Math.min(5, currentValue + 1);
+    const isMaxed = currentValue >= 5;
+    const disabledClass = isMaxed ? 'disabled' : '';
+    const disabledAttr = isMaxed ? 'disabled' : '';
+    
+    return `
+      <button class="attribute-choice-card ${disabledClass}" 
+              data-action="choose-attribute" 
+              data-adv-id="${advId}" 
+              data-attribute="${attr}"
+              ${disabledAttr}>
+        <div class="attr-icon">${DATA.config.attrLabels[attr]}</div>
+        <div class="attr-name">${attrNames[attr]}</div>
+        <div class="attr-values">
+          <span class="current-value">${currentValue}</span>
+          <span class="arrow">→</span>
+          <span class="new-value">${newValue}</span>
+        </div>
+        ${isMaxed ? '<div class="maxed-label">Máximo</div>' : ''}
+      </button>
+    `;
+  }).join('');
+
+  return `
+    <div class="screen level-up-screen">
+      ${renderHUD()}
+      <div class="level-up-container">
+        <div class="level-up-header">
+          <div class="portrait-large">${adv.portrait}</div>
+          <h2 class="level-up-title">${adv.name}</h2>
+          <p class="level-up-subtitle">
+            ${DATA.config.classLabels[adv.class]} — Nível ${adv.level}
+          </p>
+          ${remaining > 1 ? `<p class="text-muted" style="font-size:0.9rem;margin-top:0.5rem;">(${remaining} aventureiro${remaining > 1 ? 's' : ''} aguardando)</p>` : ''}
+        </div>
+        
+        <div class="level-up-instruction">
+          <h3>Escolha um atributo para aumentar</h3>
+          <p class="text-muted">O treinamento fortaleceu ${adv.name}. Escolha qual aspecto melhorar.</p>
+        </div>
+
+        <div class="attribute-choice-grid">
+          ${attrCards}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderGameOver() {
+  // Pega o resultado da missão final (sempre a última na fila quando round = 6)
+  const finalResult = gameState.resultsQueue.find(r => r.mission && r.mission.isFinal)
+    || gameState.resultsQueue[gameState.resultsQueue.length - 1];
+  const outcome = finalResult ? finalResult.outcome : 'FAILURE';
+
+  const titles = {
+    FULL_SUCCESS:    'A Guilda Triunfa',
+    PARTIAL_SUCCESS: 'Vitória Amarga',
+    FAILURE:         'A Cidade Cai',
+    CATASTROPHIC:    'O Fim da Guilda',
+  };
+
+  const narratives = {
+    FULL_SUCCESS: `A ameaça foi derrotada. As ruas tocam sinos em vossa honra. Os nomes de cada aventureiro vivo serão inscritos no Salão dos Heróis — e os tombados, em mármore. A guilda tornou-se lenda.`,
+    PARTIAL_SUCCESS: `A ameaça foi contida, mas a um custo. Sobreviventes andam pelas ruas calmas sem alegria, lembrando dos que não puderam vir. Mas a cidade respira mais um dia. Os vínculos forjados nesta guilda permanecem — mesmo na dor.`,
+    FAILURE: `A guilda lutou, e perdeu. Os portões da cidade caem nas horas seguintes. Os sobreviventes dispersam-se pela estrada, mas continuam companheiros — e essa é a única conexão que sobreviveu ao fogo.`,
+    CATASTROPHIC: `Nada restou. A guilda extinguiu-se, e com ela, a esperança da cidade. Anos depois, viajantes ainda contam dos nomes dos que partiram — porque alguém os contou primeiro.`,
+  };
+
+  const survivors = gameState.roster.filter(a => a.status !== 'DEAD');
+  const fallen    = gameState.roster.filter(a => a.status === 'DEAD');
+
+  const survivorsHtml = survivors.length === 0
+    ? '<p class="text-muted" style="font-style:italic;">Não restou ninguém.</p>'
+    : survivors.map(a => `
+      <div class="survivor-card">
+        <span class="portrait">${a.portrait}</span>
+        <span class="name">${a.name}</span>
+        <span class="role">${DATA.config.classLabels[a.class]} Nv.${a.level}</span>
+      </div>
+    `).join('');
+
+  const fallenHtml = fallen.length === 0 ? '' : `
+    <h3 class="section-title">In Memoriam</h3>
+    <div class="survivors-grid">
+      ${fallen.map(a => `
+        <div class="survivor-card dead">
+          <span class="portrait">${a.portrait}</span>
+          <span class="name">${a.name}</span>
+          <span class="role">${DATA.config.classLabels[a.class]}</span>
+          <span class="tombstone">✟ tombou</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  return `
+    <div class="screen screen-end">
+      <h1 class="end-title">${titles[outcome]}</h1>
+      <p class="end-narrative">${narratives[outcome]}</p>
+
+      ${survivors.length > 0 ? `
+        <h3 class="section-title">Os Sobreviventes</h3>
+        <div class="survivors-grid">${survivorsHtml}</div>
+      ` : ''}
+
+      ${fallenHtml}
+
+      <div class="mt-3">
+        <button class="btn btn-primary btn-large" data-action="restart">↻ Jogar Novamente</button>
+      </div>
+    </div>
+  `;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   ROUTING + EVENTS
+   ═════════════════════════════════════════════════════════════ */
+
+const SCREENS = {
+  TITLE:           renderTitle,
+  GUILD:           renderGuild,
+  TAVERN:          renderTavern,
+  SERVICES:        renderServices,
+  MISSIONS:        renderMissions,
+  PARTY:           renderParty,
+  MISSION_GO:      renderMissionGo,
+  MISSION_EVENT:   renderMissionEvent,
+  RESULT:          renderResult,
+  LEVEL_UP_CHOICE: renderLevelUpChoice,
+  GAME_OVER:       renderGameOver,
+  INVENTORY:       renderInventory, 
+};
+
+function renderScreen() {
+  const fn = SCREENS[gameState.screen];
+  if (fn) document.getElementById('app').innerHTML = fn();
+  window.scrollTo(0, 0);
+}
+
+function goTo(screen) {
+  gameState.screen = screen;
+  renderScreen();
+}
+
+function togglePartyMember(id) {
+  const adv = gameState.roster.find(a => a.id === id);
+  if (!adv) return;
+  // Não pode usar se morto, ferido ou já alocado em outra missão
+  if (adv.status === 'DEAD' || adv.status === 'INJURED') return;
+  if (getAllocatedIds().has(id)) return;
+  const mission = gameState.currentMission;
+  const idx = gameState.selectedParty.indexOf(id);
+  if (idx >= 0) {
+    gameState.selectedParty.splice(idx, 1);
+  } else if (gameState.selectedParty.length < mission.maxParty) {
+    gameState.selectedParty.push(id);
+  }
+}
+
+// Event delegation no #app
+document.getElementById('app').addEventListener('click', (e) => {
+  const target = e.target.closest('[data-action]');
+  if (!target) return;
+  const action = target.dataset.action;
+  const id = target.dataset.id;
+
+  switch (action) {
+    case 'start-game':
+      initGame();
+      goTo('GUILD');
+      break;
+    case 'go-tavern':
+      goTo('TAVERN');
+      break;
+    case 'go-services':
+      goTo('SERVICES');
+      break;
+    case 'go-missions':
+      goTo('MISSIONS');
+      break;
+    case 'back-guild':
+      goTo('GUILD');
+      break;
+    case 'heal': {
+      healAdventurer(id);
+      renderScreen();
+      break;
+    }
+    case 'reroll-mission': {
+      rerollMission(id);
+      renderScreen();
+      break;
+    }
+    case 'investigate': {
+      investigateMission(id);
+      renderScreen();
+      break;
+    }
+    case 'expand-roster': {
+      expandRoster();
+      renderScreen();
+      break;
+    }
+    case 'back-missions':
+      gameState.selectedParty = [];
+      gameState.currentMission = null;
+      goTo('MISSIONS');
+      break;
+    case 'hire': {
+      hireAdventurer(id);
+      renderScreen();
+      break;
+    }
+    case 'select-mission':
+      gameState.currentMission = gameState.availableMissions.find(m => m.id === id);
+      gameState.selectedParty = [];
+      goTo('PARTY');
+      break;
+    case 'toggle-member':
+      togglePartyMember(id);
+      renderScreen();
+      break;
+    case 'accept-mission': {
+      // Aceitar e voltar à guilda (ou ao quadro se ainda quiser pegar mais)
+      const m = gameState.currentMission;
+      if (gameState.selectedParty.length >= m.minParty) {
+        acceptMission(m, gameState.selectedParty);
+        gameState.currentMission = null;
+        gameState.selectedParty = [];
+        goTo('GUILD');
+      }
+      break;
+    }
+    case 'cancel-accepted': {
+      const index = parseInt(target.dataset.index, 10);
+      cancelAcceptedMission(index);
+      renderScreen();
+      break;
+    }
+    case 'execute-round':
+      if (gameState.acceptedMissions.length === 0) return;
+      executeAllMissions();
+      goTo('MISSION_GO');
+      break;
+    case 'next-result': {
+      const idx = gameState.currentResultIndex;
+      const isLast = idx >= gameState.resultsQueue.length - 1;
+      if (!isLast) {
+        gameState.currentResultIndex++;
+        goTo('MISSION_GO');
+      } else {
+        // Última missão da rodada - verificar se há escolhas de atributo pendentes
+        if (gameState.pendingLevelUps.length > 0) {
+          goTo('LEVEL_UP_CHOICE');
+        } else if (gameState.round >= 10) {
+          goTo('GAME_OVER');
+        } else {
+          advanceRound();
+          goTo('GUILD');
+        }
+      }
+      break;
+    }
+    case 'restart':
+      initGame();
+      goTo('TITLE');
+      break;
+    case 'choose-attribute': {
+      const advId = target.dataset.advId;
+      const attribute = target.dataset.attribute;
+      if (chooseAttribute(advId, attribute)) {
+        // Verifica se ainda há escolhas pendentes
+        if (gameState.pendingLevelUps.length > 0) {
+          goTo('LEVEL_UP_CHOICE');
+        } else if (gameState.round >= 10) {
+          goTo('GAME_OVER');
+        } else {
+          advanceRound();
+          goTo('GUILD');
+        }
+      }
+      break;
+    }
+    case 'make-mission-choice': {
+      const choiceIndex = parseInt(target.dataset.choiceIndex, 10);
+      if (gameState.pendingMissionEvent) {
+        const evt = gameState.pendingMissionEvent;
+        const choice = evt.event.choices[choiceIndex];
+        const party = evt.partyIds.map(id => gameState.roster.find(a => a.id === id));
+        
+        // Resolve a escolha do jogador
+        const intResult = resolveInteractiveChoice(choice, evt.mission, party);
+        
+        // Pega o resultado principal da fila e mescla com a escolha
+        const mainResult = gameState.resultsQueue[gameState.currentResultIndex];
+        applyInteractiveResult(mainResult, intResult);
+        
+        // Limpa o evento pendente e avança
+        gameState.pendingMissionEvent = null;
+        goTo('RESULT');
+      }
+      break;
+    }
+  case 'buy-item': {
+      if (buyMerchantItem(target.dataset.instance)) {
+        renderScreen();
+      }
+      break;
+    }
+  case 'go-inventory':
+      goTo('INVENTORY');
+      break;
+  case 'equip-item': {
+    const instanceId = target.dataset.instance;
+    const select = document.getElementById(`sel_${instanceId}`);
+    if(select && equipItem(select.value, instanceId)) {
+      renderScreen();
+    }
+    break;
+    }
+  case 'unequip-item': {
+    if(unequipItem(target.dataset.adv, target.dataset.slot)) {
+      renderScreen();
+    }
+    break;
+   }
+  }
+  
+});
+
+// Bootstrap
+renderScreen();
+</script>
+</body>
+</html>
