@@ -235,17 +235,6 @@ h1, h2, h3, h4 {
 }
 .adv-card.injured { border-color: rgba(216, 168, 48, 0.4); }
 .adv-card.traumatized { border-color: rgba(144, 112, 192, 0.4); }
-/* NOVOS: v4.0 */
-.adv-card.grief {
-  border-color: #6a6a8e;
-  background: linear-gradient(180deg, rgba(74, 74, 94, 0.15), rgba(42, 42, 62, 0.08));
-  opacity: 0.75;
-}
-.adv-card.berserker {
-  border: 2px solid #e85a5a;
-  background: linear-gradient(180deg, rgba(200, 74, 74, 0.15), rgba(168, 58, 58, 0.08));
-  animation: berserker-pulse 2s infinite;
-}
 .adv-card .portrait {
   font-size: 2.2rem;
   width: 52px;
@@ -295,40 +284,6 @@ h1, h2, h3, h4 {
 .status-injured     { background: rgba(216, 168, 48, 0.18); color: var(--color-warning); }
 .status-traumatized { background: rgba(144, 112, 192, 0.18); color: var(--color-purple); }
 .status-dead        { background: rgba(122, 96, 96, 0.2); color: #806060; }
-/* NOVOS: v4.0 */
-.status-grief {
-  background: linear-gradient(135deg, rgba(74, 74, 94, 0.25), rgba(42, 42, 62, 0.15));
-  color: #9a9aae;
-  border: 1px solid #6a6a8e;
-}
-.status-grief::before {
-  content: '🕯️ ';
-}
-.status-berserker {
-  background: linear-gradient(135deg, rgba(200, 74, 74, 0.25), rgba(168, 58, 58, 0.15));
-  color: #ff6a6a;
-  border: 1px solid #e85a5a;
-  animation: berserker-pulse 2s infinite;
-}
-.status-berserker::before {
-  content: '⚔️ ';
-  animation: shake 0.5s infinite;
-}
-@keyframes berserker-pulse {
-  0%, 100% { 
-    border-color: #e85a5a; 
-    box-shadow: 0 0 8px rgba(200, 74, 74, 0.4); 
-  }
-  50% { 
-    border-color: #ff6a6a; 
-    box-shadow: 0 0 16px rgba(200, 74, 74, 0.8); 
-  }
-}
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-2px); }
-  75% { transform: translateX(2px); }
-}
 .xp-bar  {
   height: 3px;
   background: var(--color-bg);
@@ -651,138 +606,6 @@ h1, h2, h3, h4 {
   font-size: 1.1rem;
 }
 .preview-cost-row .cost-value.unaffordable { color: var(--color-danger); }
-
-/* NOVO: v4.0 - Aviso de Rivalidade */
-.rivalry-warning {
-  background: linear-gradient(135deg, rgba(200, 74, 74, 0.15), rgba(200, 74, 74, 0.05));
-  border: 2px solid var(--color-danger);
-  border-radius: var(--radius);
-  padding: 1rem 1.25rem;
-  margin: 1rem 0;
-  animation: fadeIn 0.4s ease;
-}
-.rivalry-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  color: var(--color-danger);
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-}
-.rivalry-icon {
-  font-size: 1.5rem;
-  animation: shake 1s infinite;
-}
-.rivalry-description {
-  font-style: italic;
-  line-height: 1.6;
-  margin-bottom: 0.75rem;
-  color: var(--color-text);
-}
-.rivalry-action {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: flex-start;
-  margin-top: 0.75rem;
-}
-.rivalry-action button {
-  width: 100%;
-}
-.cost-note, .refusal-note {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-  font-style: italic;
-  margin-top: 0.3rem;
-}
-.refusal-note {
-  color: var(--color-warning);
-  font-weight: 600;
-  text-align: center;
-  padding: 0.5rem;
-  background: rgba(216, 168, 48, 0.1);
-  border-radius: var(--radius);
-}
-
-/* NOVO: v4.0 - Painel de Mentoria */
-.mentorship-block {
-  background: linear-gradient(135deg, rgba(200, 146, 42, 0.08), rgba(200, 146, 42, 0.02));
-  border: 1px solid rgba(200, 146, 42, 0.3);
-  border-radius: var(--radius);
-  padding: 1rem 1.25rem;
-  margin: 1rem 0;
-}
-.mentorship-block h3 {
-  color: var(--color-accent);
-  margin-bottom: 0.5rem;
-  font-size: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-.mentorship-intro {
-  font-style: italic;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-  margin-bottom: 0.75rem;
-}
-.mentorship-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.mentorship-pair {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: var(--color-surface);
-  padding: 0.6rem 0.9rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--color-border);
-  transition: border-color var(--transition);
-}
-.mentorship-pair:hover {
-  border-color: rgba(200, 146, 42, 0.5);
-}
-.mentor-info, .student-info {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-.mentor-info .name {
-  font-weight: 600;
-  color: var(--color-accent);
-}
-.student-info .name {
-  font-weight: 600;
-}
-.mentor-info .portrait, .student-info .portrait {
-  font-size: 1.3rem;
-}
-.student-info .badge {
-  background: var(--color-surface-2);
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.8rem;
-  font-family: var(--font-display);
-  color: var(--color-text-muted);
-}
-.mentorship-arrow {
-  font-size: 1.2rem;
-  color: var(--color-text-dim);
-}
-.mentorship-xp-gain {
-  margin-left: auto;
-  background: rgba(106, 176, 106, 0.15);
-  color: var(--color-success);
-  padding: 4px 10px;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  font-family: var(--font-display);
-}
 
 .nav-buttons {
   display: flex;
@@ -1958,13 +1781,16 @@ let gameState = {
   playerInventory: [],       // [{itemId, instanceId}] — itens não equipados, pertencentes à guilda
   merchantStock: [],         // [{itemId, instanceId, price}] — itens à venda na rodada atual
   
-  // ── NOVOS: v4.0 ───────────────────────────────────────────────
-  worldFlags: {},            // flags persistentes de eventos (ex: savedMerchant, ancientRelicFound)
-  scheduledEvents: [],       // eventos futuros programados: [{ round, type, data }]
-  pendingHubEvent: null,     // evento de hub aguardando resolução no início da rodada
-  roundLog: [],              // log de eventos passivos (mentoria XP, etc)
-  deaths: 0,                 // contador total de mortes (para eventos condicionais)
-  activeEffects: [],         // buffs/debuffs temporários: [{ type, bonus, roundsLeft }]
+  // ── FASE 3: MEMÓRIA E REPERCUSSÕES ───────────────────────────
+  worldFlags: {},            // flags persistentes de eventos
+  scheduledEvents: [],       // eventos futuros: [{round, type, data}]
+  pendingHubEvent: null,     // evento de hub aguardando resolução
+  hubMessage: null,          // mensagem exibida na guilda
+  
+  // ── FASE 4: HUB EVENTS E CITY BUFFS ──────────────────────────
+  cityMorale: 0,             // moral da cidade (-10 a +10)
+  activeCityBuffs: [],       // buffs/debuffs ativos: [{type, effect, roundsLeft}]
+  performanceHistory: [],    // histórico: [{round, successRate, deaths}]
 };
 
 /* ═════════════════════════════════════════════════════════════
@@ -2004,10 +1830,6 @@ function initGame() {
     hireCost: DATA.config.hireCostByLevel[tpl.level],
     // Equipamento e inventário pessoal
     equipment: { weapon: null, armor: null, trinket: null },
-    // NOVOS: v4.0
-    griefTarget: null,
-    griefRoundsLeft: 0,
-    berserkerRoundsLeft: 0,
   }));
 
   // Roster inicial: 4 aventureiros nível 1 (1 de cada classe)
@@ -2042,13 +1864,16 @@ function initGame() {
   gameState.rescueMissions = [];
   gameState.playerInventory = [];
   gameState.merchantStock = [];
-  // NOVOS: v4.0
+  // FASE 3
   gameState.worldFlags = {};
   gameState.scheduledEvents = [];
   gameState.pendingHubEvent = null;
-  gameState.roundLog = [];
-  gameState.deaths = 0;
-  gameState.activeEffects = [];
+  gameState.hubMessage = null;
+  // FASE 4
+  gameState.cityMorale = 0;
+  gameState.activeCityBuffs = [];
+  gameState.performanceHistory = [];
+  
   refreshMerchant();
   gameState.availableMissions = generateMissions(1);
 }
@@ -2101,11 +1926,6 @@ function getEffectiveAttr(adv, attr) {
   if (adv.status === 'TRAUMATIZED') {
     value -= 1;
     if (attr === 'wisdom') value += 2;
-  }
-  // NOVO: v4.0 - BERSERKER
-  if (adv.status === 'BERSERKER') {
-    if (attr === 'strength') value += 4;
-    if (attr === 'wisdom') value -= 3;
   }
   // Bônus de equipamentos
   if (adv.equipment) {
@@ -2205,7 +2025,7 @@ function buyMerchantItem(instanceId) {
   const stockItem = gameState.merchantStock[idx];
   const item = getItemById(stockItem.itemId);
   if (!item) return false;
-  const cost = applyCostMod(item.price);
+  const cost = applyCostMod(item.price, 'merchant'); // NOVO: v4.0 FASE 3 - contexto para desconto
   if (gameState.gold < cost) return false;
   gameState.gold -= cost;
   gameState.merchantStock.splice(idx, 1);
@@ -2309,144 +2129,6 @@ function generateConnectionNarrative(adv1, adv2, oldType, newType, outcome) {
   return options[Math.floor(Math.random() * options.length)];
 }
 
-// ── NOVO: v4.0 - Sistema de Rivalidade Visível ──
-
-function validatePartyRivalry(partyIds) {
-  const rivalPairs = [];
-  
-  for (let i = 0; i < partyIds.length; i++) {
-    for (let j = i + 1; j < partyIds.length; j++) {
-      const conn = getConnection(partyIds[i], partyIds[j]);
-      if (conn && (conn.type === 'RIVALRY' || conn.type === 'DISTRUST')) {
-        const adv1 = gameState.roster.find(a => a.id === partyIds[i]);
-        const adv2 = gameState.roster.find(a => a.id === partyIds[j]);
-        rivalPairs.push({ adv1, adv2, conn });
-      }
-    }
-  }
-  
-  return rivalPairs;
-}
-
-function resolveRivalryConflict(rivalPair) {
-  const roll = Math.random() * 100;
-  const name1 = rivalPair.adv1.name.split(' ')[0];
-  const name2 = rivalPair.adv2.name.split(' ')[0];
-  const typeLabel = rivalPair.conn.type === 'RIVALRY' ? 'rivais' : 'desconfiados';
-  
-  if (roll < 50) {
-    // 50%: Custo de Persuasão
-    return {
-      type: 'EXTRA_COST',
-      goldCost: 30,
-      message: `⚔️ ${name1} e ${name2} são ${typeLabel}. Será necessário 30 ouro extra para convencê-los a cooperar.`,
-      adv1: rivalPair.adv1,
-      adv2: rivalPair.adv2
-    };
-  } else if (roll < 80) {
-    // 30%: Recusa Total
-    const refuser = Math.random() < 0.5 ? rivalPair.adv1 : rivalPair.adv2;
-    const refused = refuser === rivalPair.adv1 ? rivalPair.adv2 : rivalPair.adv1;
-    return {
-      type: 'REFUSAL',
-      refuserId: refuser.id,
-      refuserName: refuser.name.split(' ')[0],
-      refusedName: refused.name.split(' ')[0],
-      message: `⚔️ ${refuser.name.split(' ')[0]} se recusa a trabalhar com ${refused.name.split(' ')[0]}. A missão não pode prosseguir com ambos.`,
-      adv1: rivalPair.adv1,
-      adv2: rivalPair.adv2
-    };
-  } else {
-    // 20%: Aceita com Penalidade
-    return {
-      type: 'PENALTY',
-      chancePenalty: -15,
-      message: `⚠️ ${name1} e ${name2} vão juntos, mas a tensão afetará o desempenho. (Chance -15%)`,
-      adv1: rivalPair.adv1,
-      adv2: rivalPair.adv2
-    };
-  }
-}
-
-// ────────────────────────────────────────────────
-
-function synApplies(synergy, classesInParty, missionType) {
-  const needed = [...synergy.classes];
-  const available = [...classesInParty];
-  for (const cls of needed) {
-    const idx = available.indexOf(cls);
-    if (idx === -1) return false;
-    available.splice(idx, 1);
-  }
-  if (synergy.missionTypes && missionType && !synergy.missionTypes.includes(missionType))
-    return false;
-  return true;
-}
-
-// ── NOVO: v4.0 - Sistema de Mentoria Passiva ──
-
-function applyMentorshipXP() {
-  const mentorships = [];
-  
-  // Identifica todos os pares com vínculo MENTOR vivos
-  for (const [key, conn] of Object.entries(gameState.connections)) {
-    if (conn.type === 'MENTOR') {
-      const [id1, id2] = key.split('|');
-      const adv1 = gameState.roster.find(a => a.id === id1);
-      const adv2 = gameState.roster.find(a => a.id === id2);
-      
-      // Ambos precisam estar vivos e não capturados
-      if (adv1 && adv2 && 
-          adv1.status !== 'DEAD' && adv2.status !== 'DEAD' &&
-          adv1.status !== 'CAPTURED' && adv2.status !== 'CAPTURED') {
-        
-        // Identifica quem é mentor (maior nível) e aprendiz (menor nível)
-        const mentor = adv1.level > adv2.level ? adv1 : adv2;
-        const student = adv1.level > adv2.level ? adv2 : adv1;
-        
-        // Só transfere XP se o aprendiz ainda pode evoluir (level < 3)
-        if (student.level < 3) {
-          mentorships.push({ mentor, student, key });
-        }
-      }
-    }
-  }
-  
-  // Transfere XP passivo
-  const xpPerRound = 8; // ~13% do necessário para level 1→2 (60 XP), 5% para 2→3 (150 XP)
-  
-  for (const { mentor, student } of mentorships) {
-    student.xp += xpPerRound;
-    
-    // Log para exibir no round log (será usado na tela GUILD)
-    gameState.roundLog.push({
-      type: 'MENTORSHIP_XP',
-      mentorName: mentor.name.split(' ')[0],
-      studentName: student.name.split(' ')[0],
-      xpGained: xpPerRound,
-      studentLevel: student.level,
-      studentXP: student.xp
-    });
-    
-    // Checa se subiu de nível
-    if (checkLevelUp(student)) {
-      // Adiciona à lista de escolhas pendentes se ainda não estiver lá
-      if (!gameState.pendingLevelUps.includes(student.id)) {
-        gameState.pendingLevelUps.push(student.id);
-      }
-      
-      gameState.roundLog.push({
-        type: 'MENTORSHIP_LEVEL_UP',
-        studentName: student.name.split(' ')[0],
-        mentorName: mentor.name.split(' ')[0],
-        newLevel: student.level
-      });
-    }
-  }
-}
-
-// ────────────────────────────────────────────────
-
 function synApplies(synergy, classesInParty, missionType) {
   const needed = [...synergy.classes];
   const available = [...classesInParty];
@@ -2504,6 +2186,10 @@ function calculateSuccessChance(mission, partyIds) {
     }
   });
 
+  // ── NOVO: v4.0 FASE 4 - Bônus de City Buffs ──
+  chance += getCityBuffChanceModifier();
+  // ──────────────────────────────────────────────
+
   return Math.max(5, Math.min(DATA.config.maxSuccessChance, Math.round(chance)));
 }
 
@@ -2558,6 +2244,493 @@ function chooseAttribute(advId, attribute) {
   
   return true;
 }
+
+// ══════════════════════════════════════════════════════════════
+// NOVO: v4.0 FASE 3 - Sistema de Memória e Repercussões
+// ══════════════════════════════════════════════════════════════
+
+// Agenda um evento para acontecer em uma rodada futura
+function scheduleEvent(round, type, data) {
+  gameState.scheduledEvents.push({
+    round,
+    type,
+    data: { ...data }
+  });
+}
+
+// Processa eventos agendados para a rodada atual
+function processScheduledEvents() {
+  const currentRound = gameState.round;
+  const eventsToProcess = gameState.scheduledEvents.filter(e => e.round === currentRound);
+  
+  // Remove eventos processados
+  gameState.scheduledEvents = gameState.scheduledEvents.filter(e => e.round !== currentRound);
+  
+  eventsToProcess.forEach(event => {
+    switch (event.type) {
+      case 'TRAVELER_RETURN':
+        handleTravelerReturn(event.data);
+        break;
+      case 'MERCHANT_DISCOUNT':
+        handleMerchantDiscount(event.data);
+        break;
+      case 'RIVAL_CHALLENGE':
+        handleRivalChallenge(event.data);
+        break;
+      case 'ARTIFACT_CURSE':
+        handleArtifactCurse(event.data);
+        break;
+      default:
+        console.warn('Evento agendado desconhecido:', event.type);
+    }
+  });
+}
+
+// ── Handlers de Eventos Agendados ──
+
+function handleTravelerReturn(data) {
+  // O viajante salvo retorna com um mago poderoso como agradecimento
+  if (gameState.worldFlags.travelerReturned) return; // Já retornou
+  
+  gameState.worldFlags.travelerReturned = true;
+  
+  const specialMage = {
+    id: `adv_special_traveler_${Date.now()}`,
+    name: 'Elias, o Peregrino',
+    class: 'MAGE',
+    level: 3,
+    portrait: '🧙‍♂️',
+    trait: 'OPTIMISTIC',
+    attributes: { strength: 1, agility: 2, wisdom: 5, charisma: 4, endurance: 3 },
+    xp: 0,
+    status: 'HEALTHY',
+    injuredRoundsLeft: 0,
+    hireCost: 0, // GRATUITO!
+    equipment: { weapon: null, armor: null, trinket: null },
+    griefTarget: null,
+    griefRoundsLeft: 0,
+    berserkerRoundsLeft: 0,
+    pendingAttributeChoice: false
+  };
+  
+  // Remove alguém da taverna se estiver cheia
+  if (gameState.tavern.length >= 6) gameState.tavern.pop();
+  gameState.tavern.unshift(specialMage);
+  
+  gameState.hubMessage = "🌟 O homem que vocês ajudaram na estrada visitou a taverna. Ele revelou ser um Arquimago veterano e ofereceu seus serviços à guilda gratuitamente como dívida de gratidão!";
+}
+
+function handleMerchantDiscount(data) {
+  // Mercador oferece desconto especial por 1 rodada
+  gameState.hubMessage = `💰 O mercador itinerante lembra-se da generosidade da guilda. Todos os itens custam 20% menos nesta rodada!`;
+  gameState.worldFlags.merchantDiscountActive = true;
+}
+
+function handleRivalChallenge(data) {
+  // Rivais que foram separados marcam um duelo
+  const rival1 = gameState.roster.find(a => a.id === data.rival1Id);
+  const rival2 = gameState.roster.find(a => a.id === data.rival2Id);
+  
+  if (!rival1 || !rival2 || rival1.status === 'DEAD' || rival2.status === 'DEAD') return;
+  
+  const name1 = rival1.name.split(' ')[0];
+  const name2 = rival2.name.split(' ')[0];
+  
+  gameState.hubMessage = `⚔️ ${name1} e ${name2} marcaram um duelo para resolver suas diferenças. A tensão na guilda está alta...`;
+  gameState.pendingHubEvent = {
+    type: 'RIVAL_DUEL',
+    data: { rival1Id: rival1.id, rival2Id: rival2.id }
+  };
+}
+
+function handleArtifactCurse(data) {
+  // Artefato amaldiçoado causa consequências
+  const cursed = gameState.roster.find(a => a.id === data.cursedId);
+  
+  if (!cursed || cursed.status === 'DEAD') return;
+  
+  gameState.hubMessage = `💀 ${cursed.name} está sofrendo pesadelos desde que tocou aquele artefato. Algo obscuro o persegue...`;
+  
+  // 50% chance de ficar TRAUMATIZED
+  if (Math.random() < 0.50 && cursed.status === 'HEALTHY') {
+    applyStatus(cursed, 'TRAUMATIZED');
+    gameState.hubMessage += ` ${cursed.name} acordou traumatizado.`;
+  }
+}
+
+// ── Consequências de Longo Prazo para Escolhas ──
+
+// Registra consequência baseada em escolha interativa
+function registerConsequence(choiceEffect, choice, party) {
+  const currentRound = gameState.round;
+  
+  switch (choiceEffect) {
+    case 'HELP_STRANGER':
+      // Viajante retorna em 2-3 rodadas com presente
+      if (!gameState.worldFlags.helpedTraveler) {
+        gameState.worldFlags.helpedTraveler = true;
+        const returnRound = currentRound + 2 + Math.floor(Math.random() * 2); // rodada 2-3 à frente
+        if (returnRound <= 9) { // Só agenda se não for após rodada 10
+          scheduleEvent(returnRound, 'TRAVELER_RETURN', {});
+        }
+      }
+      break;
+      
+    case 'SHOW_MERCY':
+      // Mercador ouve sobre misericórdia e oferece desconto
+      if (!gameState.worldFlags.shownMercy) {
+        gameState.worldFlags.shownMercy = true;
+        const discountRound = currentRound + 1;
+        if (discountRound <= 9) {
+          scheduleEvent(discountRound, 'MERCHANT_DISCOUNT', {});
+        }
+      }
+      break;
+      
+    case 'TAKE_ARTIFACT':
+      // Artefato pode ter maldição que se manifesta depois
+      if (choice.temptedId && !gameState.worldFlags.tookCursedArtifact) {
+        gameState.worldFlags.tookCursedArtifact = true;
+        const curseRound = currentRound + 1 + Math.floor(Math.random() * 2); // 1-2 rodadas
+        if (curseRound <= 9) {
+          scheduleEvent(curseRound, 'ARTIFACT_CURSE', { cursedId: choice.temptedId });
+        }
+      }
+      break;
+      
+    case 'RIVALRY_SUPPORT':
+      // Rivalidade intensificada pode levar a duelo
+      if (choice.supportedId && choice.rivalId) {
+        const key = connectionKey(choice.supportedId, choice.rivalId);
+        const conn = gameState.connections[key];
+        
+        // Se rivalidade for muito intensa (foi apoiada 2+ vezes), agenda duelo
+        if (conn && conn.type === 'RIVALRY') {
+          gameState.worldFlags[`rivalry_${key}_supported`] = (gameState.worldFlags[`rivalry_${key}_supported`] || 0) + 1;
+          
+          if (gameState.worldFlags[`rivalry_${key}_supported`] >= 2) {
+            const duelRound = currentRound + 1;
+            if (duelRound <= 9) {
+              scheduleEvent(duelRound, 'RIVAL_CHALLENGE', {
+                rival1Id: choice.supportedId,
+                rival2Id: choice.rivalId
+              });
+            }
+          }
+        }
+      }
+      break;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+// NOVO: v4.0 FASE 4 - Hub Events e City Buffs
+// ══════════════════════════════════════════════════════════════
+
+// Tipos de City Buffs disponíveis
+const CITY_BUFF_TYPES = {
+  // Buffs positivos (alta moral/desempenho)
+  INSPIRED: {
+    name: 'Inspiração Popular',
+    description: 'A cidade está inspirada pelos feitos da guilda.',
+    effect: { goldBonus: 0.15, chanceBonus: 5 },
+    icon: '✨',
+    duration: 2
+  },
+  CELEBRATED: {
+    name: 'Celebração',
+    description: 'As tavernas cantam em louvor à guilda.',
+    effect: { hireCostMod: -0.20, repGain: 1 },
+    icon: '🎉',
+    duration: 1
+  },
+  VIGILANT: {
+    name: 'Vigilância Reforçada',
+    description: 'A guarda está alerta e oferece suporte.',
+    effect: { injuryReduction: 0.30 },
+    icon: '🛡️',
+    duration: 2
+  },
+  
+  // Debuffs (baixa moral/desempenho)
+  FEARFUL: {
+    name: 'Medo Generalizado',
+    description: 'A cidade teme que a guilda não os proteja.',
+    effect: { goldBonus: -0.15, hireCostMod: 0.20 },
+    icon: '😰',
+    duration: 2
+  },
+  DEMORALIZED: {
+    name: 'Desmoralizada',
+    description: 'A confiança na guilda está abalada.',
+    effect: { chanceBonus: -5, repLoss: -1 },
+    icon: '😞',
+    duration: 2
+  },
+  NEGLECTED: {
+    name: 'Negligência',
+    description: 'A cidade sente-se abandonada pela guilda.',
+    effect: { serviceCostMod: 0.25 },
+    icon: '🏚️',
+    duration: 1
+  }
+};
+
+// Hub Events - eventos que acontecem no início da rodada
+const HUB_EVENT_POOL = [
+  {
+    id: 'merchant_caravan',
+    chance: 0.15,
+    minRound: 3,
+    title: 'Caravana Mercante',
+    description: 'Uma grande caravana chegou à cidade. Itens raros estão disponíveis!',
+    effect: () => {
+      // Adiciona 2 itens raros extras ao mercador
+      const rarePool = DATA.items.filter(it => it.rarity === 'RARE' && !it.dropOnly);
+      if (rarePool.length > 0) {
+        for (let i = 0; i < 2; i++) {
+          const item = rarePool[Math.floor(Math.random() * rarePool.length)];
+          gameState.merchantStock.push({
+            itemId: item.id,
+            instanceId: `evt_caravan_${i}_${Date.now()}`
+          });
+        }
+      }
+      return 'Itens raros adicionados à loja do mercador!';
+    }
+  },
+  {
+    id: 'noble_donation',
+    chance: 0.12,
+    minRound: 4,
+    requirePositiveMorale: true,
+    title: 'Doação Nobre',
+    description: 'Um nobre impressionado pelos feitos da guilda oferece uma doação generosa.',
+    effect: () => {
+      const donation = 80 + Math.floor(Math.random() * 40); // 80-120 ouro
+      gameState.gold += donation;
+      return `A guilda recebeu ${donation} ouro!`;
+    }
+  },
+  {
+    id: 'volunteer_wave',
+    chance: 0.10,
+    minRound: 5,
+    requirePositiveMorale: true,
+    title: 'Onda de Voluntários',
+    description: 'Jovens aventureiros querem se juntar à guilda famosa!',
+    effect: () => {
+      // Adiciona 2 aventureiros nível 1 à taverna
+      const level1Pool = gameState.adventurerPool.filter(a => 
+        a.level === 1 && 
+        !gameState.roster.find(r => r.id === a.id) &&
+        !gameState.tavern.find(t => t.id === a.id)
+      );
+      
+      const added = [];
+      for (let i = 0; i < 2 && level1Pool.length > 0; i++) {
+        const idx = Math.floor(Math.random() * level1Pool.length);
+        const volunteer = level1Pool.splice(idx, 1)[0];
+        volunteer.hireCost = Math.floor(volunteer.hireCost * 0.5); // 50% de desconto
+        gameState.tavern.push(volunteer);
+        added.push(volunteer.name.split(' ')[0]);
+      }
+      
+      return added.length > 0 
+        ? `${added.join(' e ')} chegaram à taverna com preço reduzido!`
+        : 'Nenhum voluntário disponível no momento.';
+    }
+  },
+  {
+    id: 'dark_omens',
+    chance: 0.10,
+    minRound: 6,
+    requireNegativeMorale: true,
+    title: 'Presságios Sombrios',
+    description: 'Rumores de desgraça se espalham. A próxima missão será mais perigosa.',
+    effect: () => {
+      // Aumenta dificuldade de todas as missões disponíveis em 5
+      gameState.availableMissions.forEach(m => {
+        if (!m.isFinal) m.difficultyMod += 5;
+      });
+      return 'Todas as missões ficaram mais perigosas!';
+    }
+  },
+  {
+    id: 'plague_outbreak',
+    chance: 0.08,
+    minRound: 7,
+    requireNegativeMorale: true,
+    title: 'Surto de Doença',
+    description: 'Uma doença se espalha pela cidade. Curar aventureiros ficou mais caro.',
+    effect: () => {
+      gameState.worldFlags.plagueActive = true;
+      return 'Custos da clínica duplicados nesta rodada!';
+    }
+  }
+];
+
+// Calcula moral da cidade baseado em desempenho
+function updateCityMorale() {
+  if (gameState.performanceHistory.length === 0) return;
+  
+  const recent = gameState.performanceHistory.slice(-3); // Últimas 3 rodadas
+  
+  let moraleChange = 0;
+  
+  recent.forEach(perf => {
+    // Success rate alto aumenta moral
+    if (perf.successRate >= 0.75) moraleChange += 2;
+    else if (perf.successRate >= 0.50) moraleChange += 1;
+    else if (perf.successRate < 0.25) moraleChange -= 2;
+    else moraleChange -= 1;
+    
+    // Mortes diminuem moral
+    if (perf.deaths >= 3) moraleChange -= 2;
+    else if (perf.deaths >= 1) moraleChange -= 1;
+  });
+  
+  // Reputação também afeta
+  const tier = getReputationTier();
+  if (tier.key === 'LEGENDARY' || tier.key === 'FAMOUS') moraleChange += 1;
+  if (tier.key === 'DISGRACED' || tier.key === 'INFAMOUS') moraleChange -= 1;
+  
+  gameState.cityMorale = Math.max(-10, Math.min(10, gameState.cityMorale + moraleChange));
+}
+
+// Aplica buffs/debuffs baseado na moral
+function applyCityBuffs() {
+  const morale = gameState.cityMorale;
+  
+  // Remove buffs expirados
+  gameState.activeCityBuffs = gameState.activeCityBuffs.filter(buff => {
+    buff.roundsLeft--;
+    return buff.roundsLeft > 0;
+  });
+  
+  // Adiciona novos buffs baseado na moral
+  if (morale >= 7 && !hasActiveBuff('INSPIRED')) {
+    addCityBuff('INSPIRED');
+  } else if (morale >= 5 && !hasActiveBuff('CELEBRATED')) {
+    addCityBuff('CELEBRATED');
+  } else if (morale <= -7 && !hasActiveBuff('FEARFUL')) {
+    addCityBuff('FEARFUL');
+  } else if (morale <= -5 && !hasActiveBuff('DEMORALIZED')) {
+    addCityBuff('DEMORALIZED');
+  }
+}
+
+function hasActiveBuff(type) {
+  return gameState.activeCityBuffs.some(b => b.type === type);
+}
+
+function addCityBuff(type) {
+  const buffDef = CITY_BUFF_TYPES[type];
+  if (!buffDef) return;
+  
+  gameState.activeCityBuffs.push({
+    type,
+    roundsLeft: buffDef.duration,
+    appliedRound: gameState.round
+  });
+  
+  // Mensagem informativa
+  if (!gameState.hubMessage) {
+    gameState.hubMessage = '';
+  } else {
+    gameState.hubMessage += '\n\n';
+  }
+  
+  gameState.hubMessage += `${buffDef.icon} ${buffDef.name}: ${buffDef.description}`;
+}
+
+// Processa hub event aleatório
+function tryTriggerHubEvent() {
+  const eligible = HUB_EVENT_POOL.filter(evt => {
+    if (gameState.round < evt.minRound) return false;
+    if (evt.requirePositiveMorale && gameState.cityMorale <= 0) return false;
+    if (evt.requireNegativeMorale && gameState.cityMorale >= 0) return false;
+    if (Math.random() > evt.chance) return false;
+    return true;
+  });
+  
+  if (eligible.length === 0) return;
+  
+  const event = eligible[Math.floor(Math.random() * eligible.length)];
+  const result = event.effect();
+  
+  // Adiciona ao hubMessage
+  if (!gameState.hubMessage) {
+    gameState.hubMessage = '';
+  } else {
+    gameState.hubMessage += '\n\n';
+  }
+  
+  gameState.hubMessage += `🏛️ ${event.title}: ${event.description}\n${result}`;
+}
+
+// Registra performance da rodada (chamado após executeAllMissions)
+function recordPerformance(results) {
+  const total = results.length;
+  if (total === 0) return;
+  
+  const successes = results.filter(r => 
+    r.outcome === 'FULL_SUCCESS' || r.outcome === 'PARTIAL_SUCCESS'
+  ).length;
+  
+  const deaths = results.reduce((sum, r) => {
+    return sum + r.casualties.filter(c => c.newStatus === 'DEAD').length;
+  }, 0);
+  
+  gameState.performanceHistory.push({
+    round: gameState.round,
+    successRate: successes / total,
+    deaths
+  });
+  
+  // Mantém apenas últimas 5 rodadas de histórico
+  if (gameState.performanceHistory.length > 5) {
+    gameState.performanceHistory.shift();
+  }
+}
+
+// Aplica efeitos de buffs ativos ao cálculo de chance
+function getCityBuffChanceModifier() {
+  let modifier = 0;
+  gameState.activeCityBuffs.forEach(buff => {
+    const def = CITY_BUFF_TYPES[buff.type];
+    if (def && def.effect.chanceBonus) {
+      modifier += def.effect.chanceBonus;
+    }
+  });
+  return modifier;
+}
+
+// Aplica efeitos de buffs ao ouro ganho
+function applyCityBuffToGold(baseGold) {
+  let gold = baseGold;
+  gameState.activeCityBuffs.forEach(buff => {
+    const def = CITY_BUFF_TYPES[buff.type];
+    if (def && def.effect.goldBonus) {
+      gold = Math.round(gold * (1 + def.effect.goldBonus));
+    }
+  });
+  return gold;
+}
+
+// Aplica efeitos de buffs ao custo de contratação
+function applyCityBuffToHireCost(baseCost) {
+  let cost = baseCost;
+  gameState.activeCityBuffs.forEach(buff => {
+    const def = CITY_BUFF_TYPES[buff.type];
+    if (def && def.effect.hireCostMod) {
+      cost = Math.round(cost * (1 + def.effect.hireCostMod));
+    }
+  });
+  return cost;
+}
+
+// ══════════════════════════════════════════════════════════════
 
 function updateConnection(id1, id2, outcome) {
   const key = connectionKey(id1, id2);
@@ -2937,6 +3110,12 @@ function resolveInteractiveChoice(choice, mission, party) {
     }
   }
 
+  // ── NOVO: v4.0 FASE 3 - Registra Consequências de Longo Prazo ──
+  if (choice && choice.effect) {
+    registerConsequence(choice.effect, choice, party);
+  }
+  // ───────────────────────────────────────────────────────────────
+
   return { events, casualties, bonusGold, connectionBoost, itemsFound, bonusXp, repBonus, choice };
 }
 
@@ -3186,6 +3365,14 @@ function resolveMission(mission, partyIds) {
   const goldRaw = goldEarned;
   if (goldEarned > 0) goldEarned = applyGoldMod(goldEarned);
   const goldBonusFromRep = goldEarned - goldRaw;
+  
+  // ── NOVO: v4.0 FASE 4 - Aplica City Buffs ao Ouro ──
+  if (goldEarned > 0) {
+    const goldBeforeBuff = goldEarned;
+    goldEarned = applyCityBuffToGold(goldEarned);
+    // Não registra separadamente, apenas aplica
+  }
+  // ─────────────────────────────────────────────────────
 
   // XP
   const xpGained = DATA.config.xpRewardByResult[outcome];
@@ -3269,61 +3456,6 @@ function resolveMission(mission, partyIds) {
   // Adiciona eventos de conexão à lista de eventos
   connectionEvents.forEach(evt => events.push(evt));
 
-  // ── NOVO: v4.0 - LUTO E FÚRIA ──
-  // Processa reações emocionais de sobreviventes à morte de parceiros próximos
-  const deadMembers = casualties.filter(c => c.newStatus === 'DEAD');
-  const survivors = party.filter(p => p.status !== 'DEAD' && p.status !== 'CAPTURED');
-  
-  for (const dead of deadMembers) {
-    const deadAdv = gameState.roster.find(a => a.id === dead.id);
-    if (!deadAdv) continue;
-    
-    // Incrementa contador de mortes
-    gameState.deaths++;
-    
-    // Checa cada sobrevivente
-    for (const survivor of survivors) {
-      const conn = getConnection(survivor.id, dead.id);
-      
-      // Só reage se tinha vínculo forte (ROMANCE ou FRIENDSHIP)
-      if (conn && (conn.type === 'ROMANCE' || conn.type === 'FRIENDSHIP')) {
-        const roll = Math.random();
-        
-        if (roll < 0.60) {
-          // 60%: GRIEF (Luto)
-          survivor.status = 'GRIEF';
-          survivor.griefTarget = dead.id;
-          survivor.griefRoundsLeft = 2;
-          
-          const bondLabel = conn.type === 'ROMANCE' ? 'amor' : 'amigo';
-          events.push(`🕯️ ${survivor.name} entra em luto profundo pela perda de ${deadAdv.name}, seu ${bondLabel}. Não estará disponível por 2 rodadas.`);
-          casualties.push({ 
-            id: survivor.id, 
-            name: survivor.name, 
-            portrait: survivor.portrait, 
-            newStatus: 'GRIEF',
-            griefTarget: deadAdv.name
-          });
-        } else {
-          // 40%: BERSERKER (Fúria)
-          survivor.status = 'BERSERKER';
-          survivor.berserkerRoundsLeft = 2;
-          
-          const bondLabel = conn.type === 'ROMANCE' ? 'amor' : 'amigo';
-          events.push(`⚔️ ${survivor.name} entra em fúria cega pela morte de ${deadAdv.name}, seu ${bondLabel}. (+4 Força, -3 Sabedoria por 2 rodadas)`);
-          casualties.push({ 
-            id: survivor.id, 
-            name: survivor.name, 
-            portrait: survivor.portrait, 
-            newStatus: 'BERSERKER',
-            berserkerTarget: deadAdv.name
-          });
-        }
-      }
-    }
-  }
-  // ────────────────────────────────────
-
   // Aplica mudança de reputação (somente fora da missão final)
   let repChange = null;
   if (!mission.isFinal && repDelta !== 0) {
@@ -3348,35 +3480,35 @@ function resolveMission(mission, partyIds) {
 
 function advanceRound() {
   gameState.round++;
+  
+  // ── NOVO: v4.0 FASE 3 - Processa Eventos Agendados ──
+  processScheduledEvents();
+  // Limpa flag de desconto do mercador da rodada anterior
+  if (gameState.worldFlags.merchantDiscountActive) {
+    delete gameState.worldFlags.merchantDiscountActive;
+  }
+  // Limpa flags de eventos temporários
+  if (gameState.worldFlags.plagueActive) {
+    delete gameState.worldFlags.plagueActive;
+  }
+  // Limpa mensagem de hub da rodada anterior se já foi mostrada
+  gameState.hubMessage = null;
+  // ─────────────────────────────────────────────────────
+  
+  // ── NOVO: v4.0 FASE 4 - City Buffs e Hub Events ──
+  updateCityMorale();
+  applyCityBuffs();
+  if (gameState.round < 10) { // Não gera eventos na rodada final
+    tryTriggerHubEvent();
+  }
+  // ──────────────────────────────────────────────────
+  
   gameState.roster.forEach(a => {
     if (a.status === 'INJURED' && a.injuredRoundsLeft > 0) {
       a.injuredRoundsLeft--;
       if (a.injuredRoundsLeft === 0) a.status = 'HEALTHY';
     }
-    // NOVO: v4.0 - Decrementa contadores de GRIEF e BERSERKER
-    if (a.status === 'GRIEF' && a.griefRoundsLeft > 0) {
-      a.griefRoundsLeft--;
-      if (a.griefRoundsLeft === 0) {
-        // Após luto, 50% chance de virar TRAUMATIZED, 50% volta a HEALTHY
-        if (Math.random() < 0.50) {
-          a.status = 'TRAUMATIZED';
-        } else {
-          a.status = 'HEALTHY';
-        }
-        a.griefTarget = null;
-      }
-    }
-    if (a.status === 'BERSERKER' && a.berserkerRoundsLeft > 0) {
-      a.berserkerRoundsLeft--;
-      if (a.berserkerRoundsLeft === 0) {
-        a.status = 'HEALTHY';
-      }
-    }
   });
-
-  // ── NOVO: v4.0 - MENTORIA PASSIVA (XP por Rodada) ──
-  applyMentorshipXP();
-  // ────────────────────────────────────────────────────
 
   // Atualiza a taverna com novos aventureiros a cada rodada
   refreshTavern();
@@ -3458,7 +3590,10 @@ function isSelectable(adv) {
 function hireAdventurer(id) {
   const adv = gameState.tavern.find(a => a.id === id);
   if (!adv) return false;
-  const cost = applyCostMod(adv.hireCost);
+  let cost = applyCostMod(adv.hireCost);
+  // ── NOVO: v4.0 FASE 4 - Aplica City Buffs ao Custo ──
+  cost = applyCityBuffToHireCost(cost);
+  // ──────────────────────────────────────────────────────
   if (gameState.gold < cost) return false;
   if (gameState.roster.length >= gameState.rosterSlots) return false;
   gameState.gold -= cost;
@@ -3480,8 +3615,24 @@ function getReputationTier() {
 }
 
 // Aplica o modificador de custo a um valor base (Taverna, Clínica, Informante, Expansão)
-function applyCostMod(baseCost) {
-  return Math.round(baseCost * getReputationTier().costMod);
+// Aplica o modificador de custo a um valor base (Taverna, Clínica, Informante, Expansão)
+// context: 'merchant' para aplicar desconto especial de eventos
+function applyCostMod(baseCost, context = null) {
+  let cost = Math.round(baseCost * getReputationTier().costMod);
+  
+  // ── NOVO: v4.0 FASE 3 - Desconto do Mercador ──
+  if (context === 'merchant' && gameState.worldFlags.merchantDiscountActive) {
+    cost = Math.round(cost * 0.80); // 20% de desconto
+  }
+  // ───────────────────────────────────────────────
+  
+  // ── NOVO: v4.0 FASE 4 - Praga Aumenta Custos da Clínica ──
+  if (context === 'clinic' && gameState.worldFlags.plagueActive) {
+    cost = Math.round(cost * 2.0); // Dobra o custo
+  }
+  // ──────────────────────────────────────────────────────────
+  
+  return cost;
 }
 
 // Aplica o modificador de ouro recebido em recompensas
@@ -3525,7 +3676,7 @@ function healAdventurer(id) {
   const adv = gameState.roster.find(a => a.id === id);
   if (!adv) return false;
   if (adv.status === 'INJURED') {
-    const cost = applyCostMod(DATA.config.clinicHealCost);
+    const cost = applyCostMod(DATA.config.clinicHealCost, 'clinic'); // NOVO: v4.0 FASE 4 - contexto para praga
     if (gameState.gold < cost) return false;
     gameState.gold -= cost;
     adv.status = 'HEALTHY';
@@ -3533,7 +3684,7 @@ function healAdventurer(id) {
     return true;
   }
   if (adv.status === 'TRAUMATIZED') {
-    const cost = applyCostMod(DATA.config.clinicTraumaCost);
+    const cost = applyCostMod(DATA.config.clinicTraumaCost, 'clinic'); // NOVO: v4.0 FASE 4 - contexto para praga
     if (gameState.gold < cost) return false;
     gameState.gold -= cost;
     adv.status = 'HEALTHY';
@@ -3650,6 +3801,10 @@ function executeAllMissions() {
     gameState.resultsQueue.push(result);
   }
   gameState.currentResultIndex = 0;
+  
+  // ── NOVO: v4.0 FASE 4 - Registra Performance para City Buffs ──
+  recordPerformance(gameState.resultsQueue);
+  // ───────────────────────────────────────────────────────────────
 }
 
 /* ═════════════════════════════════════════════════════════════
@@ -3679,12 +3834,11 @@ function statusLabel(status) {
   return {
     HEALTHY: 'Saudável', INJURED: 'Ferido',
     TRAUMATIZED: 'Traumatiz.', DEAD: 'Morto', CAPTURED: 'Capturado',
-    GRIEF: 'Em Luto', BERSERKER: 'Fúria',  // NOVO: v4.0
   }[status] || status;
 }
 
 function isAvailable(adv) {
-  return adv.status !== 'DEAD' && adv.status !== 'INJURED' && adv.status !== 'CAPTURED' && adv.status !== 'GRIEF'; // v4.0: GRIEF indisponível
+  return adv.status !== 'DEAD' && adv.status !== 'INJURED' && adv.status !== 'CAPTURED';
 }
 
 // Renderiza um custo com indicador visual de mudança por reputação.
@@ -3699,6 +3853,32 @@ function renderModifiedCost(baseCost, actualCost, canAfford = true) {
     <span class="${diffCls}">◈ ${actualCost}</span>
     <span class="cost-original">${baseCost}</span>
   </span>`;
+}
+
+// ── Helper: Renderiza efeitos de um item de forma legível ──
+function renderItemEffects(item) {
+  if (!item.bonuses || Object.keys(item.bonuses).length === 0) {
+    return '<span class="text-muted" style="font-size:0.75rem;">Sem efeitos</span>';
+  }
+  
+  const attrLabels = {
+    strength: 'Força',
+    agility: 'Agilidade',
+    wisdom: 'Sabedoria',
+    charisma: 'Carisma',
+    endurance: 'Resistência'
+  };
+  
+  const effects = Object.entries(item.bonuses)
+    .map(([attr, value]) => {
+      const label = attrLabels[attr] || attr;
+      const sign = value >= 0 ? '+' : '';
+      const color = value >= 0 ? 'var(--color-success)' : 'var(--color-danger)';
+      return `<span style="color:${color}; font-weight:600;">${sign}${value} ${label}</span>`;
+    })
+    .join(', ');
+  
+  return `<div style="font-size:0.8rem; margin-top:0.25rem;">${effects}</div>`;
 }
 
 /* ═════════════════════════════════════════════════════════════
@@ -3717,6 +3897,20 @@ function renderHUD() {
   const repSign = rep > 0 ? '+' : '';
   const tierTitle = `Reputação ${repSign}${rep} — afeta ouro recebido e custos de serviços`;
 
+  // ── NOVO: v4.0 FASE 4 - Mostra Buffs Ativos ──
+  const activeBuffsHtml = gameState.activeCityBuffs.length > 0 
+    ? gameState.activeCityBuffs.map(buff => {
+        const def = CITY_BUFF_TYPES[buff.type];
+        if (!def) return '';
+        const isPositive = ['INSPIRED', 'CELEBRATED', 'VIGILANT'].includes(buff.type);
+        const color = isPositive ? 'var(--color-success)' : 'var(--color-danger)';
+        return `<div class="hud-item" style="color:${color};" title="${def.description}">
+          <span class="icon">${def.icon}</span> ${def.name} (${buff.roundsLeft}r)
+        </div>`;
+      }).join('')
+    : '';
+  // ──────────────────────────────────────────────
+
   return `
     <div class="hud">
       <div class="hud-item">${subtitle}</div>
@@ -3727,6 +3921,7 @@ function renderHUD() {
         <span class="icon">★</span> ${tier.label} <span class="rep-num">(${repSign}${rep})</span>
       </div>
       <div class="hud-item gold"><span class="icon">◈</span> ${gameState.gold} ouro</div>
+      ${activeBuffsHtml}
     </div>
   `;
 }
@@ -3766,76 +3961,6 @@ function renderAdventurerCard(adv) {
     </div>
   `;
 }
-
-// ── NOVO: v4.0 - Renderiza Painel de Mentoria ──
-function renderMentorshipPanel() {
-  // Identifica todos os pares MENTOR ativos
-  const activeMentorships = [];
-  
-  for (const [key, conn] of Object.entries(gameState.connections)) {
-    if (conn.type === 'MENTOR') {
-      const [id1, id2] = key.split('|');
-      const adv1 = gameState.roster.find(a => a.id === id1);
-      const adv2 = gameState.roster.find(a => a.id === id2);
-      
-      // Ambos precisam estar vivos e não capturados
-      if (adv1 && adv2 && 
-          adv1.status !== 'DEAD' && adv2.status !== 'DEAD' &&
-          adv1.status !== 'CAPTURED' && adv2.status !== 'CAPTURED') {
-        
-        const mentor = adv1.level > adv2.level ? adv1 : adv2;
-        const student = adv1.level > adv2.level ? adv2 : adv1;
-        
-        // Só mostra se o aprendiz ainda pode evoluir
-        if (student.level < 3) {
-          activeMentorships.push({ mentor, student });
-        }
-      }
-    }
-  }
-  
-  if (activeMentorships.length === 0) {
-    return ''; // Não mostra o painel se não houver mentorias
-  }
-  
-  const mentorshipItems = activeMentorships.map(({ mentor, student }) => {
-    const xpThreshold = DATA.config.xpToLevel[student.level];
-    const xpProgress = xpThreshold ? Math.floor((student.xp / xpThreshold) * 100) : 0;
-    
-    return `
-      <div class="mentorship-pair">
-        <div class="mentor-info">
-          <span class="portrait">${mentor.portrait}</span>
-          <span class="name">${mentor.name.split(' ')[0]}</span>
-          <span class="badge">Nv${mentor.level}</span>
-        </div>
-        
-        <div class="mentorship-arrow">→</div>
-        
-        <div class="student-info">
-          <span class="portrait">${student.portrait}</span>
-          <span class="name">${student.name.split(' ')[0]}</span>
-          <span class="badge">Nv${student.level} (${xpProgress}%)</span>
-        </div>
-        
-        <div class="mentorship-xp-gain">+8 XP/rodada</div>
-      </div>
-    `;
-  }).join('');
-  
-  return `
-    <div class="mentorship-block">
-      <h3>📚 Treinamento Ativo</h3>
-      <p class="mentorship-intro">
-        Mentores estão ensinando seus aprendizes mesmo fora de missões.
-      </p>
-      <div class="mentorship-list">
-        ${mentorshipItems}
-      </div>
-    </div>
-  `;
-}
-// ────────────────────────────────────────────────
 
 function renderGuild() {
   const rosterCards = gameState.roster.map(renderAdventurerCard).join('');
@@ -3902,6 +4027,14 @@ function renderGuild() {
        ${gameState.emergencyVolunteers > 0 ? `<div class="emergency-banner">⚜ ${gameState.emergencyVolunteers} voluntário${gameState.emergencyVolunteers > 1 ? 's corajosos se juntaram' : ' corajoso se juntou'} à guilda sem cobrar — a cidade precisa de todos.</div>` : ''}`
     : '';
 
+  // ── NOVO: v4.0 FASE 3 - Banner de Eventos de Retorno do Mundo ──
+  const hubMsgHtml = gameState.hubMessage 
+    ? `<div class="emergency-banner" style="border-color: var(--color-success); color: var(--color-success);">
+         ${gameState.hubMessage}
+       </div>`
+    : '';
+  // ────────────────────────────────────────────────────────────────
+
   const hasMissions = gameState.availableMissions.length > 0;
   const canExecute = acceptedCount > 0;
   const canHire = gameState.tavern.length > 0 && gameState.round !== 10;
@@ -3926,6 +4059,7 @@ function renderGuild() {
     <div class="screen">
       ${renderHUD()}
       ${headerMsg}
+      ${hubMsgHtml}
 
       <h3 class="section-title">⚔ Roster da Guilda</h3>
       <div class="roster-grid">${rosterCards}</div>
@@ -3936,8 +4070,6 @@ function renderGuild() {
       <div class="connections-panel">
         <ul class="connections-list">${connList}</ul>
       </div>
-
-      ${renderMentorshipPanel()}
 
       <div class="action-buttons">
         ${canHire ? `<button class="btn" data-action="go-tavern">🍺 Taverna ${gameState.tavern.length > 0 ? `<span class="btn-badge">${gameState.tavern.length}</span>` : ''}</button>` : ''}
@@ -4048,7 +4180,7 @@ function renderServices() {
     : treatable.map(adv => {
         const isInjured = adv.status === 'INJURED';
         const baseCost = isInjured ? cfg.clinicHealCost : cfg.clinicTraumaCost;
-        const cost = applyCostMod(baseCost);
+        const cost = applyCostMod(baseCost, 'clinic'); // NOVO: v4.0 FASE 4 - contexto para praga
         const canAfford = gold >= cost;
         return `
           <div class="service-row">
@@ -4066,6 +4198,14 @@ function renderServices() {
           </div>
         `;
       }).join('');
+
+  // ── NOVO: v4.0 FASE 4 - Banner de Praga ──
+  const plagueBanner = gameState.worldFlags.plagueActive ? `
+    <div class="emergency-banner" style="border-color: var(--color-danger); color: var(--color-danger); margin-bottom: 0.5rem;">
+      ☣️ Surto de Doença! Os custos da clínica estão DOBRADOS nesta rodada.
+    </div>
+  ` : '';
+  // ─────────────────────────────────────────────
 
   // ── INFORMANTE ──────────────────────────────────────────
   const canInvestigate = gameState.round !== 10;
@@ -4135,12 +4275,12 @@ function renderServices() {
 
   ` : '';
   // Mercador
-    const merchantCards = gameState.merchantStock.length === 0
+  const merchantCards = gameState.merchantStock.length === 0
     ? '<p class="text-muted center" style="padding:1rem;font-style:italic;">O mercador itinerante não tem nada a oferecer no momento.</p>'
     : gameState.merchantStock.map(stock => {
         const item = getItemById(stock.itemId);
         if (!item) return '';
-        const cost = applyCostMod(item.price);
+        const cost = applyCostMod(item.price, 'merchant'); // NOVO: v4.0 FASE 3 - contexto para desconto
         const canAfford = gold >= cost;
         return `
           <div class="service-row">
@@ -4149,6 +4289,7 @@ function renderServices() {
               <div class="adv-name">${item.name}</div>
               <span class="difficulty-badge" style="background:var(--color-bg); color:var(--color-text-muted); border: 1px solid var(--color-border);">${DATA.config.rarityLabels[item.rarity]}</span>
               <span class="text-muted" style="font-size:0.8rem;margin-left:0.5rem;">${item.description}</span>
+              ${renderItemEffects(item)}
             </div>
             <div class="service-action">
               ${renderModifiedCost(item.price, cost, canAfford)}
@@ -4157,7 +4298,15 @@ function renderServices() {
           </div>
         `;
       }).join('');
-    
+  
+  // ── NOVO: v4.0 FASE 3 - Banner de Desconto do Mercador ──
+  const merchantDiscountBanner = gameState.worldFlags.merchantDiscountActive ? `
+    <div class="emergency-banner" style="border-color: var(--color-success); color: var(--color-success); margin-bottom: 0.5rem;">
+      💰 Desconto Especial! O mercador oferece 20% de desconto em todos os itens nesta rodada por gratidão à guilda.
+    </div>
+  ` : '';
+  // ──────────────────────────────────────────────────────────
+  
   return `
     <div class="screen">
       ${renderHUD()}
@@ -4172,6 +4321,7 @@ function renderServices() {
         <p class="service-desc text-muted">
           Cure aventureiros feridos ou traumatizados sem esperar pelas rodadas de descanso.
         </p>
+        ${plagueBanner}
         <div class="service-list">${clinicCards}</div>
       </div>
 
@@ -4190,6 +4340,15 @@ function renderServices() {
           A guilda começa acolhendo até <strong>${cfg.rosterStartingSlots}</strong> aventureiros. Construa novas acomodações para chegar a até <strong>${cfg.rosterMaxSlots}</strong>.
         </p>
         <div class="service-list">${expansionContent}</div>
+      </div>
+
+      <div class="service-block">
+        <h4 class="service-title">🏪 Mercador Itinerante</h4>
+        <p class="service-desc text-muted">
+          Um comerciante de itens raros passa pela cidade regularmente. Seu estoque muda a cada rodada.
+        </p>
+        ${merchantDiscountBanner}
+        <div class="service-list">${merchantCards}</div>
       </div>
 
       <div class="nav-buttons">
@@ -4221,6 +4380,7 @@ function renderInventory() {
             <div class="adv-info">
               <span class="adv-name">${item.name} <span style="font-size:0.7rem; font-weight:normal;" class="text-muted">(${cfg.slotLabels[item.slot]})</span></span>
               <span class="adv-class text-muted">${item.description}</span>
+              ${renderItemEffects(item)}
               <div style="margin-top: 0.5rem; display:flex; gap:0.5rem; align-items:center;">
                 <select id="sel_${invItem.instanceId}" style="background:var(--color-bg); color:var(--color-text); padding:0.3rem; border:1px solid var(--color-border); border-radius:3px; max-width: 120px;">
                    ${options}
@@ -4240,10 +4400,14 @@ function renderInventory() {
        const itemId = eq[slot];
        if(!itemId) return `<div style="font-size:0.8rem; color:var(--color-text-dim); padding:0.2rem 0;">${cfg.slotLabels[slot]}: Vazio</div>`;
        const item = getItemById(itemId);
+       const effects = renderItemEffects(item);
        return `
-         <div style="font-size:0.85rem; padding:0.2rem 0; display:flex; justify-content:space-between; border-bottom: 1px solid var(--color-bg);">
-           <span>${item.icon} ${item.name}</span>
-           <button class="btn btn-ghost btn-sm" data-action="unequip-item" data-adv="${adv.id}" data-slot="${slot}" style="padding:0 5px; font-size:0.7rem;">Remover</button>
+         <div style="font-size:0.85rem; padding:0.4rem 0; border-bottom: 1px solid var(--color-bg);">
+           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+             <span>${item.icon} ${item.name}</span>
+             <button class="btn btn-ghost btn-sm" data-action="unequip-item" data-adv="${adv.id}" data-slot="${slot}" style="padding:0 5px; font-size:0.7rem;">Remover</button>
+           </div>
+           ${effects}
          </div>
        `;
      }).join('');
@@ -4430,28 +4594,6 @@ function renderPartyPreview(mission) {
   const party = partyIds.map(id => gameState.roster.find(a => a.id === id));
   const synergies = partyIds.length > 0 ? getActiveSynergies(party, mission.type) : [];
 
-  // NOVO: v4.0 - Validação de Rivalidade
-  const rivalPairs = validatePartyRivalry(partyIds);
-  let rivalryIssue = null;
-  if (rivalPairs.length > 0 && validSize) {
-    // Só resolve o conflito quando tenta aceitar
-    // Mas mostra aviso se houver rivais
-    const pair = rivalPairs[0]; // Pega o primeiro par de rivais
-    const name1 = pair.adv1.name.split(' ')[0];
-    const name2 = pair.adv2.name.split(' ')[0];
-    const typeLabel = pair.conn.type === 'RIVALRY' ? 'Rivalidade' : 'Desconfiança';
-    
-    rivalryIssue = {
-      detected: true,
-      name1,
-      name2,
-      typeLabel,
-      icon: pair.conn.type === 'RIVALRY' ? '⚔️' : '😒',
-      pair
-    };
-  }
-  // ────────────────────────────────────
-
   const connsInGroup = [];
   for (let i = 0; i < partyIds.length; i++) {
     for (let j = i + 1; j < partyIds.length; j++) {
@@ -4551,26 +4693,10 @@ function renderPartyPreview(mission) {
     </div>
   ` : ''}
 
-      ${rivalryIssue ? `
-        <div class="rivalry-warning">
-          <div class="rivalry-header">
-            <span class="rivalry-icon">${rivalryIssue.icon}</span>
-            <strong>${rivalryIssue.typeLabel} Detectada</strong>
-          </div>
-          <p class="rivalry-description">
-            ${rivalryIssue.name1} e ${rivalryIssue.name2} têm uma relação tensa. 
-            Ao aceitar a missão, haverá consequências...
-          </p>
-          <p class="refusal-note">
-            ⚠️ Possível: Custo extra (50%), Recusa (30%), ou Penalidade −15% (20%)
-          </p>
-        </div>
-      ` : ''}
-
       <button class="btn btn-primary btn-large" data-action="accept-mission"
         style="width:100%;margin-top:1rem;"
         ${!validSize ? 'disabled' : ''}>
-        ✓ Aceitar Missão ${rivalryIssue ? '(com risco)' : ''}
+        ✓ Aceitar Missão
       </button>
     </div>
   `;
@@ -5069,48 +5195,13 @@ document.getElementById('app').addEventListener('click', (e) => {
       renderScreen();
       break;
     case 'accept-mission': {
-      // NOVO: v4.0 - Validar e resolver rivalidade
+      // Aceitar e voltar à guilda (ou ao quadro se ainda quiser pegar mais)
       const m = gameState.currentMission;
       if (gameState.selectedParty.length >= m.minParty) {
-        const rivalPairs = validatePartyRivalry(gameState.selectedParty);
-        
-        if (rivalPairs.length > 0) {
-          // Há rivalidade - resolver conflito
-          const conflict = resolveRivalryConflict(rivalPairs[0]);
-          
-          if (conflict.type === 'EXTRA_COST') {
-            // Custo extra - verificar se tem ouro
-            if (gameState.gold >= conflict.goldCost) {
-              if (confirm(`${conflict.message}\n\nDeseja pagar ${conflict.goldCost} ouro para convencê-los?`)) {
-                gameState.gold -= conflict.goldCost;
-                acceptMission(m, gameState.selectedParty);
-                gameState.currentMission = null;
-                gameState.selectedParty = [];
-                goTo('GUILD');
-              }
-            } else {
-              alert(`${conflict.message}\n\nVocê não tem ouro suficiente! (Tem: ${gameState.gold}, Precisa: ${conflict.goldCost})`);
-            }
-          } else if (conflict.type === 'REFUSAL') {
-            // Recusa total
-            alert(`${conflict.message}\n\nRemova um deles da party para prosseguir.`);
-            renderScreen(); // Re-renderiza para mostrar o aviso
-          } else if (conflict.type === 'PENALTY') {
-            // Aceita com penalidade
-            if (confirm(`${conflict.message}\n\nDeseja aceitar a missão mesmo assim?`)) {
-              acceptMission(m, gameState.selectedParty);
-              gameState.currentMission = null;
-              gameState.selectedParty = [];
-              goTo('GUILD');
-            }
-          }
-        } else {
-          // Sem rivalidade - aceita normalmente
-          acceptMission(m, gameState.selectedParty);
-          gameState.currentMission = null;
-          gameState.selectedParty = [];
-          goTo('GUILD');
-        }
+        acceptMission(m, gameState.selectedParty);
+        gameState.currentMission = null;
+        gameState.selectedParty = [];
+        goTo('GUILD');
       }
       break;
     }
